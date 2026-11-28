@@ -64,10 +64,12 @@ describe("F-07 rescheduling", () => {
     const target1 = await slot(new Date(anchor.getTime() + 72 * HOUR));
     const target2 = await slot(new Date(anchor.getTime() + 96 * HOUR));
     const first = await book(a.id);
-    const second = await book(b.id);
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(anchor);
     expect((await move(first.body.booking.id, target1.id)).status).toBe(200);
+    // Moving the first booking frees its old slot before the second boundary
+    // fixture is booked; no overlapping active bookings are required.
+    const second = await book(b.id);
     const late = await move(second.body.booking.id, target2.id);
     expect([late.status, late.body.code]).toEqual([422, "RESCHEDULE_CLOSED"]);
     expect((await getPrisma().booking.findUniqueOrThrow({ where: { id: second.body.booking.id } })).slotId).toBe(b.id);

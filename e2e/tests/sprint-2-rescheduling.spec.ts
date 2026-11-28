@@ -12,7 +12,8 @@ async function signIn(page: Page, email: string) {
 }
 
 test("T-53 a moved booking survives reload and updates the specialist schedule", async ({ page }) => {
-  const future = new Date(Date.now() + 20 * 24 * 60 * 60 * 1000);
+  // Keep this fixture on a different day from T-61's overlapping-slot journey.
+  const future = new Date(Date.now() + 22 * 24 * 60 * 60 * 1000);
   const local = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit",
   }).format(future);

@@ -1,0 +1,113 @@
+
+> hairroot-server@0.1.0 test
+> vitest run overlap.api.test.ts
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/lab5-deploy-workflow/hairroot/server
+
+ ❯ tests/overlap.api.test.ts (6 tests | 4 failed) 1974ms
+   × F-08 active booking overlap protection > T-54 rejects partial, contained, covering and identical overlap across schedules 378ms
+     → expected [ 201, undefined ] to deeply equal [ 409, 'BOOKING_OVERLAP' ]
+   ✓ F-08 active booking overlap protection > T-55 allows adjacent times, another customer, and a slot freed by cancellation 371ms
+   × F-08 active booking overlap protection > T-56 excludes the moving booking but checks the customer's other active bookings 305ms
+     → expected [ 200, undefined ] to deeply equal [ 409, 'BOOKING_OVERLAP' ]
+   × F-08 active booking overlap protection > T-57 serializes booking+booking and booking+move races for one customer over ten fresh time windows 302ms
+     → expected [ …(2) ] to have a length of 1 but got 2
+   ✓ F-08 active booking overlap protection > T-58 keeps legacy overlapping rows readable, movable away and cancellable 324ms
+   × F-08 active booking overlap protection > T-59 checks an expired slot before overlap and own overlap before a taken target 292ms
+     → expected [ 409, 'SLOT_TAKEN' ] to deeply equal [ 409, 'BOOKING_OVERLAP' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/overlap.api.test.ts > F-08 active booking overlap protection > T-54 rejects partial, contained, covering and identical overlap across schedules
+AssertionError: expected [ 201, undefined ] to deeply equal [ 409, 'BOOKING_OVERLAP' ]
+
+- Expected
++ Received
+
+  Array [
+-   409,
+-   "BOOKING_OVERLAP",
++   201,
++   undefined,
+  ]
+
+ ❯ tests/overlap.api.test.ts:49:49
+     47|       const target = await slot(1, start, duration);
+     48|       const result = await book(target.id);
+     49|       expect([result.status, result.body.code]).toEqual([409, "BOOKING…
+       |                                                 ^
+     50|       expect(await getPrisma().booking.count({ where: { customerId, st…
+     51|       await getPrisma().slot.delete({ where: { id: target.id } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/overlap.api.test.ts > F-08 active booking overlap protection > T-56 excludes the moving booking but checks the customer's other active bookings
+AssertionError: expected [ 200, undefined ] to deeply equal [ 409, 'BOOKING_OVERLAP' ]
+
+- Expected
++ Received
+
+  Array [
+-   409,
+-   "BOOKING_OVERLAP",
++   200,
++   undefined,
+  ]
+
+ ❯ tests/overlap.api.test.ts:77:51
+     75|     const bId = (await book(b.id)).body.booking.id as number;
+     76|     const rejected = await move(bId, target.id);
+     77|     expect([rejected.status, rejected.body.code]).toEqual([409, "BOOKI…
+       |                                                   ^
+     78|     expect((await getPrisma().booking.findUniqueOrThrow({ where: { id:…
+     79|     const moved = await move(aId, target.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/overlap.api.test.ts > F-08 active booking overlap protection > T-57 serializes booking+booking and booking+move races for one customer over ten fresh time windows
+AssertionError: expected [ …(2) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/overlap.api.test.ts:90:53
+     88|       const y = await slot(1, 150, 60, day);
+     89|       const pairA = await Promise.all([book(x.id), book(y.id)]);
+     90|       expect(pairA.filter((r) => r.status === 201)).toHaveLength(1);
+       |                                                     ^
+     91|       expect(pairA.filter((r) => r.status === 409 && r.body.code === "…
+     92| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/overlap.api.test.ts > F-08 active booking overlap protection > T-59 checks an expired slot before overlap and own overlap before a taken target
+AssertionError: expected [ 409, 'SLOT_TAKEN' ] to deeply equal [ 409, 'BOOKING_OVERLAP' ]
+
+- Expected
++ Received
+
+  Array [
+    409,
+-   "BOOKING_OVERLAP",
++   "SLOT_TAKEN",
+  ]
+
+ ❯ tests/overlap.api.test.ts:133:49
+    131|     expect((await book(taken.id, bob)).status).toBe(201);
+    132|     const overlap = await book(taken.id);
+    133|     expect([overlap.status, overlap.body.code]).toEqual([409, "BOOKING…
+       |                                                 ^
+    134|   });
+    135| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  21:36:36
+   Duration  4.99s (transform 152ms, setup 0ms, collect 609ms, tests 1.97s, environment 0ms, prepare 104ms)
+

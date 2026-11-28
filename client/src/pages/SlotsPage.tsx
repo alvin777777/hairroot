@@ -1,6 +1,6 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ApiError, SlotView, createBooking, dayKey, formatRange, formatTime, getAvailableSlots, groupByDay } from "../api.js";
+import { ApiError, BOOKING_OVERLAP_MESSAGE, SlotView, createBooking, dayKey, formatRange, formatTime, getAvailableSlots, groupByDay } from "../api.js";
 
 const serviceKey = (s: SlotView) => `${s.scheduleName}|${s.specialistName}`;
 
@@ -72,6 +72,9 @@ export default function SlotsPage() {
         setError("Another customer has just taken this time. Please choose another.");
         setSlotId(null);
         await load();
+      } else if (err instanceof ApiError && err.code === "BOOKING_OVERLAP") {
+        setError(BOOKING_OVERLAP_MESSAGE);
+        setSlotId(null);
       } else if (err instanceof ApiError && err.fields.topic) {
         setFieldError(err.fields.topic);
       } else {

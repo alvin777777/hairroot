@@ -1,0 +1,68 @@
+
+> hairroot-client@0.1.0 test
+> vitest run overlap.test.tsx
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/lab5-deploy-workflow/hairroot/client
+
+stderr | tests/overlap.test.tsx > T-60 overlap feedback > keeps the typed topic and clears the selection on the booking page
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ❯ tests/overlap.test.tsx (2 tests | 2 failed) 777ms
+   × T-60 overlap feedback > keeps the typed topic and clears the selection on the booking page 579ms
+     → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  You already have a booking at this time. Choose a different time or cancel the other booking first.
+Received:
+  You already have a booking at this time.
+   × T-60 overlap feedback > keeps the original booking time and picker open after a failed move 196ms
+     → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  You already have a booking at this time. Choose a different time or cancel the other booking first.
+Received:
+  You already have a booking at this time.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/overlap.test.tsx > T-60 overlap feedback > keeps the typed topic and clears the selection on the booking page
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  You already have a booking at this time. Choose a different time or cancel the other booking first.
+Received:
+  You already have a booking at this time.
+ ❯ tests/overlap.test.tsx:34:46
+     32|     await user.type(screen.getByLabelText(/discuss/i), "Keep this topi…
+     33|     await user.click(screen.getByRole("button", { name: "Confirm booki…
+     34|     expect(await screen.findByRole("alert")).toHaveTextContent(message…
+       |                                              ^
+     35|     expect(available).toHaveBeenCalledTimes(1);
+     36|     expect(screen.queryByRole("button", { name: "Confirm booking" })).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/overlap.test.tsx > T-60 overlap feedback > keeps the original booking time and picker open after a failed move
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  You already have a booking at this time. Choose a different time or cancel the other booking first.
+Received:
+  You already have a booking at this time.
+ ❯ tests/overlap.test.tsx:53:46
+     51|     await user.selectOptions(await screen.findByRole("combobox", { nam…
+     52|     await user.click(screen.getByRole("button", { name: "Confirm chang…
+     53|     expect(await screen.findByRole("alert")).toHaveTextContent(message…
+       |                                              ^
+     54|     expect(screen.getByTestId("booking-detail")).toHaveTextContent("Dr…
+     55|     expect(screen.getByRole("combobox", { name: "Available time" })).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  21:36:36
+   Duration  2.81s (transform 117ms, setup 152ms, collect 465ms, tests 777ms, environment 887ms, prepare 214ms)
+

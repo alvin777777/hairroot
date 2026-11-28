@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ApiError, Booking, SlotView, cancelBooking, formatRange, getAvailableSlots, getBooking, rescheduleBooking } from "../api.js";
+import { ApiError, BOOKING_OVERLAP_MESSAGE, Booking, SlotView, cancelBooking, formatRange, getAvailableSlots, getBooking, rescheduleBooking } from "../api.js";
 
 const CANCELLATION_NOTICE_MS = 24 * 60 * 60 * 1000;
 
@@ -64,7 +64,9 @@ export default function BookingDetail() {
       setSlots(null);
       setSelectedSlotId(null);
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : "The booking could not be moved.");
+      setActionError(err instanceof ApiError && err.code === "BOOKING_OVERLAP"
+        ? BOOKING_OVERLAP_MESSAGE
+        : err instanceof Error ? err.message : "The booking could not be moved.");
       setSelectedSlotId(null);
       await loadAlternativeSlots();
     } finally {
