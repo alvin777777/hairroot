@@ -18,7 +18,7 @@ are written with their feature contracts before implementation.
 | FR-09 | F-06 | 2 | AC-35, AC-36, AC-39 | T-40, T-41, T-44, T-45 |
 | FR-10 | F-07 | 2 | AC-40, AC-45 | T-46, T-52, T-53 |
 | FR-11 | F-09 | 2 | AC-52, AC-54, AC-58 | T-62, T-64, T-68, T-69 |
-| FR-12 | F-10 | 2 | Sprint 2 contract | Sprint 2 contract |
+| FR-12 | F-10 | 2 | AC-59 to AC-64 | T-70 to T-77 |
 | FR-13 | F-11 | 2 | Sprint 2 contract | Sprint 2 contract |
 | FR-14 | F-12 | 3 | Sprint 3 contract | Sprint 3 contract |
 | FR-15 | F-12 | 3 | Sprint 3 contract | Sprint 3 contract |
@@ -28,8 +28,8 @@ are written with their feature contracts before implementation.
 | FR-19 | F-16 | 2 | AC-28, AC-29, AC-31, AC-32 | T-33, T-35, T-37 |
 | BR-01 | F-04 | 1 | AC-16, AC-17 | T-16, T-17, T-32 |
 | BR-02 | F-04 | 1 | AC-18 | T-18 |
-| BR-03 | F-03 | 1 | AC-11 | T-11a, T-11b, T-11c |
-| BR-04 | F-03 | 1 | AC-12 | T-12a, T-12b, T-12c |
+| BR-03 | F-03, F-10 | 1, 2 | AC-11; AC-61 (F-10) | T-11a, T-11b, T-11c; T-72 (F-10) |
+| BR-04 | F-03, F-10 | 1, 2 | AC-12; AC-60 (F-10) | T-12a, T-12b, T-12c; T-71, T-75 (F-10) |
 | BR-05 | F-02, F-03, F-05 | 1 | AC-13, AC-23 | T-13, T-23 |
 | BR-06 | F-02, F-04, F-05 | 1 | AC-14, AC-21 | T-14, T-21, T-39 |
 | BR-07 | F-02, F-04 | 1 | AC-19 | T-19 |
