@@ -72,6 +72,8 @@ export interface Booking {
   slot: SlotView;
 }
 
+export const BOOKING_OVERLAP_MESSAGE = "You already have a booking at this time. Choose a different time or cancel the other booking first.";
+
 export const getAvailableSlots = () => apiFetch<{ slots: SlotView[] }>("/api/slots/available");
 export interface PopularityDay {
   date: string;

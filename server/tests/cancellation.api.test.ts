@@ -58,10 +58,12 @@ describe("F-06 customer cancellation", () => {
     const otherSchedule = await getPrisma().schedule.create({
       data: { name: "Follow-up", specialistId: currentSchedule.specialistId },
     });
-    const tooLate = await makeBooking(new Date(anchor.getTime() + 24 * HOUR - 1), otherSchedule.id);
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(anchor);
     expect((await cancel(atLimit.id, alice)).status).toBe(200);
+    // The first slot is free after cancellation, so the two boundary fixtures
+    // never require this customer to hold overlapping active bookings.
+    const tooLate = await makeBooking(new Date(anchor.getTime() + 24 * HOUR - 1), otherSchedule.id);
     const rejected = await cancel(tooLate.id, alice);
     expect(rejected.status).toBe(422);
     expect(rejected.body.code).toBe("CANCELLATION_CLOSED");
