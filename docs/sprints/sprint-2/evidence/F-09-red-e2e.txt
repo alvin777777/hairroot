@@ -1,0 +1,63 @@
+[WebServer] (node:34280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "hairroot_test", schema "public" at "localhost:5435"
+
+7 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+
+> hairroot-server@0.1.0 db:seed
+> tsx prisma/seed.ts
+
+Seeded demo data after a reset. Demo password not shown.
+
+Running 1 test using 1 worker
+
+(node:20660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\sprint-2-slot-maintenance.spec.ts:11:1 › T-69 specialist edits then removes a free slot and the customer no longer sees it (6.0s)
+
+
+  1) tests\sprint-2-slot-maintenance.spec.ts:11:1 › T-69 specialist edits then removes a free slot and the customer no longer sees it 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('schedule-slot').filter({ hasText: '11:10' }).getByRole('button', { name: 'Edit' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('schedule-slot').filter({ hasText: '11:10' }).getByRole('button', { name: 'Edit' }) with timeout 5000ms
+      - waiting for getByTestId('schedule-slot').filter({ hasText: '11:10' }).getByRole('button', { name: 'Edit' })
+
+
+      31 |
+      32 |   const originalRow = page.getByTestId("schedule-slot").filter({ hasText: originalTime });
+    > 33 |   await expect(originalRow.getByRole("button", { name: "Edit" })).toBeVisible();
+         |                                                                   ^
+      34 |   await originalRow.getByRole("button", { name: "Edit" }).click();
+      35 |   await page.getByLabel("Edit date").fill(localDate);
+      36 |   await page.getByLabel("Edit start time").fill(changedTime);
+        at C:\Users\Titinan\.codex\worktrees\lab5-deploy-workflow\hairroot\e2e\tests\sprint-2-slot-maintenance.spec.ts:33:67
+
+    Error Context: test-results\sprint-2-slot-maintenance--1ab04--customer-no-longer-sees-it\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\sprint-2-slot-maintenance--1ab04--customer-no-longer-sees-it\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\sprint-2-slot-maintenance--1ab04--customer-no-longer-sees-it\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\sprint-2-slot-maintenance.spec.ts:11:1 › T-69 specialist edits then removes a free slot and the customer no longer sees it 

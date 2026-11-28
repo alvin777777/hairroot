@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { ApiError, Schedule, ScheduleSlot, addMinutes, bangkokToIso, createSlot, formatTime, getMySchedules, getScheduleSlots, groupByDay } from "../api.js";
+import { ApiError, Schedule, ScheduleSlot, addMinutes, bangkokToIso, createSlot, dayKey, formatTime, getMySchedules, getScheduleSlots, groupByDay, removeSlot, updateSlot } from "../api.js";
 
 const DURATIONS = [30, 45, 60, 90, 120];
 
@@ -16,6 +16,12 @@ export default function SchedulePage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editDate, setEditDate] = useState("");
+  const [editTime, setEditTime] = useState("");
+  const [editDuration, setEditDuration] = useState(30);
+  const [busySlotId, setBusySlotId] = useState<number | null>(null);
+  const [rowErrors, setRowErrors] = useState<Record<number, string>>({});
 
   useEffect(() => {
     getMySchedules()
@@ -59,6 +65,53 @@ export default function SchedulePage() {
     }
   }
 
+  function startEdit(slot: ScheduleSlot) {
+    setEditingId(slot.id);
+    setEditDate(dayKey(slot.startAt));
+    setEditTime(formatTime(slot.startAt));
+    const minutes = (new Date(slot.endAt).getTime() - new Date(slot.startAt).getTime()) / 60_000;
+    setEditDuration(DURATIONS.includes(minutes) ? minutes : 30);
+    setRowErrors((current) => ({ ...current, [slot.id]: "" }));
+  }
+
+  async function onEdit(e: FormEvent, slotId: number) {
+    e.preventDefault();
+    if (scheduleId === null) return;
+    setBusySlotId(slotId);
+    setNotice(null);
+    setRowErrors((current) => ({ ...current, [slotId]: "" }));
+    try {
+      const startAt = bangkokToIso(editDate, editTime);
+      await updateSlot(scheduleId, slotId, startAt, addMinutes(startAt, editDuration));
+      setEditingId(null);
+      setNotice("Time updated.");
+      await loadSlots(scheduleId);
+    } catch (err) {
+      setRowErrors((current) => ({ ...current, [slotId]: err instanceof Error ? err.message : "Unable to update this time." }));
+      if (err instanceof ApiError && err.code === "SLOT_BOOKED") await loadSlots(scheduleId);
+    } finally {
+      setBusySlotId(null);
+    }
+  }
+
+  async function onRemove(slot: ScheduleSlot) {
+    if (scheduleId === null || !window.confirm(`Remove ${formatTime(slot.startAt)}?`)) return;
+    setBusySlotId(slot.id);
+    setNotice(null);
+    setRowErrors((current) => ({ ...current, [slot.id]: "" }));
+    try {
+      await removeSlot(scheduleId, slot.id);
+      if (editingId === slot.id) setEditingId(null);
+      setNotice("Time removed.");
+      await loadSlots(scheduleId);
+    } catch (err) {
+      setRowErrors((current) => ({ ...current, [slot.id]: err instanceof Error ? err.message : "Unable to remove this time." }));
+      if (err instanceof ApiError && err.code === "SLOT_BOOKED") await loadSlots(scheduleId);
+    } finally {
+      setBusySlotId(null);
+    }
+  }
+
   if (loadError) return <div className="alert alert-danger" role="alert">{loadError}</div>;
   if (!schedules) return <p className="text-body-secondary" role="status">Loading schedules…</p>;
   if (schedules.length === 0) return <p>No schedules are assigned to you yet.</p>;
@@ -66,6 +119,7 @@ export default function SchedulePage() {
   return (
     <div style={{ maxWidth: 720 }}>
       <h1 className="h4 mb-3">My schedule</h1>
+      {notice && <div className="alert alert-success" role="status">{notice}</div>}
       <div className="mb-3">
         <label htmlFor="schedule" className="form-label">Service</label>
         <select id="schedule" className="form-select" value={scheduleId ?? ""} onChange={(e) => setScheduleId(Number(e.target.value))}>
@@ -77,7 +131,6 @@ export default function SchedulePage() {
         <div className="card-body">
           <h2 className="h6">Add an available time</h2>
           {error && <div className="alert alert-danger py-2" role="alert">{error}</div>}
-          {notice && <div className="alert alert-success py-2" role="status">{notice}</div>}
           <form onSubmit={onCreate} noValidate className="row g-2">
             <div className="col-sm-4">
               <label htmlFor="date" className="form-label">Date</label>
@@ -110,12 +163,43 @@ export default function SchedulePage() {
           <h3 className="h6 text-body-secondary">{day.label}</h3>
           <div className="list-group">
             {day.items.map((slot) => (
-              <div key={slot.id} className="list-group-item d-flex flex-wrap justify-content-between gap-2" data-testid="schedule-slot">
-                <span className="fw-semibold">{formatTime(slot.startAt)} to {formatTime(slot.endAt)}</span>
-                {slot.booking ? (
-                  <span><span className="badge text-bg-primary me-2">Booked</span>{slot.booking.customer.name}: {slot.booking.topic}</span>
-                ) : (
-                  <span className="badge text-bg-light border align-self-center">Available</span>
+              <div key={slot.id} className="list-group-item" data-testid="schedule-slot">
+                <div className="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <span className="fw-semibold">{formatTime(slot.startAt)} to {formatTime(slot.endAt)}</span>
+                  {slot.booking ? (
+                    <span><span className="badge text-bg-primary me-2">Booked</span>{slot.booking.customer.name}: {slot.booking.topic}</span>
+                  ) : (
+                    <span className="badge text-bg-light border">Available</span>
+                  )}
+                  {!slot.booking && new Date(slot.startAt).getTime() > Date.now() && (
+                    <span className="d-flex gap-2">
+                      <button type="button" className="btn btn-sm btn-outline-primary" disabled={busySlotId !== null} onClick={() => startEdit(slot)}>Edit</button>
+                      <button type="button" className="btn btn-sm btn-outline-danger" disabled={busySlotId !== null} onClick={() => void onRemove(slot)}>Remove</button>
+                    </span>
+                  )}
+                </div>
+                {rowErrors[slot.id] && <div className="alert alert-danger mt-2 mb-0" role="alert">{rowErrors[slot.id]}</div>}
+                {editingId === slot.id && (
+                  <form className="row g-2 mt-2" onSubmit={(event) => void onEdit(event, slot.id)} noValidate>
+                    <div className="col-sm-4">
+                      <label className="form-label" htmlFor={`edit-date-${slot.id}`}>Edit date</label>
+                      <input className="form-control" id={`edit-date-${slot.id}`} type="date" value={editDate} onChange={(event) => setEditDate(event.target.value)} />
+                    </div>
+                    <div className="col-sm-4">
+                      <label className="form-label" htmlFor={`edit-time-${slot.id}`}>Edit start time</label>
+                      <input className="form-control" id={`edit-time-${slot.id}`} type="time" value={editTime} onChange={(event) => setEditTime(event.target.value)} />
+                    </div>
+                    <div className="col-sm-4">
+                      <label className="form-label" htmlFor={`edit-duration-${slot.id}`}>Edit duration</label>
+                      <select className="form-select" id={`edit-duration-${slot.id}`} value={editDuration} onChange={(event) => setEditDuration(Number(event.target.value))}>
+                        {DURATIONS.map((minutes) => <option key={minutes} value={minutes}>{minutes} minutes</option>)}
+                      </select>
+                    </div>
+                    <div className="col-12 d-flex gap-2">
+                      <button type="submit" className="btn btn-primary btn-sm" disabled={busySlotId !== null}>Save changes</button>
+                      <button type="button" className="btn btn-outline-secondary btn-sm" disabled={busySlotId !== null} onClick={() => setEditingId(null)}>Cancel edit</button>
+                    </div>
+                  </form>
                 )}
               </div>
             ))}

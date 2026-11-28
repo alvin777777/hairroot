@@ -1,0 +1,136 @@
+
+> hairroot-client@0.1.0 test
+> vitest run slot-maintenance.test.tsx
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/lab5-deploy-workflow/hairroot/client
+
+ ❯ tests/slot-maintenance.test.tsx (2 tests | 2 failed) 204ms
+   × T-68 specialist slot maintenance UI > offers actions only on future free slots and confirms removal 164ms
+     → Unable to find an accessible element with the role "button" and name "Edit"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"list-group-item d-flex flex-wrap justify-content-between gap-2"[39m
+  [33mdata-testid[39m=[32m"schedule-slot"[39m
+[36m>[39m
+  [36m<span[39m
+    [33mclass[39m=[32m"fw-semibold"[39m
+  [36m>[39m
+    [0m09:00[0m
+    [0m to [0m
+    [0m09:30[0m
+  [36m</span>[39m
+  [36m<span[39m
+    [33mclass[39m=[32m"badge text-bg-light border align-self-center"[39m
+  [36m>[39m
+    [0mAvailable[0m
+  [36m</span>[39m
+[36m</div>[39m
+   × T-68 specialist slot maintenance UI > keeps the edit form open and shows an API conflict 38ms
+     → Unable to find an accessible element with the role "button" and name "Edit"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"list-group-item d-flex flex-wrap justify-content-between gap-2"[39m
+  [33mdata-testid[39m=[32m"schedule-slot"[39m
+[36m>[39m
+  [36m<span[39m
+    [33mclass[39m=[32m"fw-semibold"[39m
+  [36m>[39m
+    [0m09:00[0m
+    [0m to [0m
+    [0m09:30[0m
+  [36m</span>[39m
+  [36m<span[39m
+    [33mclass[39m=[32m"badge text-bg-light border align-self-center"[39m
+  [36m>[39m
+    [0mAvailable[0m
+  [36m</span>[39m
+[36m</div>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/slot-maintenance.test.tsx > T-68 specialist slot maintenance UI > offers actions only on future free slots and confirms removal
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Edit"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<div
+  class="list-group-item d-flex flex-wrap justify-content-between gap-2"
+  data-testid="schedule-slot"
+>
+  <span
+    class="fw-semibold"
+  >
+    09:00
+     to 
+    09:30
+  </span>
+  <span
+    class="badge text-bg-light border align-self-center"
+  >
+    Available
+  </span>
+</div>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/slot-maintenance.test.tsx:34:28
+     32|     const user = userEvent.setup();
+     33|     const rows = await screen.findAllByTestId("schedule-slot");
+     34|     expect(within(rows[0]).getByRole("button", { name: "Edit" })).toBe…
+       |                            ^
+     35|     expect(within(rows[0]).getByRole("button", { name: "Remove" })).to…
+     36|     for (const row of rows.slice(1)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/slot-maintenance.test.tsx > T-68 specialist slot maintenance UI > keeps the edit form open and shows an API conflict
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Edit"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<div
+  class="list-group-item d-flex flex-wrap justify-content-between gap-2"
+  data-testid="schedule-slot"
+>
+  <span
+    class="fw-semibold"
+  >
+    09:00
+     to 
+    09:30
+  </span>
+  <span
+    class="badge text-bg-light border align-self-center"
+  >
+    Available
+  </span>
+</div>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/slot-maintenance.test.tsx:53:34
+     51|     const user = userEvent.setup();
+     52|     const row = await screen.findByTestId("schedule-slot");
+     53|     await user.click(within(row).getByRole("button", { name: "Edit" })…
+       |                                  ^
+     54|     expect(screen.getByLabelText("Edit date")).toHaveValue("2030-12-01…
+     55|     expect(screen.getByLabelText("Edit start time")).toHaveValue("09:0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  22:18:35
+   Duration  2.20s (transform 105ms, setup 153ms, collect 427ms, tests 204ms, environment 825ms, prepare 246ms)
+
