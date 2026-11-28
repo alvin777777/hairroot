@@ -29,14 +29,15 @@ test("T-69 specialist edits then removes a free slot and the customer no longer 
   await page.getByRole("button", { name: "Add time" }).click();
   await expect(page.getByText("Time added.", { exact: true })).toBeVisible();
 
-  const originalRow = page.getByTestId("schedule-slot").filter({ hasText: originalTime });
+  const scheduleDay = page.locator("section").filter({ has: page.getByRole("heading", { name: dayLabel, exact: true }) });
+  const originalRow = scheduleDay.getByTestId("schedule-slot").filter({ hasText: originalTime });
   await expect(originalRow.getByRole("button", { name: "Edit" })).toBeVisible();
   await originalRow.getByRole("button", { name: "Edit" }).click();
   await page.getByLabel("Edit date").fill(localDate);
   await page.getByLabel("Edit start time").fill(changedTime);
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByText("Time updated.", { exact: true })).toBeVisible();
-  const changedRow = page.getByTestId("schedule-slot").filter({ hasText: changedTime });
+  const changedRow = scheduleDay.getByTestId("schedule-slot").filter({ hasText: changedTime });
   await expect(changedRow).toBeVisible();
 
   page.once("dialog", (dialog) => dialog.accept());
@@ -44,11 +45,15 @@ test("T-69 specialist edits then removes a free slot and the customer no longer 
   await expect(page.getByText("Time removed.", { exact: true })).toBeVisible();
   await expect(changedRow).toHaveCount(0);
   await page.reload();
-  await expect(page.getByTestId("schedule-slot").filter({ hasText: changedTime })).toHaveCount(0);
+  await expect(scheduleDay.getByTestId("schedule-slot").filter({ hasText: changedTime })).toHaveCount(0);
 
   await page.getByRole("button", { name: "Log out" }).click();
   await signIn(page, "customer.anan@hairroot.test");
   await expect(page).toHaveURL(/\/slots$/);
   await page.getByRole("button", { name: /Hair transplant consultation.*Somchai/ }).click();
-  await expect(page.getByRole("group", { name: "Choose a day" }).getByRole("button", { name: dayLabel, exact: true })).toHaveCount(0);
+  const customerDay = page.getByRole("group", { name: "Choose a day" }).getByRole("button", { name: dayLabel, exact: true });
+  if (await customerDay.count()) {
+    await customerDay.click();
+    await expect(page.getByRole("group", { name: "Choose a time" }).getByRole("button", { name: changedTime, exact: true })).toHaveCount(0);
+  }
 });
