@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { ApiError, Schedule, ScheduleSlot, addMinutes, bangkokToIso, createSlot, dayKey, formatTime, getMySchedules, getScheduleSlots, groupByDay, removeSlot, updateSlot } from "../api.js";
+import { ApiError, Schedule, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, createSlot, createSlotSeries, dayKey, formatDay, formatTime, getMySchedules, getScheduleSlots, groupByDay, removeSlot, updateSlot } from "../api.js";
 
 const DURATIONS = [30, 45, 60, 90, 120];
 
@@ -12,6 +12,9 @@ export default function SchedulePage() {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [duration, setDuration] = useState(30);
+  const [repeatWeekly, setRepeatWeekly] = useState(false);
+  const [weeks, setWeeks] = useState(4);
+  const [skipped, setSkipped] = useState<SeriesResult["skipped"]>([]);
   const [fields, setFields] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -50,12 +53,20 @@ export default function SchedulePage() {
     setFields({});
     setError(null);
     setNotice(null);
+    setSkipped([]);
     setSubmitting(true);
     try {
       const startAt = bangkokToIso(date, time);
-      await createSlot(scheduleId, startAt, addMinutes(startAt, duration));
+      const endAt = addMinutes(startAt, duration);
+      if (repeatWeekly) {
+        const result = await createSlotSeries(scheduleId, startAt, endAt, weeks);
+        setSkipped(result.skipped);
+        setNotice(`Added ${result.created.length} of ${weeks} times.`);
+      } else {
+        await createSlot(scheduleId, startAt, endAt);
+        setNotice("Time added.");
+      }
       setTime("");
-      setNotice("Time added.");
       await loadSlots(scheduleId);
     } catch (err) {
       setFields(err instanceof ApiError ? err.fields : {});
@@ -120,6 +131,13 @@ export default function SchedulePage() {
     <div style={{ maxWidth: 720 }}>
       <h1 className="h4 mb-3">My schedule</h1>
       {notice && <div className="alert alert-success" role="status">{notice}</div>}
+      {skipped.length > 0 && (
+        <ul className="list-group mb-3" aria-label="Skipped weekly times">
+          {skipped.map((item) => <li className="list-group-item" key={item.startAt}>
+            {formatDay(item.startAt)}, {formatTime(item.startAt)}: {item.code === "SLOT_OVERLAP" ? "Overlaps another slot" : "Already in the past"}
+          </li>)}
+        </ul>
+      )}
       <div className="mb-3">
         <label htmlFor="schedule" className="form-label">Service</label>
         <select id="schedule" className="form-select" value={scheduleId ?? ""} onChange={(e) => setScheduleId(Number(e.target.value))}>
@@ -143,12 +161,24 @@ export default function SchedulePage() {
             </div>
             <div className="col-sm-4">
               <label htmlFor="duration" className="form-label">Duration</label>
-              <select id="duration" className="form-select" value={duration} onChange={(e) => setDuration(Number(e.target.value))}>
+              <select id="duration" className={`form-select ${fields.endAt ? "is-invalid" : ""}`} value={duration} onChange={(e) => setDuration(Number(e.target.value))}>
                 {DURATIONS.map((d) => <option key={d} value={d}>{d} minutes</option>)}
               </select>
+              {fields.endAt && <div className="invalid-feedback">{fields.endAt}</div>}
             </div>
             <div className="col-12">
-              <button type="submit" className="btn btn-primary" disabled={submitting}>{submitting ? "Saving…" : "Add time"}</button>
+              <div className="form-check">
+                <input id="repeat-weekly" className="form-check-input" type="checkbox" checked={repeatWeekly} onChange={(event) => setRepeatWeekly(event.target.checked)} />
+                <label htmlFor="repeat-weekly" className="form-check-label">Repeat weekly</label>
+              </div>
+            </div>
+            {repeatWeekly && <div className="col-sm-4">
+              <label htmlFor="weeks" className="form-label">Number of weeks</label>
+              <input id="weeks" type="number" min={2} max={12} step={1} className={`form-control ${fields.weeks ? "is-invalid" : ""}`} value={weeks} onChange={(event) => setWeeks(Number(event.target.value))} />
+              {fields.weeks && <div className="invalid-feedback">{fields.weeks}</div>}
+            </div>}
+            <div className="col-12">
+              <button type="submit" className="btn btn-primary" disabled={submitting}>{submitting ? "Saving…" : repeatWeekly ? `Add ${weeks} weekly times` : "Add time"}</button>
             </div>
           </form>
         </div>

@@ -2,7 +2,7 @@ import { Router } from "express";
 import { asStaff, currentUser } from "../middleware/auth.js";
 import { getPrisma } from "../prisma.js";
 import { forbidden, notFound } from "../services/httpError.js";
-import { createSlot, editSlot, parseSlotTimes, removeSlot } from "../services/slots.js";
+import { createSlot, createWeeklySeries, editSlot, parseSeriesInput, parseSlotTimes, removeSlot } from "../services/slots.js";
 
 export const schedulesRouter = Router();
 
@@ -49,6 +49,16 @@ schedulesRouter.delete("/:id/slots/:slotId", ...asStaff, async (req, res, next) 
     const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
     await removeSlot(schedule.id, parseSlotId(req.params.slotId));
     res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+});
+
+schedulesRouter.post("/:id/slots/series", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const { startAt, endAt, weeks } = parseSeriesInput(req.body);
+    res.json(await createWeeklySeries(schedule.id, startAt, endAt, weeks));
   } catch (err) {
     next(err);
   }
