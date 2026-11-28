@@ -1,0 +1,72 @@
+
+> hairroot-server@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/lab5-deploy-workflow/hairroot/server
+
+ ✓ tests/slot-maintenance.api.test.ts (6 tests) 3478ms
+   ✓ F-09 specialist slot maintenance > T-62 edits one future free slot and changes the available time without changing its ID 503ms
+   ✓ F-09 specialist slot maintenance > T-63 rejects invalid edits but accepts adjacent and self-overlapping edits 364ms
+   ✓ F-09 specialist slot maintenance > T-64 soft-removes a free slot, hides it, and allows replacement at the same time 403ms
+   ✓ F-09 specialist slot maintenance > T-65 preserves active and cancelled booking rules and rejects started slots 433ms
+   ✓ F-09 specialist slot maintenance > T-66 enforces role, assignment, schedule/slot pairing and removed-slot concealment 383ms
+   ✓ F-09 specialist slot maintenance > T-67 serializes book/remove, book/edit and move/remove races across ten fresh windows 1391ms
+ ✓ tests/rescheduling.api.test.ts (6 tests) 2505ms
+   ✓ F-07 rescheduling > T-46 moves the same row, preserves topic, and updates both availability and schedule 440ms
+   ✓ F-07 rescheduling > T-47 allows exactly 24 hours but rejects one millisecond less 366ms
+   ✓ F-07 rescheduling > T-48 denies anonymous, staff, another owner, and invalid booking IDs 328ms
+   ✓ F-07 rescheduling > T-49 rejects taken, past, missing, same and invalid targets, and cancelled bookings 452ms
+   ✓ F-07 rescheduling > T-50 races moving with booking, two moves, and cancellation 403ms
+   ✓ F-07 rescheduling > T-51 permits moving to a legacy 15-minute slot 515ms
+ ✓ tests/bookings.api.test.ts (10 tests) 3462ms
+   ✓ booking > T-14 lists only future unbooked slots with no customer information (AC-14) 425ms
+   ✓ booking > T-11c keeps a legacy 15-minute slot visible and bookable without changing its times (AC-11, AC-14, AC-15) 323ms
+   ✓ booking > T-15b enforces the topic length after trimming (AC-15b) 330ms
+   ✓ booking > HR-F01 rejects emoji anywhere in a topic without consuming a slot (AC-15b) 442ms
+   ✓ booking > T-17 lets exactly one of 20 competing customers book the slot (AC-17) 643ms
+ ✓ tests/overlap.api.test.ts (6 tests) 3015ms
+   ✓ F-08 active booking overlap protection > T-54 rejects partial, contained, covering and identical overlap across schedules 424ms
+   ✓ F-08 active booking overlap protection > T-55 allows adjacent times, another customer, and a slot freed by cancellation 381ms
+   ✓ F-08 active booking overlap protection > T-56 excludes the moving booking but checks the customer's other active bookings 332ms
+   ✓ F-08 active booking overlap protection > T-57 serializes booking+booking and booking+move races for one customer over ten fresh time windows 1144ms
+   ✓ F-08 active booking overlap protection > T-58 keeps legacy overlapping rows readable, movable away and cancellable 360ms
+   ✓ F-08 active booking overlap protection > T-59 checks an expired slot before overlap and own overlap before a taken target 372ms
+ ✓ tests/booking-views.api.test.ts (6 tests) 2422ms
+   ✓ booking views and access control > T-20 lists only the customer's own bookings and opens one (AC-20) 477ms
+   ✓ booking views and access control > T-21 hides another customer's booking behind a 404 (AC-21) 398ms
+   ✓ booking views and access control > T-22 shows an assigned specialist the schedule's slots and bookings (AC-22) 363ms
+   ✓ booking views and access control > T-23 denies an unassigned specialist a schedule's bookings (AC-23) 356ms
+   ✓ booking views and access control > T-05 rejects every protected endpoint without a session (AC-05) 398ms
+   ✓ booking views and access control > T-06 enforces roles on the backend and changes nothing (AC-06) 428ms
+ ✓ tests/recurring-slots.api.test.ts (6 tests) 4721ms
+   ✓ F-10 weekly recurring slots > T-70 creates four weekly Bangkok occurrences visible to customers 482ms
+   ✓ F-10 weekly recurring slots > T-71 skips one overlap but accepts adjacent and removed-slot occurrences 409ms
+   ✓ F-10 weekly recurring slots > T-72 skips a past first occurrence and creates later weeks 369ms
+   ✓ F-10 weekly recurring slots > T-73 rejects malformed series requests without creating any slot 374ms
+   ✓ F-10 weekly recurring slots > T-74 enforces authentication, assigned specialist and schedule ID 331ms
+   ✓ F-10 weekly recurring slots > T-75 resolves ten parallel three-week series without duplicate live slots 2755ms
+ ✓ tests/cancellation.api.test.ts (4 tests) 1703ms
+   ✓ F-06 customer cancellation > T-40 cancels and retains the row, reopens the slot, and lets another customer book it (AC-35) 574ms
+   ✓ F-06 customer cancellation > T-41 permits exactly 24 hours and rejects one millisecond later (AC-36) 392ms
+   ✓ F-06 customer cancellation > T-42 denies anonymous, staff and another customer without changing the row (AC-37) 341ms
+   ✓ F-06 customer cancellation > T-43 reports only one success under concurrent cancellation and rejects a repeat (AC-38) 394ms
+ ✓ tests/auth.api.test.ts (8 tests) 1740ms
+ ✓ tests/slots.api.test.ts (8 tests) 2229ms
+   ✓ slot creation > lists only the specialist's own schedules 331ms
+   ✓ slot creation > T-12c lets only one of several competing overlapping requests succeed (AC-12) 312ms
+ ✓ tests/popularity.api.test.ts (2 tests) 454ms
+ ✓ tests/seed.test.ts (5 tests) 2067ms
+   ✓ seedDemo > is safe to rerun: it keeps bookings and creates no duplicates 728ms
+   ✓ seedDemo > stores the demo password only as a hash taken from the options 544ms
+   ✓ seedDemo > wipes existing data when a reset is requested 790ms
+ ✓ tests/origins.api.test.ts (2 tests) 161ms
+ ✓ tests/version.api.test.ts (3 tests) 46ms
+ ✓ tests/ready.api.test.ts (3 tests) 86ms
+ ✓ tests/slots.unit.test.ts (2 tests) 3ms
+ ✓ tests/password.unit.test.ts (1 test) 169ms
+
+ Test Files  16 passed (16)
+      Tests  78 passed (78)
+   Start at  04:11:42
+   Duration  46.18s (transform 376ms, setup 0ms, collect 6.05s, tests 28.26s, environment 4ms, prepare 2.04s)
