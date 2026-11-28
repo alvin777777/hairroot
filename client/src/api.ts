@@ -55,6 +55,12 @@ export interface Schedule {
 export const getMySchedules = () => apiFetch<{ schedules: Schedule[] }>("/api/schedules/mine");
 export const createSlot = (scheduleId: number, startAt: string, endAt: string) =>
   apiFetch(`/api/schedules/${scheduleId}/slots`, { method: "POST", body: JSON.stringify({ startAt, endAt }) });
+export const updateSlot = (scheduleId: number, slotId: number, startAt: string, endAt: string) =>
+  apiFetch<{ slot: { id: number; scheduleId: number; startAt: string; endAt: string } }>(
+    `/api/schedules/${scheduleId}/slots/${slotId}`, { method: "PATCH", body: JSON.stringify({ startAt, endAt }) }
+  );
+export const removeSlot = (scheduleId: number, slotId: number) =>
+  apiFetch<void>(`/api/schedules/${scheduleId}/slots/${slotId}`, { method: "DELETE" });
 
 export interface SlotView {
   id: number;

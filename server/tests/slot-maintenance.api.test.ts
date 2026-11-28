@@ -34,7 +34,7 @@ describe("F-09 specialist slot maintenance", () => {
     } });
   }
   const times = (start: Date, end: Date) => ({ startAt: start.toISOString(), endAt: end.toISOString() });
-  const patch = (id: number | string, body: unknown, cookie = staff, schedule = scheduleId) =>
+  const patch = (id: number | string, body: Record<string, unknown>, cookie = staff, schedule = scheduleId) =>
     api().patch(`/api/schedules/${schedule}/slots/${id}`).set("Cookie", cookie).send(body);
   const remove = (id: number | string, cookie = staff, schedule = scheduleId) =>
     api().delete(`/api/schedules/${schedule}/slots/${id}`).set("Cookie", cookie);

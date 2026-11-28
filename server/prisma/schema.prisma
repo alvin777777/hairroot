@@ -57,6 +57,7 @@ model Slot {
   schedule   Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
   startAt    DateTime
   endAt      DateTime
+  removedAt  DateTime?
   createdAt  DateTime @default(now())
   bookings   Booking[]
 

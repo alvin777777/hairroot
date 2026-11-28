@@ -14,6 +14,13 @@ async function withLockedCustomer<T>(customerId: number, write: (tx: Prisma.Tran
   });
 }
 
+async function lockedLiveTarget(tx: Prisma.TransactionClient, slotId: number) {
+  await tx.$queryRaw`SELECT id FROM "Slot" WHERE id = ${slotId} FOR SHARE`;
+  const slot = await tx.slot.findUnique({ where: { id: slotId }, select: { startAt: true, endAt: true, removedAt: true } });
+  if (!slot || slot.removedAt) throw notFound("Slot");
+  return slot;
+}
+
 async function ensureNoCustomerOverlap(
   tx: Prisma.TransactionClient,
   customerId: number,
@@ -50,7 +57,7 @@ function containsEmoji(topic: string) {
 export async function listAvailableSlots(now = new Date()) {
   return getPrisma().slot.findMany({
     ...slotView,
-    where: { startAt: { gt: now }, bookings: { none: { status: "ACTIVE" } } },
+    where: { removedAt: null, startAt: { gt: now }, bookings: { none: { status: "ACTIVE" } } },
     orderBy: { startAt: "asc" },
   });
 }
@@ -82,8 +89,7 @@ export function parseRescheduleInput(body: { slotId?: unknown } | undefined) {
 export async function createBooking(customerId: number, slotId: number, topic: string, now?: Date) {
   try {
     return await withLockedCustomer(customerId, async (tx) => {
-      const slot = await tx.slot.findUnique({ where: { id: slotId }, select: { startAt: true, endAt: true } });
-      if (!slot) throw notFound("Slot");
+      const slot = await lockedLiveTarget(tx, slotId);
       if (slot.startAt.getTime() <= (now ?? new Date()).getTime()) {
         throw new HttpError(422, "SLOT_NOT_BOOKABLE", "This time has already started and can no longer be booked.");
       }
@@ -129,8 +135,7 @@ export async function rescheduleOwnedBooking(id: number, customerId: number, tar
       if (targetSlotId === booking.slotId) {
         throw new HttpError(422, "SAME_SLOT", "Choose a different time for this booking.");
       }
-      const target = await tx.slot.findUnique({ where: { id: targetSlotId }, select: { startAt: true, endAt: true } });
-      if (!target) throw notFound("Slot");
+      const target = await lockedLiveTarget(tx, targetSlotId);
       if (target.startAt.getTime() <= checkedAt.getTime()) {
         throw new HttpError(422, "SLOT_NOT_BOOKABLE", "This time has already started and can no longer be booked.");
       }
