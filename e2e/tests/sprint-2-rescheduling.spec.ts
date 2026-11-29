@@ -64,8 +64,9 @@ test("T-53 a moved booking survives reload and updates the specialist schedule",
 
   await page.getByRole("button", { name: "Log out" }).click();
   await signIn(page, SPECIALIST);
-  const oldSlot = page.getByTestId("schedule-slot").filter({ hasText: oldTime });
-  const newSlot = page.getByTestId("schedule-slot").filter({ hasText: newTime });
+  const scheduleDay = page.locator("section").filter({ has: page.getByRole("heading", { name: dayLabel, exact: true }) });
+  const oldSlot = scheduleDay.getByTestId("schedule-slot").filter({ hasText: oldTime });
+  const newSlot = scheduleDay.getByTestId("schedule-slot").filter({ hasText: newTime });
   await expect(oldSlot).toContainText("Available");
   await expect(newSlot).toContainText("Booked");
   await expect(newSlot).toContainText(topic);

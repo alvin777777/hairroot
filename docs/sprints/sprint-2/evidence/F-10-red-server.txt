@@ -1,0 +1,149 @@
+
+> hairroot-server@0.1.0 test
+> vitest run recurring-slots.api.test.ts
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/lab5-deploy-workflow/hairroot/server
+
+ ❯ tests/recurring-slots.api.test.ts (6 tests | 6 failed) 1644ms
+   × F-10 weekly recurring slots > T-70 creates four weekly Bangkok occurrences visible to customers 358ms
+     → expected 404 to be 200 // Object.is equality
+   × F-10 weekly recurring slots > T-71 skips one overlap but accepts adjacent and removed-slot occurrences 274ms
+     → expected 404 to be 200 // Object.is equality
+   × F-10 weekly recurring slots > T-72 skips a past first occurrence and creates later weeks 270ms
+     → expected 404 to be 200 // Object.is equality
+   × F-10 weekly recurring slots > T-73 rejects malformed series requests without creating any slot 247ms
+     → expected [ 404, 'NOT_FOUND' ] to deeply equal [ 400, 'VALIDATION_ERROR' ]
+   × F-10 weekly recurring slots > T-74 enforces authentication, assigned specialist and schedule ID 247ms
+     → expected 404 to be 401 // Object.is equality
+   × F-10 weekly recurring slots > T-75 resolves ten parallel three-week series without duplicate live slots 247ms
+     → expected [ 404, 404 ] to deeply equal [ 200, 200 ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/recurring-slots.api.test.ts > F-10 weekly recurring slots > T-70 creates four weekly Bangkok occurrences visible to customers
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/recurring-slots.api.test.ts:38:27
+     36|   it("T-70 creates four weekly Bangkok occurrences visible to customer…
+     37|     const result = await series(body());
+     38|     expect(result.status).toBe(200);
+       |                           ^
+     39|     expect(result.body.skipped).toEqual([]);
+     40|     expect(result.body.created).toHaveLength(4);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/recurring-slots.api.test.ts > F-10 weekly recurring slots > T-71 skips one overlap but accepts adjacent and removed-slot occurrences
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/recurring-slots.api.test.ts:58:27
+     56|     await getPrisma().slot.create({ data: { scheduleId, startAt: at(3)…
+     57|     const result = await series(body());
+     58|     expect(result.status).toBe(200);
+       |                           ^
+     59|     expect(result.body.created.map((slot: { startAt: string }) => slot…
+     60|     expect(result.body.skipped).toEqual([{ startAt: at(1).toISOString(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/recurring-slots.api.test.ts > F-10 weekly recurring slots > T-72 skips a past first occurrence and creates later weeks
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/recurring-slots.api.test.ts:67:27
+     65|     first.setUTCHours(3, 0, 0, 0);
+     66|     const result = await series(body(3));
+     67|     expect(result.status).toBe(200);
+       |                           ^
+     68|     expect(result.body.skipped).toEqual([{ startAt: at(0).toISOString(…
+     69|     expect(result.body.created.map((slot: { startAt: string }) => slot…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/recurring-slots.api.test.ts > F-10 weekly recurring slots > T-73 rejects malformed series requests without creating any slot
+AssertionError: expected [ 404, 'NOT_FOUND' ] to deeply equal [ 400, 'VALIDATION_ERROR' ]
+
+- Expected
++ Received
+
+  Array [
+-   400,
+-   "VALIDATION_ERROR",
++   404,
++   "NOT_FOUND",
+  ]
+
+ ❯ tests/recurring-slots.api.test.ts:80:49
+     78|     ] as const) {
+     79|       const result = await series(data);
+     80|       expect([result.status, result.body.code]).toEqual([400, "VALIDAT…
+       |                                                 ^
+     81|       expect(result.body.fields[field]).toEqual(expect.any(String));
+     82|       expect(await getPrisma().slot.count()).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/recurring-slots.api.test.ts > F-10 weekly recurring slots > T-74 enforces authentication, assigned specialist and schedule ID
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/recurring-slots.api.test.ts:91:48
+     89|       [series(body(), customer), 403], [series(body(), otherStaff), 40…
+     90|       [api().post("/api/schedules/abc/slots/series").set("Cookie", sta…
+     91|     ] as const) expect((await request).status).toBe(status);
+       |                                                ^
+     92|     expect(await getPrisma().slot.count()).toBe(0);
+     93|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/recurring-slots.api.test.ts > F-10 weekly recurring slots > T-75 resolves ten parallel three-week series without duplicate live slots
+AssertionError: expected [ 404, 404 ] to deeply equal [ 200, 200 ]
+
+- Expected
++ Received
+
+  Array [
+-   200,
+-   200,
++   404,
++   404,
+  ]
+
+ ❯ tests/recurring-slots.api.test.ts:100:36
+     98|       first.setUTCHours(3, 0, 0, 0);
+     99|       const [a, b] = await Promise.all([series(body(3)), series(body(3…
+    100|       expect([a.status, b.status]).toEqual([200, 200]);
+       |                                    ^
+    101|       for (const week of [0, 1, 2]) {
+    102|         const time = at(week).toISOString();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  04:06:00
+   Duration  6.96s (transform 200ms, setup 0ms, collect 2.09s, tests 1.64s, environment 0ms, prepare 814ms)
