@@ -26,6 +26,8 @@ The operation is deliberately **not** all-or-nothing: FR-12 asks for one operati
 
 Each occurrence is inserted on its own. The exclusion constraint `slot_no_overlap` (live slots only) decides races with another write on the same schedule; a constraint violation is reported as that occurrence's `SLOT_OVERLAP`, not as a failure of the request.
 
+If PostgreSQL aborts an occurrence insert with deadlock 40P01, retry only that occurrence; its final outcome is still either created or skipped as SLOT_OVERLAP.
+
 ## API
 
 `POST /api/schedules/:id/slots/series`, staff session required.
