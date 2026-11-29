@@ -1,0 +1,159 @@
+
+> hairroot-server@0.1.0 test
+> vitest run specialist-cancellation.api.test.ts
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/lab5-deploy-workflow/hairroot/server
+
+ ❯ tests/specialist-cancellation.api.test.ts (6 tests | 6 failed) 2092ms
+   × F-11 specialist cancellation > T-78 records staff, time and trimmed reason while reopening the slot 515ms
+     → expected 404 to be 200 // Object.is equality
+   × F-11 specialist cancellation > T-79 validates 3–200 code points, trimming and the no-emoji rule 322ms
+     → expected 404 to be 400 // Object.is equality
+   × F-11 specialist cancellation > T-80 permits one-hour notice, rejects started and already cancelled bookings 306ms
+     → expected 404 to be 200 // Object.is equality
+   × F-11 specialist cancellation > T-81 enforces role, schedule ownership and IDs without changing the row 307ms
+     → expected 404 to be 401 // Object.is equality
+   × F-11 specialist cancellation > T-82 resolves customer-cancel and customer-move races over ten fresh bookings 330ms
+     → expected [ 200, 404 ] to deeply equal [ 200, 409 ]
+   × F-11 specialist cancellation > T-83 records CUSTOMER and time on the existing customer cancellation path 311ms
+     → expected { id: 1, status: 'CANCELLED', …(3) } to match object { cancelledBy: 'CUSTOMER', …(1) }
+(10 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/specialist-cancellation.api.test.ts > F-11 specialist cancellation > T-78 records staff, time and trimmed reason while reopening the slot
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/specialist-cancellation.api.test.ts:48:27
+     46|     const { id, slotId } = await booking(new Date(Date.now() + 3 * DAY…
+     47|     const result = await cancel(id, "  Doctor unavailable  ");
+     48|     expect(result.status).toBe(200);
+       |                           ^
+     49|     expect(result.body.booking).toMatchObject({ id, slotId, status: "C…
+     50|     expect(new Date(result.body.booking.cancelledAt).getTime()).toBeGr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/specialist-cancellation.api.test.ts > F-11 specialist cancellation > T-79 validates 3–200 code points, trimming and the no-emoji rule
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/specialist-cancellation.api.test.ts:68:29
+     66|       const { id } = await booking(new Date(Date.now() + 3 * DAY + ind…
+     67|       const result = await cancel(id, reason);
+     68|       expect(result.status).toBe(status);
+       |                             ^
+     69|       if (status === 400) {
+     70|         expect(result.body).toMatchObject({ code: "VALIDATION_ERROR", …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/specialist-cancellation.api.test.ts > F-11 specialist cancellation > T-80 permits one-hour notice, rejects started and already cancelled bookings
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/specialist-cancellation.api.test.ts:78:66
+     76|   it("T-80 permits one-hour notice, rejects started and already cancel…
+     77|     const soon = await booking(new Date(Date.now() + HOUR));
+     78|     expect((await cancel(soon.id, "Doctor unavailable")).status).toBe(…
+       |                                                                  ^
+     79|     const started = await slot(new Date(Date.now() - HOUR));
+     80|     const customerId = (await getPrisma().user.findUniqueOrThrow({ whe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/specialist-cancellation.api.test.ts > F-11 specialist cancellation > T-81 enforces role, schedule ownership and IDs without changing the row
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/specialist-cancellation.api.test.ts:94:58
+     92|     const path = `/api/schedules/${firstSchedule}/bookings/${id}/cance…
+     93|     const reason = { reason: "Doctor unavailable" };
+     94|     expect((await api().post(path).send(reason)).status).toBe(401);
+       |                                                          ^
+     95|     expect((await cancel(id, reason.reason, customer)).status).toBe(40…
+     96|     expect((await cancel(id, reason.reason, otherStaff)).status).toBe(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/specialist-cancellation.api.test.ts > F-11 specialist cancellation > T-82 resolves customer-cancel and customer-move races over ten fresh bookings
+AssertionError: expected [ 200, 404 ] to deeply equal [ 200, 409 ]
+
+- Expected
++ Received
+
+  Array [
+    200,
+-   409,
++   404,
+  ]
+
+ ❯ tests/specialist-cancellation.api.test.ts:109:56
+    107|       const a = await booking(new Date(base));
+    108|       const [staffA, customerA] = await Promise.all([cancel(a.id, "Doc…
+    109|       expect([staffA.status, customerA.status].sort()).toEqual([200, 4…
+       |                                                        ^
+    110|       const rowA = await getPrisma().booking.findUniqueOrThrow({ where…
+    111|       expect(rowA.status).toBe("CANCELLED");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/specialist-cancellation.api.test.ts > F-11 specialist cancellation > T-83 records CUSTOMER and time on the existing customer cancellation path
+AssertionError: expected { id: 1, status: 'CANCELLED', …(3) } to match object { cancelledBy: 'CUSTOMER', …(1) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  Object {
+-   "cancelReason": null,
+-   "cancelledBy": "CUSTOMER",
++   "createdAt": "2026-11-29T07:16:13.343Z",
++   "id": 1,
++   "slot": Object {
++     "endAt": "2026-12-02T08:16:13.330Z",
++     "id": 1,
++     "scheduleName": "First clinic",
++     "specialistName": "clinic-staff@example.test",
++     "startAt": "2026-12-02T07:16:13.330Z",
++   },
++   "status": "CANCELLED",
++   "topic": "Clinic visit",
+  }
+
+ ❯ tests/specialist-cancellation.api.test.ts:136:35
+    134|     const response = await customerCancel(id);
+    135|     expect(response.status).toBe(200);
+    136|     expect(response.body.booking).toMatchObject({ cancelledBy: "CUSTOM…
+       |                                   ^
+    137|     expect(new Date(response.body.booking.cancelledAt).getTime()).toBe…
+    138|     expect(await getPrisma().booking.findUniqueOrThrow({ where: { id }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  14:16:07
+   Duration  6.05s (transform 184ms, setup 0ms, collect 957ms, tests 2.09s, environment 0ms, prepare 140ms)
