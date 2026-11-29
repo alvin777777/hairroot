@@ -15,9 +15,10 @@ const started = {
   booking: { id: 8, topic: "Old visit", customer: { id: 3, name: "Customer" } },
 };
 
-function schedule() {
+function schedule(nextSlots?: api.ScheduleSlot[]) {
   vi.spyOn(api, "getMySchedules").mockResolvedValue({ schedules: [{ id: 5, name: "Consultation" }] });
-  const load = vi.spyOn(api, "getScheduleSlots").mockResolvedValue({ slots: [future, started] });
+  const load = vi.spyOn(api, "getScheduleSlots").mockResolvedValue({ slots: nextSlots ?? [future, started] });
+  if (nextSlots) load.mockResolvedValueOnce({ slots: [future, started] });
   render(<SchedulePage />);
   return load;
 }
@@ -26,7 +27,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("T-84 specialist cancellation UI", () => {
   it("offers cancellation only for an upcoming booking and shows its saved success", async () => {
-    const load = schedule();
+    const load = schedule([{ ...future, booking: null }, started]);
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({
       ok: true, status: 200,
       json: async () => ({ booking: { id: 7, status: "CANCELLED", slotId: 11, cancelledBy: "STAFF", cancelledAt: "2030-01-01T00:00:00Z", cancelReason: "Doctor unavailable" } }),
@@ -40,6 +41,7 @@ describe("T-84 specialist cancellation UI", () => {
     expect(fetchSpy).toHaveBeenCalledWith(expect.stringContaining("/schedules/5/bookings/7/cancel"), expect.objectContaining({ method: "POST" }));
     expect(await screen.findByText("Booking cancelled. The customer can see your reason.")).toBeVisible();
     expect(load).toHaveBeenCalledTimes(2);
+    expect(await screen.findByText("Available")).toBeVisible();
   });
 
   it("keeps reason validation under the field, then reloads on a conflict", async () => {
@@ -69,7 +71,8 @@ describe("T-84 specialist cancellation UI", () => {
     vi.spyOn(api, "getBooking").mockResolvedValue({ booking: cancelled });
     render(<MemoryRouter initialEntries={["/bookings/7"]}><Routes><Route path="/bookings/:id" element={<BookingDetail />} /></Routes></MemoryRouter>);
     expect(await screen.findByText("Cancelled by the clinic")).toBeVisible();
-    expect(screen.getByText("Reason: Doctor unavailable")).toBeVisible();
+    expect(screen.getByText("Reason:")).toBeVisible();
+    expect(screen.getByText("Doctor unavailable")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Change time" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Cancel booking" })).not.toBeInTheDocument();
   });

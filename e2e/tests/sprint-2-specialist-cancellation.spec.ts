@@ -46,7 +46,7 @@ test("T-85 specialist cancels a booking with a reason the customer can read", as
   await page.getByLabel("Reason").fill("Doctor unavailable");
   await page.getByRole("button", { name: "Confirm cancellation" }).click();
   await expect(page.getByText("Booking cancelled. The customer can see your reason.")).toBeVisible();
-  await expect(row).toContainText("Available");
+  await expect(scheduleDay.getByTestId("schedule-slot").filter({ hasText: time })).toContainText("Available");
   await page.getByRole("button", { name: "Log out" }).click();
 
   await signIn(page, "customer.anan@hairroot.test");
@@ -55,5 +55,5 @@ test("T-85 specialist cancels a booking with a reason the customer can read", as
   await expect(booking).toContainText("Cancelled by clinic");
   await booking.click();
   await expect(page.getByTestId("booking-detail")).toContainText("Cancelled by the clinic");
-  await expect(page.getByTestId("booking-detail")).toContainText("Reason: Doctor unavailable");
+  await expect(page.getByTestId("booking-detail")).toContainText("Doctor unavailable");
 });

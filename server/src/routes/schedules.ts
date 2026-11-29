@@ -2,6 +2,7 @@ import { Router } from "express";
 import { asStaff, currentUser } from "../middleware/auth.js";
 import { getPrisma } from "../prisma.js";
 import { forbidden, notFound } from "../services/httpError.js";
+import { cancelBySpecialist } from "../services/bookings.js";
 import { createSlot, createWeeklySeries, editSlot, parseSeriesInput, parseSlotTimes, removeSlot } from "../services/slots.js";
 
 export const schedulesRouter = Router();
@@ -18,6 +19,12 @@ async function assignedSchedule(rawId: string, specialistId: number) {
 function parseSlotId(rawId: string) {
   const id = Number(rawId);
   if (!Number.isSafeInteger(id) || id <= 0 || id > 2_147_483_647) throw notFound("Slot");
+  return id;
+}
+
+function parseBookingId(rawId: string) {
+  const id = Number(rawId);
+  if (!Number.isSafeInteger(id) || id <= 0 || id > 2_147_483_647) throw notFound("Booking");
   return id;
 }
 
@@ -49,6 +56,20 @@ schedulesRouter.delete("/:id/slots/:slotId", ...asStaff, async (req, res, next) 
     const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
     await removeSlot(schedule.id, parseSlotId(req.params.slotId));
     res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+});
+
+schedulesRouter.post("/:id/bookings/:bookingId/cancel", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const bookingId = parseBookingId(req.params.bookingId);
+    const booking = await cancelBySpecialist(schedule.id, bookingId, req.body?.reason);
+    res.json({ booking: {
+      id: booking.id, status: booking.status, slotId: booking.slotId,
+      cancelledBy: booking.cancelledBy, cancelledAt: booking.cancelledAt, cancelReason: booking.cancelReason,
+    } });
   } catch (err) {
     next(err);
   }

@@ -26,6 +26,8 @@ function serializeBooking(booking: BookingRow) {
     status: booking.status,
     topic: booking.topic,
     createdAt: booking.createdAt,
+    cancelledBy: booking.cancelledBy,
+    cancelReason: booking.cancelReason,
     slot: serializeSlot(booking.slot),
   };
 }

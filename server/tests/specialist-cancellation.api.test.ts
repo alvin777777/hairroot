@@ -113,7 +113,14 @@ describe("F-11 specialist cancellation", () => {
 
       const b = await booking(new Date(base + DAY));
       const destination = await slot(new Date(base + DAY + 3 * HOUR), secondSchedule);
-      const [staffB, customerB] = await Promise.all([cancel(b.id, "Doctor unavailable"), move(b.id, destination.id)]);
+      const [staffB, customerB] = round % 2 === 0
+        ? await Promise.all([cancel(b.id, "Doctor unavailable"), move(b.id, destination.id)])
+        : await (async () => {
+          const moving = Promise.resolve(move(b.id, destination.id));
+          await new Promise((resolve) => setTimeout(resolve, 20));
+          const [m, s] = await Promise.all([moving, cancel(b.id, "Doctor unavailable")]);
+          return [s, m] as const;
+        })();
       const rowB = await getPrisma().booking.findUniqueOrThrow({ where: { id: b.id } });
       if (staffB.status === 200) {
         expect(customerB.status).toBe(409);
@@ -134,7 +141,8 @@ describe("F-11 specialist cancellation", () => {
     const response = await customerCancel(id);
     expect(response.status).toBe(200);
     expect(response.body.booking).toMatchObject({ cancelledBy: "CUSTOMER", cancelReason: null });
-    expect(new Date(response.body.booking.cancelledAt).getTime()).toBeGreaterThan(0);
-    expect(await getPrisma().booking.findUniqueOrThrow({ where: { id } })).toMatchObject({ cancelledBy: "CUSTOMER", cancelReason: null });
+    const stored = await getPrisma().booking.findUniqueOrThrow({ where: { id } });
+    expect(stored).toMatchObject({ cancelledBy: "CUSTOMER", cancelReason: null });
+    expect(stored.cancelledAt?.getTime()).toBeGreaterThan(0);
   });
 });

@@ -78,6 +78,16 @@ export function parseBookingInput(body: { slotId?: unknown; topic?: unknown } | 
   return { slotId: slotId as number, topic };
 }
 
+function parseCancellationReason(value: unknown) {
+  const reason = typeof value === "string" ? value.trim() : "";
+  const length = Array.from(reason).length;
+  if (containsEmoji(reason)) throw validation({ reason: "Reasons cannot contain emoji." });
+  if (length < MIN_TOPIC || length > MAX_TOPIC) {
+    throw validation({ reason: `Enter a reason of ${MIN_TOPIC} to ${MAX_TOPIC} characters.` });
+  }
+  return reason;
+}
+
 export function parseRescheduleInput(body: { slotId?: unknown } | undefined) {
   const slotId = body?.slotId;
   if (typeof slotId !== "number" || !Number.isSafeInteger(slotId) || slotId <= 0 || slotId > 2_147_483_647) {
@@ -171,10 +181,31 @@ export async function cancelOwnedBooking(id: number, customerId: number, now = n
   // Match the slot read for the cutoff too, so a concurrent move cannot be cancelled using stale slot data.
   const changed = await prisma.booking.updateMany({
     where: { id, customerId, status: "ACTIVE", slotId: booking.slotId },
-    data: { status: "CANCELLED" },
+    data: { status: "CANCELLED", cancelledBy: "CUSTOMER", cancelledAt: now },
   });
   if (changed.count !== 1) {
     throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
   }
   return prisma.booking.findUniqueOrThrow({ where: { id }, include: { slot: slotView } });
+}
+
+export async function cancelBySpecialist(scheduleId: number, bookingId: number, rawReason: unknown, now = new Date()) {
+  const prisma = getPrisma();
+  const booking = await prisma.booking.findUnique({ where: { id: bookingId }, include: { slot: true } });
+  if (!booking || booking.slot.scheduleId !== scheduleId) throw notFound("Booking");
+  if (booking.status !== "ACTIVE") {
+    throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
+  }
+  if (booking.slot.startAt.getTime() <= now.getTime()) {
+    throw new HttpError(422, "BOOKING_STARTED", "This booking has already started.");
+  }
+  const reason = parseCancellationReason(rawReason);
+  const changed = await prisma.booking.updateMany({
+    where: { id: bookingId, status: "ACTIVE", slotId: booking.slotId },
+    data: { status: "CANCELLED", cancelledBy: "STAFF", cancelledAt: now, cancelReason: reason },
+  });
+  if (changed.count !== 1) {
+    throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
+  }
+  return prisma.booking.findUniqueOrThrow({ where: { id: bookingId } });
 }
