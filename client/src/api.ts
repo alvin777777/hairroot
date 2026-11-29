@@ -55,6 +55,14 @@ export interface Schedule {
 export const getMySchedules = () => apiFetch<{ schedules: Schedule[] }>("/api/schedules/mine");
 export const createSlot = (scheduleId: number, startAt: string, endAt: string) =>
   apiFetch(`/api/schedules/${scheduleId}/slots`, { method: "POST", body: JSON.stringify({ startAt, endAt }) });
+export interface SeriesResult {
+  created: { id: number; startAt: string; endAt: string }[];
+  skipped: { startAt: string; endAt: string; code: "SLOT_IN_PAST" | "SLOT_OVERLAP" }[];
+}
+export const createSlotSeries = (scheduleId: number, startAt: string, endAt: string, weeks: number) =>
+  apiFetch<SeriesResult>(`/api/schedules/${scheduleId}/slots/series`, {
+    method: "POST", body: JSON.stringify({ startAt, endAt, weeks }),
+  });
 export const updateSlot = (scheduleId: number, slotId: number, startAt: string, endAt: string) =>
   apiFetch<{ slot: { id: number; scheduleId: number; startAt: string; endAt: string } }>(
     `/api/schedules/${scheduleId}/slots/${slotId}`, { method: "PATCH", body: JSON.stringify({ startAt, endAt }) }
