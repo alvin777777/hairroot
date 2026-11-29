@@ -27,6 +27,7 @@ WHERE id = :bookingId AND status = 'ACTIVE' AND "slotId" = :slotIdRead
 
 - 0 rows: the customer cancelled or moved the booking first; return 409 `BOOKING_NOT_ACTIVE` and change nothing.
 - Matching on `slotId` means a booking the customer has just moved to another specialist's slot cannot be cancelled through the old schedule.
+- If the customer's move commits before the specialist's request reads the booking, the booking is no longer on this schedule, so the specialist gets 404 `NOT_FOUND` (the normal ownership check), not 409. Either way the specialist's write does not apply.
 - The F-06 customer path and the F-07 move already use the same `status` + `slotId` guard, so exactly one of the competing writes applies.
 
 ## API
@@ -75,7 +76,7 @@ All three are nullable; existing rows are not changed. F-06's cancel write sets 
 | AC-66 | Reasons of 2 and 201 characters after trimming, empty, and with emoji are rejected with 400; 3 and 200 are accepted. |
 | AC-67 | A booking whose slot has started returns 422; a cancelled booking returns 409; the 24-hour customer cutoff does not apply (a booking 1 hour away can be cancelled). |
 | AC-68 | Anonymous, customer, and another specialist cannot cancel (401, 403, 403); a booking on another schedule returns 404. Nothing changes. |
-| AC-69 | When a specialist cancel races a customer cancel or move, exactly one applies; the loser gets 409 and the row is consistent. |
+| AC-69 | When a specialist cancel races a customer cancel or move, exactly one applies and the row is consistent. The losing request gets 409, except that a specialist whose read happens after the customer's move gets 404. |
 | AC-70 | The customer sees *Cancelled by the clinic* and the reason in detail and list; the specialist sees the slot Available after cancelling. Customer cancellations now record actor `CUSTOMER`. |
 
 ## Software test specification
@@ -86,7 +87,7 @@ All three are nullable; existing rows are not changed. F-06's cancel write sets 
 | T-79 | API + PostgreSQL | Reasons: missing, `""`, `"ab"`, 3 chars, 200 chars, 201 chars, `"ok 🙂"`. | 400, 400, 400, 200, 200, 400, 400 (fresh booking per accepted case); rejected ones leave the row `ACTIVE`. |
 | T-80 | API + PostgreSQL | Booking 1 hour away; booking whose slot started (Prisma insert); already cancelled booking. | 200; 422 `BOOKING_STARTED`; 409 `BOOKING_NOT_ACTIVE`. |
 | T-81 | API + PostgreSQL | Cancel as anonymous, C1, S2 (on S1's schedule), S1 through a schedule the booking is not on; IDs `abc`. | 401, 403, 403, 404, 404. Row unchanged. |
-| T-82 | API + PostgreSQL | Run each 10 times on fresh data: (a) S1 cancels while C1 cancels; (b) S1 cancels while C1 moves the booking to S2's slot. | Exactly one 200 and one 409 each run. (a) row `CANCELLED` with the winner's actor. (b) either `CANCELLED` by `STAFF` on the old slot, or `ACTIVE` on S2's slot. |
+| T-82 | API + PostgreSQL | Run each 10 times on fresh data: (a) S1 cancels while C1 cancels; (b) S1 cancels while C1 moves the booking to S2's slot. | Every run has exactly one 200. (a) The other call gets 409; row `CANCELLED` with the winner's actor. (b) Either S1 gets 200 and C1's move gets 409, with the row `CANCELLED` by `STAFF` on the old slot; or C1's move gets 200 and S1 gets 409 or 404, with the row `ACTIVE` on S2's slot and `cancelledBy`, `cancelledAt` and `cancelReason` all null. Record how many runs gave 404 vs 409; both are valid. |
 | T-83 | API + PostgreSQL | C1 cancels their own booking (F-06). | `cancelledBy` `CUSTOMER`, `cancelledAt` set, `cancelReason` null; existing F-06 assertions unchanged. |
 | T-84 | Component | Schedule page with a booked future slot and a booked started slot; reason form; mocked 200, 400, 409. Booking detail with a staff-cancelled booking. | Button only on the future booked row; 400 under the field; 409 reloads and shows the message; success shows Available. Detail shows *Cancelled by the clinic* and the reason, no actions. |
 | T-85 | End-to-end | C1 books S1's slot; S1 cancels with a reason in the UI; C1 opens My bookings. | S1 sees Available; C1 sees *Cancelled by clinic* and the reason after reload. |
