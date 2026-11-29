@@ -102,7 +102,8 @@ export default function BookingDetail() {
           <dt className="col-sm-3">Specialist</dt><dd className="col-sm-9">{booking.slot.specialistName}</dd>
           <dt className="col-sm-3">Service</dt><dd className="col-sm-9">{booking.slot.scheduleName}</dd>
           <dt className="col-sm-3">Topic</dt><dd className="col-sm-9">{booking.topic}</dd>
-          <dt className="col-sm-3">Status</dt><dd className="col-sm-9"><span className={`badge ${booking.status === "ACTIVE" ? "text-bg-success" : "text-bg-secondary"}`}>{booking.status === "ACTIVE" ? "Confirmed" : booking.status === "CANCELLED" ? "Cancelled" : booking.status}</span></dd>
+          <dt className="col-sm-3">Status</dt><dd className="col-sm-9"><span className={`badge ${booking.status === "ACTIVE" ? "text-bg-success" : "text-bg-secondary"}`}>{booking.status === "ACTIVE" ? "Confirmed" : booking.status === "CANCELLED" && booking.cancelledBy === "STAFF" ? "Cancelled by the clinic" : booking.status === "CANCELLED" ? "Cancelled" : booking.status}</span></dd>
+          {booking.status === "CANCELLED" && booking.cancelledBy === "STAFF" && booking.cancelReason && <><dt className="col-sm-3">Reason:</dt><dd className="col-sm-9">{booking.cancelReason}</dd></>}
         </dl>
         {canChange && <div className="d-flex flex-wrap gap-2 mb-3">
           <button type="button" className="btn btn-outline-primary" disabled={cancelling || moving} onClick={openPicker}>Change time</button>

@@ -83,6 +83,8 @@ export interface Booking {
   status: string;
   topic: string;
   createdAt: string;
+  cancelledBy?: "CUSTOMER" | "STAFF" | null;
+  cancelReason?: string | null;
   slot: SlotView;
 }
 
@@ -114,6 +116,11 @@ export interface ScheduleSlot {
 
 export const getScheduleSlots = (scheduleId: number) =>
   apiFetch<{ slots: ScheduleSlot[] }>(`/api/schedules/${scheduleId}/slots`);
+export const cancelStaffBooking = (scheduleId: number, bookingId: number, reason: string) =>
+  apiFetch<{ booking: { id: number; status: "CANCELLED"; slotId: number; cancelledBy: "STAFF"; cancelledAt: string; cancelReason: string } }>(
+    `/api/schedules/${scheduleId}/bookings/${bookingId}/cancel`,
+    { method: "POST", body: JSON.stringify({ reason }) },
+  );
 
 // A date and time from form inputs have no zone. All times in the product are Asia/Bangkok (SRS A-01).
 export function bangkokToIso(date: string, time: string): string {

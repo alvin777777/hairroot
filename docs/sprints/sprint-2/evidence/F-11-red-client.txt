@@ -1,0 +1,527 @@
+
+> hairroot-client@0.1.0 test
+> vitest run specialist-cancellation.test.tsx
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/lab5-deploy-workflow/hairroot/client
+
+stderr | tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > shows the clinic reason in customer detail and removes change actions
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ❯ tests/specialist-cancellation.test.tsx (3 tests | 3 failed) 1144ms
+   × T-84 specialist cancellation UI > offers cancellation only for an upcoming booking and shows its saved success 100ms
+     → Unable to find an accessible element with the role "button" and name "Cancel booking"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"list-group-item"[39m
+  [33mdata-testid[39m=[32m"schedule-slot"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"fw-semibold"[39m
+    [36m>[39m
+      [0m09:00[0m
+      [0m to [0m
+      [0m10:00[0m
+    [36m</span>[39m
+    [36m<span>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"badge text-bg-primary me-2"[39m
+      [36m>[39m
+        [0mBooked[0m
+      [36m</span>[39m
+      [0mCustomer[0m
+      [0m: [0m
+      [0mHairline[0m
+    [36m</span>[39m
+  [36m</div>[39m
+[36m</div>[39m
+   × T-84 specialist cancellation UI > keeps reason validation under the field, then reloads on a conflict 27ms
+     → Unable to find an accessible element with the role "button" and name "Cancel booking"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"list-group-item"[39m
+  [33mdata-testid[39m=[32m"schedule-slot"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"fw-semibold"[39m
+    [36m>[39m
+      [0m09:00[0m
+      [0m to [0m
+      [0m10:00[0m
+    [36m</span>[39m
+    [36m<span>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"badge text-bg-primary me-2"[39m
+      [36m>[39m
+        [0mBooked[0m
+      [36m</span>[39m
+      [0mCustomer[0m
+      [0m: [0m
+      [0mHairline[0m
+    [36m</span>[39m
+  [36m</div>[39m
+[36m</div>[39m
+   × T-84 specialist cancellation UI > shows the clinic reason in customer detail and removes change actions 1016ms
+     → Unable to find an element with the text: Cancelled by the clinic. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"card"[39m
+      [33mdata-testid[39m=[32m"booking-detail"[39m
+      [33mstyle[39m=[32m"max-width: 560px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"card-body"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"h5"[39m
+        [36m>[39m
+          [0mYour appointment[0m
+        [36m</h1>[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"row mb-3"[39m
+        [36m>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mWhen[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mSun 1 Dec, 09:00 to 10:00[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mSpecialist[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mDr. One[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mService[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mConsultation[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mTopic[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mHairline[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mStatus[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"badge text-bg-secondary"[39m
+            [36m>[39m
+              [0mCancelled[0m
+            [36m</span>[39m
+          [36m</dd>[39m
+        [36m</dl>[39m
+        [36m<a[39m
+          [33mhref[39m=[32m"/bookings"[39m
+        [36m>[39m
+          [0mBack to my bookings[0m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"card"[39m
+      [33mdata-testid[39m=[32m"booking-detail"[39m
+      [33mstyle[39m=[32m"max-width: 560px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"card-body"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"h5"[39m
+        [36m>[39m
+          [0mYour appointment[0m
+        [36m</h1>[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"row mb-3"[39m
+        [36m>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mWhen[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mSun 1 Dec, 09:00 to 10:00[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mSpecialist[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mDr. One[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mService[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mConsultation[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mTopic[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mHairline[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mStatus[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"badge text-bg-secondary"[39m
+            [36m>[39m
+              [0mCancelled[0m
+            [36m</span>[39m
+          [36m</dd>[39m
+        [36m</dl>[39m
+        [36m<a[39m
+          [33mhref[39m=[32m"/bookings"[39m
+        [36m>[39m
+          [0mBack to my bookings[0m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > offers cancellation only for an upcoming booking and shows its saved success
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Cancel booking"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<div
+  class="list-group-item"
+  data-testid="schedule-slot"
+>
+  <div
+    class="d-flex flex-wrap justify-content-between align-items-center gap-2"
+  >
+    <span
+      class="fw-semibold"
+    >
+      09:00
+       to
+      10:00
+    </span>
+    <span>
+      <span
+        class="badge text-bg-primary me-2"
+      >
+        Booked
+      </span>
+      Customer
+      :
+      Hairline
+    </span>
+  </div>
+</div>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/specialist-cancellation.test.tsx:37:38
+     35|     const rows = await screen.findAllByTestId("schedule-slot");
+     36|     expect(within(rows[1]).queryByRole("button", { name: "Cancel booki…
+     37|     await user.click(within(rows[0]).getByRole("button", { name: "Canc…
+       |                                      ^
+     38|     await user.type(screen.getByLabelText("Reason"), "Doctor unavailab…
+     39|     await user.click(screen.getByRole("button", { name: "Confirm cance…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > keeps reason validation under the field, then reloads on a conflict
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Cancel booking"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<div
+  class="list-group-item"
+  data-testid="schedule-slot"
+>
+  <div
+    class="d-flex flex-wrap justify-content-between align-items-center gap-2"
+  >
+    <span
+      class="fw-semibold"
+    >
+      09:00
+       to
+      10:00
+    </span>
+    <span>
+      <span
+        class="badge text-bg-primary me-2"
+      >
+        Booked
+      </span>
+      Customer
+      :
+      Hairline
+    </span>
+  </div>
+</div>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/specialist-cancellation.test.tsx:52:34
+     50|     const user = userEvent.setup();
+     51|     const row = (await screen.findAllByTestId("schedule-slot"))[0];
+     52|     await user.click(within(row).getByRole("button", { name: "Cancel b…
+       |                                  ^
+     53|     await user.type(screen.getByLabelText("Reason"), "ab");
+     54|     await user.click(screen.getByRole("button", { name: "Confirm cance…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > shows the clinic reason in customer detail and removes change actions
+TestingLibraryElementError: Unable to find an element with the text: Cancelled by the clinic. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+      data-testid="booking-detail"
+      style="max-width: 560px;"
+    >
+      <div
+        class="card-body"
+      >
+        <h1
+          class="h5"
+        >
+          Your appointment
+        </h1>
+        <dl
+          class="row mb-3"
+        >
+          <dt
+            class="col-sm-3"
+          >
+            When
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Sun 1 Dec, 09:00 to 10:00
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Specialist
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Dr. One
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Service
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Consultation
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Topic
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Hairline
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Status
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            <span
+              class="badge text-bg-secondary"
+            >
+              Cancelled
+            </span>
+          </dd>
+        </dl>
+        <a
+          href="/bookings"
+        >
+          Back to my bookings
+        </a>
+      </div>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+      data-testid="booking-detail"
+      style="max-width: 560px;"
+    >
+      <div
+        class="card-body"
+      >
+        <h1
+          class="h5"
+        >
+          Your appointment
+        </h1>
+        <dl
+          class="row mb-3"
+        >
+          <dt
+            class="col-sm-3"
+          >
+            When
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Sun 1 Dec, 09:00 to 10:00
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Specialist
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Dr. One
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Service
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Consultation
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Topic
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Hairline
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Status
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            <span
+              class="badge text-bg-secondary"
+            >
+              Cancelled
+            </span>
+          </dd>
+        </dl>
+        <a
+          href="/bookings"
+        >
+          Back to my bookings
+        </a>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/specialist-cancellation.test.tsx:71:25
+     69|     vi.spyOn(api, "getBooking").mockResolvedValue({ booking: cancelled…
+     70|     render(<MemoryRouter initialEntries={["/bookings/7"]}><Routes><Rou…
+     71|     expect(await screen.findByText("Cancelled by the clinic")).toBeVis…
+       |                         ^
+     72|     expect(screen.getByText("Reason: Doctor unavailable")).toBeVisible…
+     73|     expect(screen.queryByRole("button", { name: "Change time" })).not.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  14:16:24
+   Duration  4.91s (transform 134ms, setup 352ms, collect 548ms, tests 1.14s, environment 1.84s, prepare 713ms)

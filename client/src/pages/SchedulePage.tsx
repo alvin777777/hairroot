@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { ApiError, Schedule, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, createSlot, createSlotSeries, dayKey, formatDay, formatTime, getMySchedules, getScheduleSlots, groupByDay, removeSlot, updateSlot } from "../api.js";
+import { ApiError, Schedule, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, cancelStaffBooking, createSlot, createSlotSeries, dayKey, formatDay, formatTime, getMySchedules, getScheduleSlots, groupByDay, removeSlot, updateSlot } from "../api.js";
 
 const DURATIONS = [30, 45, 60, 90, 120];
 
@@ -25,6 +25,9 @@ export default function SchedulePage() {
   const [editDuration, setEditDuration] = useState(30);
   const [busySlotId, setBusySlotId] = useState<number | null>(null);
   const [rowErrors, setRowErrors] = useState<Record<number, string>>({});
+  const [cancelBookingId, setCancelBookingId] = useState<number | null>(null);
+  const [cancelReason, setCancelReason] = useState("");
+  const [cancelReasonError, setCancelReasonError] = useState("");
 
   useEffect(() => {
     getMySchedules()
@@ -123,6 +126,33 @@ export default function SchedulePage() {
     }
   }
 
+  function startStaffCancel(slot: ScheduleSlot) {
+    setCancelBookingId(slot.booking!.id);
+    setCancelReason("");
+    setCancelReasonError("");
+    setRowErrors((current) => ({ ...current, [slot.id]: "" }));
+  }
+
+  async function onStaffCancel(event: FormEvent, slot: ScheduleSlot) {
+    event.preventDefault();
+    if (scheduleId === null || !slot.booking) return;
+    setBusySlotId(slot.id);
+    setCancelReasonError("");
+    setRowErrors((current) => ({ ...current, [slot.id]: "" }));
+    try {
+      await cancelStaffBooking(scheduleId, slot.booking.id, cancelReason);
+      setCancelBookingId(null);
+      setNotice("Booking cancelled. The customer can see your reason.");
+      await loadSlots(scheduleId);
+    } catch (err) {
+      if (err instanceof ApiError && err.fields.reason) setCancelReasonError(err.fields.reason);
+      else setRowErrors((current) => ({ ...current, [slot.id]: err instanceof Error ? err.message : "Unable to cancel this booking." }));
+      if (err instanceof ApiError && err.code === "BOOKING_NOT_ACTIVE") await loadSlots(scheduleId);
+    } finally {
+      setBusySlotId(null);
+    }
+  }
+
   if (loadError) return <div className="alert alert-danger" role="alert">{loadError}</div>;
   if (!schedules) return <p className="text-body-secondary" role="status">Loading schedules…</p>;
   if (schedules.length === 0) return <p>No schedules are assigned to you yet.</p>;
@@ -201,6 +231,9 @@ export default function SchedulePage() {
                   ) : (
                     <span className="badge text-bg-light border">Available</span>
                   )}
+                  {slot.booking && new Date(slot.startAt).getTime() > Date.now() && (
+                    <button type="button" className="btn btn-sm btn-outline-danger" disabled={busySlotId !== null} onClick={() => startStaffCancel(slot)}>Cancel booking</button>
+                  )}
                   {!slot.booking && new Date(slot.startAt).getTime() > Date.now() && (
                     <span className="d-flex gap-2">
                       <button type="button" className="btn btn-sm btn-outline-primary" disabled={busySlotId !== null} onClick={() => startEdit(slot)}>Edit</button>
@@ -209,6 +242,17 @@ export default function SchedulePage() {
                   )}
                 </div>
                 {rowErrors[slot.id] && <div className="alert alert-danger mt-2 mb-0" role="alert">{rowErrors[slot.id]}</div>}
+                {slot.booking && cancelBookingId === slot.booking.id && (
+                  <form className="mt-2" onSubmit={(event) => void onStaffCancel(event, slot)} noValidate>
+                    <label className="form-label" htmlFor={`cancel-reason-${slot.id}`}>Reason</label>
+                    <input id={`cancel-reason-${slot.id}`} className={`form-control ${cancelReasonError ? "is-invalid" : ""}`} value={cancelReason} onChange={(event) => setCancelReason(event.target.value)} />
+                    {cancelReasonError && <div className="invalid-feedback">{cancelReasonError}</div>}
+                    <div className="d-flex gap-2 mt-2">
+                      <button type="submit" className="btn btn-danger btn-sm" disabled={busySlotId !== null}>Confirm cancellation</button>
+                      <button type="button" className="btn btn-outline-secondary btn-sm" disabled={busySlotId !== null} onClick={() => setCancelBookingId(null)}>Keep booking</button>
+                    </div>
+                  </form>
+                )}
                 {editingId === slot.id && (
                   <form className="row g-2 mt-2" onSubmit={(event) => void onEdit(event, slot.id)} noValidate>
                     <div className="col-sm-4">
