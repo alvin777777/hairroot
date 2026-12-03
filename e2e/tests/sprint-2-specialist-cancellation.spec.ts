@@ -52,7 +52,7 @@ test("T-85 specialist cancels a booking with a reason the customer can read", as
   await signIn(page, "customer.anan@hairroot.test");
   await page.getByRole("link", { name: "My bookings" }).click();
   const booking = page.getByTestId("booking").filter({ hasText: "Clinic cancellation E2E" });
-  await expect(booking).toContainText("Cancelled by clinic");
+  await expect(booking).toContainText("Cancelled by the clinic");
   await booking.click();
   await expect(page.getByTestId("booking-detail")).toContainText("Cancelled by the clinic");
   await expect(page.getByTestId("booking-detail")).toContainText("Doctor unavailable");

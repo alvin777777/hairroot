@@ -57,7 +57,7 @@ Additive changes to existing responses:
 |---|---|
 | My schedule | **Cancel booking** on booked rows whose slot has not started. It opens a reason field (3–200) with *Confirm cancellation* and *Keep booking*. On success the row shows Available and *Booking cancelled. The customer can see your reason.* On 409 the list reloads and shows the message. Validation errors stay under the field. |
 | Booking detail (customer) | Status *Cancelled by the clinic* and *Reason: {reason}* for staff cancellations; *Cancelled* for the customer's own. No Change time or Cancel actions. |
-| My bookings (customer) | The badge reads *Cancelled by clinic* for staff cancellations. |
+| My bookings (customer) | The badge reads *Cancelled by the clinic* for staff cancellations. |
 
 ## Data
 
@@ -90,7 +90,7 @@ All three are nullable; existing rows are not changed. F-06's cancel write sets 
 | T-82 | API + PostgreSQL | Run each 10 times on fresh data: (a) S1 cancels while C1 cancels; (b) S1 cancels while C1 moves the booking to S2's slot. | Every run has exactly one 200. (a) The other call gets 409; row `CANCELLED` with the winner's actor. (b) Either S1 gets 200 and C1's move gets 409, with the row `CANCELLED` by `STAFF` on the old slot; or C1's move gets 200 and S1 gets 409 or 404, with the row `ACTIVE` on S2's slot and `cancelledBy`, `cancelledAt` and `cancelReason` all null. Record how many runs gave 404 vs 409; both are valid. |
 | T-83 | API + PostgreSQL | C1 cancels their own booking (F-06). | `cancelledBy` `CUSTOMER`, `cancelledAt` set, `cancelReason` null; existing F-06 assertions unchanged. |
 | T-84 | Component | Schedule page with a booked future slot and a booked started slot; reason form; mocked 200, 400, 409. Booking detail with a staff-cancelled booking. | Button only on the future booked row; 400 under the field; 409 reloads and shows the message; success shows Available. Detail shows *Cancelled by the clinic* and the reason, no actions. |
-| T-85 | End-to-end | C1 books S1's slot; S1 cancels with a reason in the UI; C1 opens My bookings. | S1 sees Available; C1 sees *Cancelled by clinic* and the reason after reload. |
+| T-85 | End-to-end | C1 books S1's slot; S1 cancels with a reason in the UI; C1 opens My bookings. | S1 sees Available; C1 sees *Cancelled by the clinic* and the reason after reload. |
 
 Regression: F-06 T-40–T-45 (with T-83), F-07 T-46–T-53, F-08 T-54–T-61, F-09 T-62–T-69, Sprint 1 booking and access tests, F-16 T-33–T-38.
 
