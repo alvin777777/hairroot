@@ -1,0 +1,153 @@
+
+> hairroot-server@0.1.0 test
+> vitest run appointment-outcomes.api.test.ts
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/lab5-deploy-workflow/hairroot/server
+
+ ❯ tests/appointment-outcomes.api.test.ts (6 tests | 6 failed) 2474ms
+   × F-13 appointment outcomes > T-86 stores both final outcomes and shows them to staff and the customer 868ms
+     → expected 404 to be 200 // Object.is equality
+   × F-13 appointment outcomes > T-87 rejects future bookings but accepts a slot starting exactly at injected now 345ms
+     → expected [ 404, 'NOT_FOUND' ] to deeply equal [ 422, 'BOOKING_NOT_STARTED' ]
+   × F-13 appointment outcomes > T-88 keeps cancelled and already completed bookings unchanged 298ms
+     → expected [ 404, 'NOT_FOUND' ] to deeply equal [ 409, 'BOOKING_NOT_ACTIVE' ]
+   × F-13 appointment outcomes > T-89 enforces role, ownership, IDs and outcome validation 298ms
+     → expected 404 to be 401 // Object.is equality
+   × F-13 appointment outcomes > T-90 lets exactly one of two competing outcomes win in ten rounds 321ms
+     → expected [ 404, 404 ] to deeply equal [ 200, 409 ]
+   × F-13 appointment outcomes > T-91 excludes outcomes from the public pulse and keeps started slots uneditable 342ms
+     → expected 404 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/appointment-outcomes.api.test.ts > F-13 appointment outcomes > T-86 stores both final outcomes and shows them to staff and the customer
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/appointment-outcomes.api.test.ts:43:29
+     41|     for (const [row, status] of [[completed, "COMPLETED"], [noShow, "N…
+     42|       const result = await record(row.booking.id, status);
+     43|       expect(result.status).toBe(200);
+       |                             ^
+     44|       expect(result.body.booking).toMatchObject({ id: row.booking.id, …
+     45|       expect(new Date(result.body.booking.outcomeAt).getTime()).toBeGr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/appointment-outcomes.api.test.ts > F-13 appointment outcomes > T-87 rejects future bookings but accepts a slot starting exactly at injected now
+AssertionError: expected [ 404, 'NOT_FOUND' ] to deeply equal [ 422, 'BOOKING_NOT_STARTED' ]
+
+- Expected
++ Received
+
+  Array [
+-   422,
+-   "BOOKING_NOT_STARTED",
++   404,
++   "NOT_FOUND",
+  ]
+
+ ❯ tests/appointment-outcomes.api.test.ts:61:51
+     59|     const future = await bookAt(new Date(Date.now() + HOUR));
+     60|     const rejected = await record(future.booking.id, "COMPLETED");
+     61|     expect([rejected.status, rejected.body.code]).toEqual([422, "BOOKI…
+       |                                                   ^
+     62|     expect((await getPrisma().booking.findUniqueOrThrow({ where: { id:…
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/appointment-outcomes.api.test.ts > F-13 appointment outcomes > T-88 keeps cancelled and already completed bookings unchanged
+AssertionError: expected [ 404, 'NOT_FOUND' ] to deeply equal [ 409, 'BOOKING_NOT_ACTIVE' ]
+
+- Expected
++ Received
+
+  Array [
+-   409,
+-   "BOOKING_NOT_ACTIVE",
++   404,
++   "NOT_FOUND",
+  ]
+
+ ❯ tests/appointment-outcomes.api.test.ts:76:45
+     74|     await getPrisma().booking.update({ where: { id: cancelled.booking.…
+     75|     const first = await record(cancelled.booking.id, "NO_SHOW");
+     76|     expect([first.status, first.body.code]).toEqual([409, "BOOKING_NOT…
+       |                                             ^
+     77|     const completed = await bookAt(new Date(Date.now() - 2 * HOUR));
+     78|     expect((await record(completed.booking.id, "COMPLETED")).status).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/appointment-outcomes.api.test.ts > F-13 appointment outcomes > T-89 enforces role, ownership, IDs and outcome validation
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/appointment-outcomes.api.test.ts:87:76
+     85|     const { booking } = await bookAt(new Date(Date.now() - HOUR));
+     86|     const path = `/api/schedules/${firstSchedule}/bookings/${booking.i…
+     87|     expect((await api().post(path).send({ outcome: "COMPLETED" })).sta…
+       |                                                                            ^
+     88|     expect((await record(booking.id, "COMPLETED", customer)).status).t…
+     89|     expect((await record(booking.id, "COMPLETED", otherStaff)).status)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/appointment-outcomes.api.test.ts > F-13 appointment outcomes > T-90 lets exactly one of two competing outcomes win in ten rounds
+AssertionError: expected [ 404, 404 ] to deeply equal [ 200, 409 ]
+
+- Expected
++ Received
+
+  Array [
+-   200,
+-   409,
++   404,
++   404,
+  ]
+
+ ❯ tests/appointment-outcomes.api.test.ts:104:51
+    102|       const { booking } = await bookAt(new Date(Date.now() - (round + …
+    103|       const results = await Promise.all([record(booking.id, "COMPLETED…
+    104|       expect(results.map((r) => r.status).sort()).toEqual([200, 409]);
+       |                                                   ^
+    105|       const winner = results.find((r) => r.status === 200)!;
+    106|       expect((await getPrisma().booking.findUniqueOrThrow({ where: { i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/appointment-outcomes.api.test.ts > F-13 appointment outcomes > T-91 excludes outcomes from the public pulse and keeps started slots uneditable
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/appointment-outcomes.api.test.ts:112:68
+    110|   it("T-91 excludes outcomes from the public pulse and keeps started s…
+    111|     const started = await bookAt(new Date(Date.now() - HOUR));
+    112|     expect((await record(started.booking.id, "COMPLETED")).status).toB…
+       |                                                                    ^
+    113|     const edit = await api().patch(`/api/schedules/${firstSchedule}/sl…
+    114|       .send({ startAt: new Date(Date.now() + HOUR).toISOString(), endA…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  17:13:48
+   Duration  29.67s (transform 420ms, setup 0ms, collect 6.42s, tests 2.47s, environment 0ms, prepare 900ms)
