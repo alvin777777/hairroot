@@ -56,7 +56,7 @@ function expand(cell) {
   return ids;
 }
 
-const GREEN = "`9ee6605`";
+const CANDIDATE = "`v0.3.0-rc1` (`8e8ae59`)";
 function matrix() {
   const rows = read("docs/traceability.md")
     .split("\n")
@@ -74,17 +74,20 @@ function matrix() {
     const f13 = /F-13/.test(feature);
     let implemented, result;
     if (s3 && f13) {
-      implemented = "[PENDING]";
-      result = "[PENDING: F-13 candidate run]";
+      implemented = "Yes (F-13)";
+      result = `Passed in full suites on ${CANDIDATE}`;
     } else if (s3) {
       implemented = "No (planned)";
       result = "Planned; not run";
     } else if (req === "NFR-11" || req === "NFR-12") {
       implemented = "Yes";
-      result = "Lab 5 pipeline; CI `test-and-docker` on every PR; candidate run [PENDING]";
+      result = `Lab 5 pipeline; CI \`test-and-docker\` on every PR; candidate deploy run 47108800366 passed`;
+    } else if (manual.length && files.length === 0 && missing.length === 0) {
+      implemented = "Yes";
+      result = `${manual.join(", ")} manual (Deliverable 1); candidate recheck pending`;
     } else {
       implemented = "Yes";
-      result = `Passed in full suites at ${GREEN}${manual.length ? `; ${manual.join(", ")} manual (Deliverable 1)` : ""}`;
+      result = `Passed in full suites on ${CANDIDATE}${manual.length ? `; ${manual.join(", ")} manual (Deliverable 1)` : ""}`;
     }
     if (!s3 && missing.length) result += `; Sprint 3 tests ${missing.join(", ")} planned, not yet written`;
     return `| ${req} | ${feature} | ${sprint} | ${ac} | ${tests} | ${files.join("<br>") || (manual.length ? "Manual check" : "—")} | ${implemented} | ${result} |`;

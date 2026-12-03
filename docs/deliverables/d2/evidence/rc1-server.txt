@@ -1,0 +1,54 @@
+8e8ae59bd3b855e9ae776587b0c603efb66368f2
+Thu Dec  3 20:34:15 +07 2026
+$ npm run build
+
+> hairroot-server@0.1.0 build
+> tsc -p tsconfig.build.json
+
+exit 0
+$ npm test
+
+> hairroot-server@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 <repo>/server
+
+ ✓ tests/slot-maintenance.api.test.ts (6 tests) 2440ms
+   ✓ F-09 specialist slot maintenance > T-62 edits one future free slot and changes the available time without changing its ID 893ms
+   ✓ F-09 specialist slot maintenance > T-67 serializes book/remove, book/edit and move/remove races across ten fresh windows 576ms
+stdout | tests/specialist-cancellation.api.test.ts > F-11 specialist cancellation > T-82 resolves customer-cancel and customer-move races over ten fresh bookings
+T-82(b) move-winner specialist responses: 404=5, 409=0
+
+ ✓ tests/specialist-cancellation.api.test.ts (6 tests) 2252ms
+   ✓ F-11 specialist cancellation > T-78 records staff, time and trimmed reason while reopening the slot 354ms
+   ✓ F-11 specialist cancellation > T-79 validates 3–200 code points, trimming and the no-emoji rule 347ms
+   ✓ F-11 specialist cancellation > T-82 resolves customer-cancel and customer-move races over ten fresh bookings 766ms
+ ✓ tests/rescheduling.api.test.ts (6 tests) 1524ms
+   ✓ F-07 rescheduling > T-46 moves the same row, preserves topic, and updates both availability and schedule 306ms
+ ✓ tests/bookings.api.test.ts (10 tests) 1904ms
+   ✓ booking > T-17 lets exactly one of 20 competing customers book the slot (AC-17) 450ms
+ ✓ tests/appointment-outcomes.api.test.ts (6 tests) 1409ms
+ ✓ tests/overlap.api.test.ts (6 tests) 1371ms
+   ✓ F-08 active booking overlap protection > T-57 serializes booking+booking and booking+move races for one customer over ten fresh time windows 463ms
+ ✓ tests/booking-views.api.test.ts (6 tests) 1582ms
+   ✓ booking views and access control > T-20 lists only the customer's own bookings and opens one (AC-20) 317ms
+ ✓ tests/recurring-slots.api.test.ts (6 tests) 2429ms
+   ✓ F-10 weekly recurring slots > T-75 resolves ten parallel three-week series without duplicate live slots 1332ms
+ ✓ tests/cancellation.api.test.ts (4 tests) 949ms
+ ✓ tests/auth.api.test.ts (8 tests) 689ms
+ ✓ tests/slots.api.test.ts (8 tests) 1247ms
+ ✓ tests/popularity.api.test.ts (2 tests) 123ms
+ ✓ tests/seed.test.ts (5 tests) 630ms
+ ✓ tests/origins.api.test.ts (2 tests) 150ms
+ ✓ tests/version.api.test.ts (3 tests) 29ms
+ ✓ tests/slots.unit.test.ts (2 tests) 2ms
+ ✓ tests/ready.api.test.ts (3 tests) 55ms
+ ✓ tests/password.unit.test.ts (1 test) 184ms
+
+ Test Files  18 passed (18)
+      Tests  90 passed (90)
+   Start at  20:34:17
+   Duration  25.92s (transform 173ms, setup 0ms, collect 1.96s, tests 18.97s, environment 2ms, prepare 776ms)
+
+exit 0
