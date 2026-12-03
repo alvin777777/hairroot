@@ -226,7 +226,7 @@ Results use the full-suite GREEN runs recorded in B.3 and the candidate run in E
 | FR-16, BR-14 | Implemented in F-13; T-86–T-93 pass on the candidate. Live demonstration pending in C.2 | Re-run on the final release |
 | AC-69 | The specialist 409 race path was not observed (S2-D01) | Deterministic service test |
 | NFR-06 | Restart persistence verified manually in Sprint 1 (M-01) and by Lab 5 redeploys | Re-check after the final deploy |
-| NFR-07 | Repository search (M-02) last done for Deliverable 1 | Repeat on the final release |
+| NFR-07 | None on the candidate: M-02 repeated on `v0.3.0-rc1` on 3 Dec 2026, passed (`docs/deliverables/d2/evidence/rc1-m02-secrets.txt`) | Repeat on the final release |
 | L7-C01 | TA approval of the BR-03 change was not obtained | Disclosed; no further action planned |
 
 ## Part E: Integrated release candidate
