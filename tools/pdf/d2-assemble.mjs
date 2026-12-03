@@ -57,6 +57,10 @@ function expand(cell) {
 }
 
 const CANDIDATE = "`v0.3.0-rc1` (`8e8ae59`)";
+// Manual checks repeated on the candidate, with their evidence.
+const MANUAL_ON_CANDIDATE = {
+  "M-02": "M-02 repeated on the candidate 3 Dec 2026: passed (`rc1-m02-secrets.txt`)",
+};
 function matrix() {
   const rows = read("docs/traceability.md")
     .split("\n")
@@ -84,7 +88,9 @@ function matrix() {
       result = `Lab 5 pipeline; CI \`test-and-docker\` on every PR; candidate deploy run 47108800366 passed`;
     } else if (manual.length && files.length === 0 && missing.length === 0) {
       implemented = "Yes";
-      result = `${manual.join(", ")} manual (Deliverable 1); candidate recheck pending`;
+      const rechecked = manual.filter((m) => MANUAL_ON_CANDIDATE[m]).map((m) => MANUAL_ON_CANDIDATE[m]);
+      const open = manual.filter((m) => !MANUAL_ON_CANDIDATE[m]);
+      result = [`${manual.join(", ")} manual (Deliverable 1)`, ...rechecked, ...(open.length ? [`${open.join(", ")} candidate recheck pending`] : [])].join("; ");
     } else {
       implemented = "Yes";
       result = `Passed in full suites on ${CANDIDATE}${manual.length ? `; ${manual.join(", ")} manual (Deliverable 1)` : ""}`;
