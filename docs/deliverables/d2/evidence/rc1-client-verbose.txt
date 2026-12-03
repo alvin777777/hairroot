@@ -1,0 +1,80 @@
+8e8ae59bd3b855e9ae776587b0c603efb66368f2
+Thu Dec  3 20:35:53 +07 2026
+$ npx vitest run --reporter=verbose
+
+ RUN  v2.1.9 <repo>/client
+
+stderr | tests/screen-states.test.tsx > T-26 data screen states (AC-26) > slot list shows loading, empty, and error states
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/overlap.test.tsx > T-60 overlap feedback > keeps the typed topic and clears the selection on the booking page
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/rescheduling.test.tsx > T-52 rescheduling UI > shows the action for an eligible booking
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/booking-flow.test.tsx > T-27 guided booking flow (AC-27) > offers only matching days and times, then books the chosen slot
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/screen-states.test.tsx > T-26 data screen states (AC-26) > slot list shows loading, empty, and error states
+ ✓ tests/screen-states.test.tsx > T-26 data screen states (AC-26) > booking list shows loading, empty, and error states
+ ✓ tests/rescheduling.test.tsx > T-52 rescheduling UI > shows the action for an eligible booking
+ ✓ tests/rescheduling.test.tsx > T-52 rescheduling UI > hides the action for a cancelled booking
+ ✓ tests/rescheduling.test.tsx > T-52 rescheduling UI > hides the action for a inside the cutoff booking
+ ✓ tests/screen-states.test.tsx > T-26 data screen states (AC-26) > schedule screen shows loading, empty, and error states
+ ✓ tests/slot-maintenance.test.tsx > T-68 specialist slot maintenance UI > offers actions only on future free slots and confirms removal
+ ✓ tests/rescheduling.test.tsx > T-52 rescheduling UI > shows a distinct empty state when no alternative slot is available
+ ✓ tests/screen-states.test.tsx > Lab 7 BR-03 duration options > offers only new-slot durations from 30 through 120 minutes
+ ✓ tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > offers both outcomes only for a started active booking and confirms success
+ ✓ tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > reloads the schedule and shows the message when another outcome won
+stderr | tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > shows No-show on customer detail without change actions
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > shows No-show on customer detail without change actions
+ ✓ tests/slot-maintenance.test.tsx > T-68 specialist slot maintenance UI > keeps the edit form open and shows an API conflict
+ ✓ tests/rescheduling.test.tsx > T-52 rescheduling UI > loads alternative slots, confirms before moving, and shows the saved time
+ ✓ tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > offers cancellation only for an upcoming booking and shows its saved success 427ms
+ ✓ tests/booking-flow.test.tsx > T-27 guided booking flow (AC-27) > offers only matching days and times, then books the chosen slot 435ms
+ ✓ tests/overlap.test.tsx > T-60 overlap feedback > keeps the typed topic and clears the selection on the booking page 428ms
+ ✓ tests/rescheduling.test.tsx > T-52 rescheduling UI > keeps the old time and reloads alternatives when the move fails
+ ✓ tests/overlap.test.tsx > T-60 overlap feedback > keeps the original booking time and picker open after a failed move
+ ✓ tests/booking-flow.test.tsx > T-27 guided booking flow (AC-27) > HR-F01 shows the server's emoji rejection on the booking form
+ ✓ tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > keeps reason validation under the field, then reloads on a conflict
+stderr | tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > shows the clinic reason in customer detail and removes change actions
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > shows the clinic reason in customer detail and removes change actions
+ ✓ tests/version-footer.test.tsx > VersionFooter (Lab 5 #33) > shows the short deployed commit
+ ✓ tests/version-footer.test.tsx > VersionFooter (Lab 5 #33) > shows development when no commit is deployed
+ ✓ tests/version-footer.test.tsx > VersionFooter (Lab 5 #33) > shows nothing if the version cannot be loaded
+stderr | tests/cancellation.test.tsx > T-44 customer cancellation UI (AC-39) > asks for confirmation and keeps the booking when the customer declines
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/home.test.tsx > F-16 public Home > T-35 renders +0 strands while showing the exact total +0 (AC-31)
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/cancellation.test.tsx > T-44 customer cancellation UI (AC-39) > asks for confirmation and keeps the booking when the customer declines
+ ✓ tests/home.test.tsx > F-16 public Home > T-35 renders +0 strands while showing the exact total +0 (AC-31)
+ ✓ tests/cancellation.test.tsx > T-44 customer cancellation UI (AC-39) > shows the saved cancelled status and removes the action after success
+ ✓ tests/home.test.tsx > F-16 public Home > T-35 renders 5 strands while showing the exact total 5 (AC-31)
+ ✓ tests/cancellation.test.tsx > T-44 customer cancellation UI (AC-39) > reports an API failure without claiming cancellation
+ ✓ tests/home.test.tsx > F-16 public Home > T-35 renders 28 strands while showing the exact total 35 (AC-31)
+ ✓ tests/home.test.tsx > F-16 public Home > T-36 shows the earliest busiest date and the empty-state message for zero counts (AC-32)
+ ✓ tests/home.test.tsx > F-16 public Home > T-36 shows unavailable instead of zero after a failed request, keeping sign-in available (AC-33)
+ ✓ tests/recurring-slots.test.tsx > T-76 weekly series form > shows the created/skipped summary after a partial success
+ ✓ tests/recurring-slots.test.tsx > T-76 weekly series form > shows a 400 weeks error below its field without an added summary
+
+ Test Files  11 passed (11)
+      Tests  35 passed (35)
+   Start at  20:35:53
+   Duration  3.55s (transform 572ms, setup 1.14s, collect 2.70s, tests 4.33s, environment 6.81s, prepare 1.49s)
+
+exit 0
