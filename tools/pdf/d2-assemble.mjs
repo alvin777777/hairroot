@@ -4,7 +4,7 @@
 //   <!-- excerpt: path from to lang --> lines from..to of a file as a code block
 //   <!-- matrix -->                   the requirements-to-verification results matrix
 // Usage: node d2-assemble.mjs <out.md>
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -96,5 +96,6 @@ const md = read("docs/deliverables/d2/report.md")
   .replace(/<!-- include: (\S+) -->/g, (_, p) => demote(read(p)))
   .replace(/<!-- excerpt: (\S+) (\d+) (\d+) (\w+) -->/g, (_, p, a, b, lang) => excerpt(p, a, b, lang))
   .replace("<!-- matrix -->", matrix());
+mkdirSync(dirname(resolve(out)), { recursive: true });
 writeFileSync(resolve(out), md);
 console.log(`Wrote ${resolve(out)}`);
