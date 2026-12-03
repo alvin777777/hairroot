@@ -1,0 +1,4 @@
+ALTER TYPE "BookingStatus" ADD VALUE 'COMPLETED';
+ALTER TYPE "BookingStatus" ADD VALUE 'NO_SHOW';
+
+ALTER TABLE "Booking" ADD COLUMN "outcomeAt" TIMESTAMP(3);

@@ -1,0 +1,527 @@
+
+> hairroot-client@0.1.0 test
+> vitest run appointment-outcomes.test.tsx
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/lab5-deploy-workflow/hairroot/client
+
+stderr | tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > shows No-show on customer detail without change actions
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ❯ tests/appointment-outcomes.test.tsx (3 tests | 3 failed) 1234ms
+   × T-92 appointment outcome UI > offers both outcomes only for a started active booking and confirms success 177ms
+     → Unable to find an accessible element with the role "button" and name "Completed"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"list-group-item"[39m
+  [33mdata-testid[39m=[32m"schedule-slot"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"fw-semibold"[39m
+    [36m>[39m
+      [0m09:00[0m
+      [0m to [0m
+      [0m09:30[0m
+    [36m</span>[39m
+    [36m<span>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"badge text-bg-primary me-2"[39m
+      [36m>[39m
+        [0mBooked[0m
+      [36m</span>[39m
+      [0mC1[0m
+      [0m: [0m
+      [0mStarted visit[0m
+    [36m</span>[39m
+  [36m</div>[39m
+[36m</div>[39m
+   × T-92 appointment outcome UI > reloads the schedule and shows the message when another outcome won 35ms
+     → Unable to find an accessible element with the role "button" and name "No-show"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"list-group-item"[39m
+  [33mdata-testid[39m=[32m"schedule-slot"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"fw-semibold"[39m
+    [36m>[39m
+      [0m09:00[0m
+      [0m to [0m
+      [0m09:30[0m
+    [36m</span>[39m
+    [36m<span>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"badge text-bg-primary me-2"[39m
+      [36m>[39m
+        [0mBooked[0m
+      [36m</span>[39m
+      [0mC1[0m
+      [0m: [0m
+      [0mStarted visit[0m
+    [36m</span>[39m
+  [36m</div>[39m
+[36m</div>[39m
+   × T-92 appointment outcome UI > shows No-show on customer detail without change actions 1020ms
+     → Unable to find an element with the text: No-show. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"card"[39m
+      [33mdata-testid[39m=[32m"booking-detail"[39m
+      [33mstyle[39m=[32m"max-width: 560px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"card-body"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"h5"[39m
+        [36m>[39m
+          [0mYour appointment[0m
+        [36m</h1>[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"row mb-3"[39m
+        [36m>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mWhen[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mTue 1 Dec, 09:00 to 09:30[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mSpecialist[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mDr. One[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mService[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mConsultation[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mTopic[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mStarted visit[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mStatus[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"badge text-bg-secondary"[39m
+            [36m>[39m
+              [0mNO_SHOW[0m
+            [36m</span>[39m
+          [36m</dd>[39m
+        [36m</dl>[39m
+        [36m<a[39m
+          [33mhref[39m=[32m"/bookings"[39m
+        [36m>[39m
+          [0mBack to my bookings[0m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"card"[39m
+      [33mdata-testid[39m=[32m"booking-detail"[39m
+      [33mstyle[39m=[32m"max-width: 560px;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"card-body"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"h5"[39m
+        [36m>[39m
+          [0mYour appointment[0m
+        [36m</h1>[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"row mb-3"[39m
+        [36m>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mWhen[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mTue 1 Dec, 09:00 to 09:30[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mSpecialist[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mDr. One[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mService[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mConsultation[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mTopic[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [0mStarted visit[0m
+          [36m</dd>[39m
+          [36m<dt[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [0mStatus[0m
+          [36m</dt>[39m
+          [36m<dd[39m
+            [33mclass[39m=[32m"col-sm-9"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"badge text-bg-secondary"[39m
+            [36m>[39m
+              [0mNO_SHOW[0m
+            [36m</span>[39m
+          [36m</dd>[39m
+        [36m</dl>[39m
+        [36m<a[39m
+          [33mhref[39m=[32m"/bookings"[39m
+        [36m>[39m
+          [0mBack to my bookings[0m
+        [36m</a>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > offers both outcomes only for a started active booking and confirms success
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Completed"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<div
+  class="list-group-item"
+  data-testid="schedule-slot"
+>
+  <div
+    class="d-flex flex-wrap justify-content-between align-items-center gap-2"
+  >
+    <span
+      class="fw-semibold"
+    >
+      09:00
+       to
+      09:30
+    </span>
+    <span>
+      <span
+        class="badge text-bg-primary me-2"
+      >
+        Booked
+      </span>
+      C1
+      :
+      Started visit
+    </span>
+  </div>
+</div>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/appointment-outcomes.test.tsx:43:31
+     41|     const rows = await screen.findAllByTestId("schedule-slot");
+     42|     const startedRow = rows.find((row) => row.textContent?.includes("S…
+     43|     expect(within(startedRow).getByRole("button", { name: "Completed" …
+       |                               ^
+     44|     expect(within(startedRow).getByRole("button", { name: "No-show" })…
+     45|     for (const row of rows.filter((item) => item !== startedRow)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > reloads the schedule and shows the message when another outcome won
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "No-show"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+<div
+  class="list-group-item"
+  data-testid="schedule-slot"
+>
+  <div
+    class="d-flex flex-wrap justify-content-between align-items-center gap-2"
+  >
+    <span
+      class="fw-semibold"
+    >
+      09:00
+       to
+      09:30
+    </span>
+    <span>
+      <span
+        class="badge text-bg-primary me-2"
+      >
+        Booked
+      </span>
+      C1
+      :
+      Started visit
+    </span>
+  </div>
+</div>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/appointment-outcomes.test.tsx:63:34
+     61|     const user = userEvent.setup();
+     62|     const row = (await screen.findAllByTestId("schedule-slot")).find((…
+     63|     await user.click(within(row).getByRole("button", { name: "No-show"…
+       |                                  ^
+     64|     expect(await screen.findByText("This booking is no longer active."…
+     65|     expect(load).toHaveBeenCalledTimes(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > shows No-show on customer detail without change actions
+TestingLibraryElementError: Unable to find an element with the text: No-show. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+      data-testid="booking-detail"
+      style="max-width: 560px;"
+    >
+      <div
+        class="card-body"
+      >
+        <h1
+          class="h5"
+        >
+          Your appointment
+        </h1>
+        <dl
+          class="row mb-3"
+        >
+          <dt
+            class="col-sm-3"
+          >
+            When
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Tue 1 Dec, 09:00 to 09:30
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Specialist
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Dr. One
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Service
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Consultation
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Topic
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Started visit
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Status
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            <span
+              class="badge text-bg-secondary"
+            >
+              NO_SHOW
+            </span>
+          </dd>
+        </dl>
+        <a
+          href="/bookings"
+        >
+          Back to my bookings
+        </a>
+      </div>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      class="card"
+      data-testid="booking-detail"
+      style="max-width: 560px;"
+    >
+      <div
+        class="card-body"
+      >
+        <h1
+          class="h5"
+        >
+          Your appointment
+        </h1>
+        <dl
+          class="row mb-3"
+        >
+          <dt
+            class="col-sm-3"
+          >
+            When
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Tue 1 Dec, 09:00 to 09:30
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Specialist
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Dr. One
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Service
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Consultation
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Topic
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            Started visit
+          </dd>
+          <dt
+            class="col-sm-3"
+          >
+            Status
+          </dt>
+          <dd
+            class="col-sm-9"
+          >
+            <span
+              class="badge text-bg-secondary"
+            >
+              NO_SHOW
+            </span>
+          </dd>
+        </dl>
+        <a
+          href="/bookings"
+        >
+          Back to my bookings
+        </a>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/appointment-outcomes.test.tsx:75:25
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  17:14:29
+   Duration  26.02s (transform 250ms, setup 3.29s, collect 6.17s, tests 1.23s, environment 14.02s, prepare 717ms)
+
+     73|     } as api.Booking });
+     74|     render(<MemoryRouter initialEntries={["/bookings/7"]}><Routes><Rou…
+     75|     expect(await screen.findByText("No-show")).toBeVisible();
+       |                         ^
+     76|     expect(screen.queryByRole("button", { name: "Change time" })).not.…
+     77|     expect(screen.queryByRole("button", { name: "Cancel booking" })).n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
