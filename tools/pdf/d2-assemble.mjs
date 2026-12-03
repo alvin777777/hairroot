@@ -82,6 +82,9 @@ function matrix() {
     } else if (req === "NFR-11" || req === "NFR-12") {
       implemented = "Yes";
       result = `Lab 5 pipeline; CI \`test-and-docker\` on every PR; candidate deploy run 47108800366 passed`;
+    } else if (manual.length && files.length === 0 && missing.length === 0) {
+      implemented = "Yes";
+      result = `${manual.join(", ")} manual (Deliverable 1); candidate recheck pending`;
     } else {
       implemented = "Yes";
       result = `Passed in full suites on ${CANDIDATE}${manual.length ? `; ${manual.join(", ")} manual (Deliverable 1)` : ""}`;

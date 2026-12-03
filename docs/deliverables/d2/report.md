@@ -223,7 +223,7 @@ Results use the full-suite GREEN runs recorded in B.3 and the candidate run in E
 | Item | Gap | Planned final verification |
 |---|---|---|
 | FR-14, FR-15, FR-17, FR-18, BR-15, NFR-09, NFR-10 | Not implemented; tests planned only | C.3 dates; full-suite run on the final release |
-| FR-16, BR-14 | Implemented in F-13; T-86–T-93 pass on the candidate. Live demonstration in C.2 | Re-run on the final release |
+| FR-16, BR-14 | Implemented in F-13; T-86–T-93 pass on the candidate. Live demonstration pending in C.2 | Re-run on the final release |
 | AC-69 | The specialist 409 race path was not observed (S2-D01) | Deterministic service test |
 | NFR-06 | Restart persistence verified manually in Sprint 1 (M-01) and by Lab 5 redeploys | Re-check after the final deploy |
 | NFR-07 | Repository search (M-02) last done for Deliverable 1 | Repeat on the final release |
@@ -301,7 +301,7 @@ Checked against `README.md` at `v0.3.0-rc1`: steps 1–4 of its setup and its te
 |---|---|
 | Is every Sprint 2 feature complete and verified? | Yes: F-06–F-11 and F-16 pass their contract tests and full regressions (B.1). One test-coverage debt remains (S2-D01). |
 | Is Sprint 3 progress real? | Yes, for F-13: implemented through contract, RED and GREEN, reviewed, released in `v0.3.0-rc1` and passing T-86–T-93 on the candidate. F-12, F-14, F-15 and R-01 are specified only. |
-| Is the candidate deployed and identifiable? | Yes: tag `v0.3.0-rc1` = `8e8ae59bd3b855e9ae776587b0c603efb66368f2` = live `/api/version` = footer `8e8ae59`, revision `hairroot-sha-8e8ae59bd3b8-47108800366-1`. Logged-in live checks are reported in E.4 |
+| Is the candidate deployed and identifiable? | Yes: tag `v0.3.0-rc1` = `8e8ae59bd3b855e9ae776587b0c603efb66368f2` = live `/api/version` = footer `8e8ae59`, revision `hairroot-sha-8e8ae59bd3b8-47108800366-1`. Logged-in live checks remain pending in E.4 |
 | Known defects or debt | S2-D01; L7-D01; F-14 cannot rebuild reschedules made before it (disclosed in its contract); TA approval of L7-C01 not obtained. |
 | Schedule risk | Sprint 2 finished after the checkpoint and this PDF is late. The Sprint 3 plan (C.4) runs during the exam period with one feature per window; if a feature slips, it is reported as incomplete in the final release rather than merged untested. |
 
