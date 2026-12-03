@@ -1,6 +1,6 @@
 # Sprint 1 — Software Test Specification
 
-Version 0.3 — Lab 7 BR-03 change proposal, 2026-11-27. Version 0.2 was drafted 2026-11-07 before implementation (commit 141f3a6). Proposed tests are pending TA approval and teammate contract review; implementation has not started.
+Version 0.3 — Lab 7 BR-03 revision, reviewed in PR #61 and implemented and tested in PR #63. Version 0.2 was drafted 2026-11-07 before implementation (commit 141f3a6). Release b29aef9 is deployed; TA approval was not obtained.
 
 API tests use Supertest against the real Express app and a real PostgreSQL test database. Mocks do not
 replace persistence in these tests.

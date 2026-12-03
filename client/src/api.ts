@@ -55,6 +55,20 @@ export interface Schedule {
 export const getMySchedules = () => apiFetch<{ schedules: Schedule[] }>("/api/schedules/mine");
 export const createSlot = (scheduleId: number, startAt: string, endAt: string) =>
   apiFetch(`/api/schedules/${scheduleId}/slots`, { method: "POST", body: JSON.stringify({ startAt, endAt }) });
+export interface SeriesResult {
+  created: { id: number; startAt: string; endAt: string }[];
+  skipped: { startAt: string; endAt: string; code: "SLOT_IN_PAST" | "SLOT_OVERLAP" }[];
+}
+export const createSlotSeries = (scheduleId: number, startAt: string, endAt: string, weeks: number) =>
+  apiFetch<SeriesResult>(`/api/schedules/${scheduleId}/slots/series`, {
+    method: "POST", body: JSON.stringify({ startAt, endAt, weeks }),
+  });
+export const updateSlot = (scheduleId: number, slotId: number, startAt: string, endAt: string) =>
+  apiFetch<{ slot: { id: number; scheduleId: number; startAt: string; endAt: string } }>(
+    `/api/schedules/${scheduleId}/slots/${slotId}`, { method: "PATCH", body: JSON.stringify({ startAt, endAt }) }
+  );
+export const removeSlot = (scheduleId: number, slotId: number) =>
+  apiFetch<void>(`/api/schedules/${scheduleId}/slots/${slotId}`, { method: "DELETE" });
 
 export interface SlotView {
   id: number;
@@ -69,15 +83,29 @@ export interface Booking {
   status: string;
   topic: string;
   createdAt: string;
+  cancelledBy?: "CUSTOMER" | "STAFF" | null;
+  cancelReason?: string | null;
   slot: SlotView;
 }
 
+export const BOOKING_OVERLAP_MESSAGE = "You already have a booking at this time. Choose a different time or cancel the other booking first.";
+
 export const getAvailableSlots = () => apiFetch<{ slots: SlotView[] }>("/api/slots/available");
+export interface PopularityDay {
+  date: string;
+  bookings: number;
+}
+export const getBookingPopularity = () =>
+  apiFetch<{ days: PopularityDay[]; totalBookings: number }>("/api/public/popularity");
 export const createBooking = (slotId: number, topic: string) =>
   apiFetch<{ booking: Booking }>("/api/bookings", { method: "POST", body: JSON.stringify({ slotId, topic }) });
 
 export const getMyBookings = () => apiFetch<{ bookings: Booking[] }>("/api/bookings/mine");
 export const getBooking = (id: string) => apiFetch<{ booking: Booking }>(`/api/bookings/${encodeURIComponent(id)}`);
+export const cancelBooking = (id: number) =>
+  apiFetch<{ booking: Booking }>(`/api/bookings/${id}/cancel`, { method: "POST" });
+export const rescheduleBooking = (id: number, slotId: number) =>
+  apiFetch<{ booking: Booking }>(`/api/bookings/${id}/reschedule`, { method: "POST", body: JSON.stringify({ slotId }) });
 
 export interface ScheduleSlot {
   id: number;
@@ -88,6 +116,11 @@ export interface ScheduleSlot {
 
 export const getScheduleSlots = (scheduleId: number) =>
   apiFetch<{ slots: ScheduleSlot[] }>(`/api/schedules/${scheduleId}/slots`);
+export const cancelStaffBooking = (scheduleId: number, bookingId: number, reason: string) =>
+  apiFetch<{ booking: { id: number; status: "CANCELLED"; slotId: number; cancelledBy: "STAFF"; cancelledAt: string; cancelReason: string } }>(
+    `/api/schedules/${scheduleId}/bookings/${bookingId}/cancel`,
+    { method: "POST", body: JSON.stringify({ reason }) },
+  );
 
 // A date and time from form inputs have no zone. All times in the product are Asia/Bangkok (SRS A-01).
 export function bangkokToIso(date: string, time: string): string {

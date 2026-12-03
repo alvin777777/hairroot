@@ -1,0 +1,1003 @@
+
+> hairroot-client@0.1.0 test
+> vitest run recurring-slots.test.tsx
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/lab5-deploy-workflow/hairroot/client
+
+ ❯ tests/recurring-slots.test.tsx (2 tests | 2 failed) 316ms
+   × T-76 weekly series form > shows the created/skipped summary after a partial success 201ms
+     → Unable to find an accessible element with the role "checkbox" and name "Repeat weekly"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "My schedule":
+  [36m<h1[39m
+    [33mclass[39m=[32m"h4 mb-3"[39m
+  [36m/>[39m
+
+  Name "Add an available time":
+  [36m<h2[39m
+    [33mclass[39m=[32m"h6"[39m
+  [36m/>[39m
+
+  Name "Times and bookings":
+  [36m<h2[39m
+    [33mclass[39m=[32m"h5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Service":
+  [36m<select[39m
+    [33mclass[39m=[32m"form-select"[39m
+    [33mid[39m=[32m"schedule"[39m
+  [36m/>[39m
+
+  Name "Duration":
+  [36m<select[39m
+    [33mclass[39m=[32m"form-select"[39m
+    [33mid[39m=[32m"duration"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "Consultation":
+  [36m<option[39m
+    [33mvalue[39m=[32m"5"[39m
+  [36m/>[39m
+
+  Name "30 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"30"[39m
+  [36m/>[39m
+
+  Name "45 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"45"[39m
+  [36m/>[39m
+
+  Name "60 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"60"[39m
+  [36m/>[39m
+
+  Name "90 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"90"[39m
+  [36m/>[39m
+
+  Name "120 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"120"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Add time":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-primary"[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-body-secondary"[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mstyle[39m=[32m"max-width: 720px;"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"h4 mb-3"[39m
+      [36m>[39m
+        [0mMy schedule[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mb-3"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"form-label"[39m
+          [33mfor[39m=[32m"schedule"[39m
+        [36m>[39m
+          [0mService[0m
+        [36m</label>[39m
+        [36m<select[39m
+          [33mclass[39m=[32m"form-select"[39m
+          [33mid[39m=[32m"schedule"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"5"[39m
+          [36m>[39m
+            [0mConsultation[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"card mb-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"card-body"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mAdd an available time[0m
+          [36m</h2>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"row g-2"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"date"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"time"[39m
+              [36m>[39m
+                [0mStart time (Bangkok)[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"time"[39m
+                [33mtype[39m=[32m"time"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"duration"[39m
+              [36m>[39m
+                [0mDuration[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33mclass[39m=[32m"form-select"[39m
+                [33mid[39m=[32m"duration"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"30"[39m
+                [36m>[39m
+                  [0m30[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"45"[39m
+                [36m>[39m
+                  [0m45[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"60"[39m
+                [36m>[39m
+                  [0m60[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"90"[39m
+                [36m>[39m
+                  [0m90[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"120"[39m
+                [36m>[39m
+                  [0m120[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-12"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-primary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mAdd time[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<h2[39m
+        [33mclass[39m=[32m"h5"[39m
+      [36m>[39m
+        [0mTimes and bookings[0m
+      [36m</h2>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0mLoading slots…[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × T-76 weekly series form > shows a 400 weeks error below its field without an added summary 113ms
+     → Unable to find an accessible element with the role "checkbox" and name "Repeat weekly"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "My schedule":
+  [36m<h1[39m
+    [33mclass[39m=[32m"h4 mb-3"[39m
+  [36m/>[39m
+
+  Name "Add an available time":
+  [36m<h2[39m
+    [33mclass[39m=[32m"h6"[39m
+  [36m/>[39m
+
+  Name "Times and bookings":
+  [36m<h2[39m
+    [33mclass[39m=[32m"h5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Service":
+  [36m<select[39m
+    [33mclass[39m=[32m"form-select"[39m
+    [33mid[39m=[32m"schedule"[39m
+  [36m/>[39m
+
+  Name "Duration":
+  [36m<select[39m
+    [33mclass[39m=[32m"form-select"[39m
+    [33mid[39m=[32m"duration"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "Consultation":
+  [36m<option[39m
+    [33mvalue[39m=[32m"5"[39m
+  [36m/>[39m
+
+  Name "30 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"30"[39m
+  [36m/>[39m
+
+  Name "45 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"45"[39m
+  [36m/>[39m
+
+  Name "60 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"60"[39m
+  [36m/>[39m
+
+  Name "90 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"90"[39m
+  [36m/>[39m
+
+  Name "120 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"120"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Add time":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-primary"[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"text-body-secondary"[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mstyle[39m=[32m"max-width: 720px;"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"h4 mb-3"[39m
+      [36m>[39m
+        [0mMy schedule[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mb-3"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"form-label"[39m
+          [33mfor[39m=[32m"schedule"[39m
+        [36m>[39m
+          [0mService[0m
+        [36m</label>[39m
+        [36m<select[39m
+          [33mclass[39m=[32m"form-select"[39m
+          [33mid[39m=[32m"schedule"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"5"[39m
+          [36m>[39m
+            [0mConsultation[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"card mb-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"card-body"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mAdd an available time[0m
+          [36m</h2>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"row g-2"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"date"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"time"[39m
+              [36m>[39m
+                [0mStart time (Bangkok)[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"time"[39m
+                [33mtype[39m=[32m"time"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"duration"[39m
+              [36m>[39m
+                [0mDuration[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33mclass[39m=[32m"form-select"[39m
+                [33mid[39m=[32m"duration"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"30"[39m
+                [36m>[39m
+                  [0m30[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"45"[39m
+                [36m>[39m
+                  [0m45[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"60"[39m
+                [36m>[39m
+                  [0m60[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"90"[39m
+                [36m>[39m
+                  [0m90[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"120"[39m
+                [36m>[39m
+                  [0m120[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-12"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-primary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mAdd time[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<h2[39m
+        [33mclass[39m=[32m"h5"[39m
+      [36m>[39m
+        [0mTimes and bookings[0m
+      [36m</h2>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0mLoading slots…[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/recurring-slots.test.tsx > T-76 weekly series form > shows the created/skipped summary after a partial success
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name "Repeat weekly"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "My schedule":
+  <h1
+    class="h4 mb-3"
+  />
+
+  Name "Add an available time":
+  <h2
+    class="h6"
+  />
+
+  Name "Times and bookings":
+  <h2
+    class="h5"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Service":
+  <select
+    class="form-select"
+    id="schedule"
+  />
+
+  Name "Duration":
+  <select
+    class="form-select"
+    id="duration"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Consultation":
+  <option
+    value="5"
+  />
+
+  Name "30 minutes":
+  <option
+    value="30"
+  />
+
+  Name "45 minutes":
+  <option
+    value="45"
+  />
+
+  Name "60 minutes":
+  <option
+    value="60"
+  />
+
+  Name "90 minutes":
+  <option
+    value="90"
+  />
+
+  Name "120 minutes":
+  <option
+    value="120"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Add time":
+  <button
+    class="btn btn-primary"
+    type="submit"
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    class="text-body-secondary"
+    role="status"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      style="max-width: 720px;"
+    >
+      <h1
+        class="h4 mb-3"
+      >
+        My schedule
+      </h1>
+      <div
+        class="mb-3"
+      >
+        <label
+          class="form-label"
+          for="schedule"
+        >
+          Service
+        </label>
+        <select
+          class="form-select"
+          id="schedule"
+        >
+          <option
+            value="5"
+          >
+            Consultation
+          </option>
+        </select>
+      </div>
+      <section
+        class="card mb-4"
+      >
+        <div
+          class="card-body"
+        >
+          <h2
+            class="h6"
+          >
+            Add an available time
+          </h2>
+          <form
+            class="row g-2"
+            novalidate=""
+          >
+            <div
+              class="col-sm-4"
+            >
+              <label
+                class="form-label"
+                for="date"
+              >
+                Date
+              </label>
+              <input
+                class="form-control "
+                id="date"
+                type="date"
+                value=""
+              />
+            </div>
+            <div
+              class="col-sm-4"
+            >
+              <label
+                class="form-label"
+                for="time"
+              >
+                Start time (Bangkok)
+              </label>
+              <input
+                class="form-control "
+                id="time"
+                type="time"
+                value=""
+              />
+            </div>
+            <div
+              class="col-sm-4"
+            >
+              <label
+                class="form-label"
+                for="duration"
+              >
+                Duration
+              </label>
+              <select
+                class="form-select"
+                id="duration"
+              >
+                <option
+                  value="30"
+                >
+                  30
+                   minutes
+                </option>
+                <option
+                  value="45"
+                >
+                  45
+                   minutes
+                </option>
+                <option
+                  value="60"
+                >
+                  60
+                   minutes
+                </option>
+                <option
+                  value="90"
+                >
+                  90
+                   minutes
+                </option>
+                <option
+                  value="120"
+                >
+                  120
+                   minutes
+                </option>
+              </select>
+            </div>
+            <div
+              class="col-12"
+            >
+              <button
+                class="btn btn-primary"
+                type="submit"
+              >
+                Add time
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+      <h2
+        class="h5"
+      >
+        Times and bookings
+      </h2>
+      <p
+        class="text-body-secondary"
+        role="status"
+      >
+        Loading slots…
+      </p>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/recurring-slots.test.tsx:31:29
+     29|     const user = userEvent.setup();
+     30|     await screen.findByLabelText("Service");
+     31|     await user.click(screen.getByRole("checkbox", { name: "Repeat week…
+       |                             ^
+     32|     await user.clear(screen.getByLabelText("Number of weeks"));
+     33|     await user.type(screen.getByLabelText("Number of weeks"), "4");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/recurring-slots.test.tsx > T-76 weekly series form > shows a 400 weeks error below its field without an added summary
+TestingLibraryElementError: Unable to find an accessible element with the role "checkbox" and name "Repeat weekly"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "My schedule":
+  <h1
+    class="h4 mb-3"
+  />
+
+  Name "Add an available time":
+  <h2
+    class="h6"
+  />
+
+  Name "Times and bookings":
+  <h2
+    class="h5"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Service":
+  <select
+    class="form-select"
+    id="schedule"
+  />
+
+  Name "Duration":
+  <select
+    class="form-select"
+    id="duration"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Consultation":
+  <option
+    value="5"
+  />
+
+  Name "30 minutes":
+  <option
+    value="30"
+  />
+
+  Name "45 minutes":
+  <option
+    value="45"
+  />
+
+  Name "60 minutes":
+  <option
+    value="60"
+  />
+
+  Name "90 minutes":
+  <option
+    value="90"
+  />
+
+  Name "120 minutes":
+  <option
+    value="120"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Add time":
+  <button
+    class="btn btn-primary"
+    type="submit"
+  />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    class="text-body-secondary"
+    role="status"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      style="max-width: 720px;"
+    >
+      <h1
+        class="h4 mb-3"
+      >
+        My schedule
+      </h1>
+      <div
+        class="mb-3"
+      >
+        <label
+          class="form-label"
+          for="schedule"
+        >
+          Service
+        </label>
+        <select
+          class="form-select"
+          id="schedule"
+        >
+          <option
+            value="5"
+          >
+            Consultation
+          </option>
+        </select>
+      </div>
+      <section
+        class="card mb-4"
+      >
+        <div
+          class="card-body"
+        >
+          <h2
+            class="h6"
+          >
+            Add an available time
+          </h2>
+          <form
+            class="row g-2"
+            novalidate=""
+          >
+            <div
+              class="col-sm-4"
+            >
+              <label
+                class="form-label"
+                for="date"
+              >
+                Date
+              </label>
+              <input
+                class="form-control "
+                id="date"
+                type="date"
+                value=""
+              />
+            </div>
+            <div
+              class="col-sm-4"
+            >
+              <label
+                class="form-label"
+                for="time"
+              >
+                Start time (Bangkok)
+              </label>
+              <input
+                class="form-control "
+                id="time"
+                type="time"
+                value=""
+              />
+            </div>
+            <div
+              class="col-sm-4"
+            >
+              <label
+                class="form-label"
+                for="duration"
+              >
+                Duration
+              </label>
+              <select
+                class="form-select"
+                id="duration"
+              >
+                <option
+                  value="30"
+                >
+                  30
+                   minutes
+                </option>
+                <option
+                  value="45"
+                >
+                  45
+                   minutes
+                </option>
+                <option
+                  value="60"
+                >
+                  60
+                   minutes
+                </option>
+                <option
+                  value="90"
+                >
+                  90
+                   minutes
+                </option>
+                <option
+                  value="120"
+                >
+                  120
+                   minutes
+                </option>
+              </select>
+            </div>
+            <div
+              class="col-12"
+            >
+              <button
+                class="btn btn-primary"
+                type="submit"
+              >
+                Add time
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+      <h2
+        class="h5"
+      >
+        Times and bookings
+      </h2>
+      <p
+        class="text-body-secondary"
+        role="status"
+      >
+        Loading slots…
+      </p>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/recurring-slots.test.tsx:50:29
+     48|     const user = userEvent.setup();
+     49|     await screen.findByLabelText("Service");
+     50|     await user.click(screen.getByRole("checkbox", { name: "Repeat week…
+       |                             ^
+     51|     await user.type(screen.getByLabelText("Date"), "2030-12-01");
+     52|     await user.type(screen.getByLabelText("Start time (Bangkok)"), "10…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  04:06:23
+   Duration  27.80s (transform 232ms, setup 3.30s, collect 3.86s, tests 316ms, environment 18.80s, prepare 794ms)

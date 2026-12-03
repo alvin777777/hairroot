@@ -3,6 +3,42 @@ import { getPrisma } from "../prisma.js";
 import { HttpError, notFound, validation } from "./httpError.js";
 
 const slotView = { include: { schedule: { include: { specialist: true } } } } as const;
+const overlapMessage = "You already have a booking at this time.";
+
+// All writes that can give one customer a slot use the same User row lock.
+// Under PostgreSQL READ COMMITTED, the second request sees the first committed write.
+async function withLockedCustomer<T>(customerId: number, write: (tx: Prisma.TransactionClient) => Promise<T>) {
+  return getPrisma().$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${customerId} FOR UPDATE`;
+    return write(tx);
+  });
+}
+
+async function lockedLiveTarget(tx: Prisma.TransactionClient, slotId: number) {
+  await tx.$queryRaw`SELECT id FROM "Slot" WHERE id = ${slotId} FOR SHARE`;
+  const slot = await tx.slot.findUnique({ where: { id: slotId }, select: { startAt: true, endAt: true, removedAt: true } });
+  if (!slot || slot.removedAt) throw notFound("Slot");
+  return slot;
+}
+
+async function ensureNoCustomerOverlap(
+  tx: Prisma.TransactionClient,
+  customerId: number,
+  startAt: Date,
+  endAt: Date,
+  excludeBookingId?: number,
+) {
+  const overlapping = await tx.booking.findFirst({
+    where: {
+      customerId,
+      status: "ACTIVE",
+      ...(excludeBookingId === undefined ? {} : { id: { not: excludeBookingId } }),
+      slot: { is: { startAt: { lt: endAt }, endAt: { gt: startAt } } },
+    },
+    select: { id: true },
+  });
+  if (overlapping) throw new HttpError(409, "BOOKING_OVERLAP", overlapMessage);
+}
 
 export const MIN_TOPIC = 3;
 export const MAX_TOPIC = 200;
@@ -21,7 +57,7 @@ function containsEmoji(topic: string) {
 export async function listAvailableSlots(now = new Date()) {
   return getPrisma().slot.findMany({
     ...slotView,
-    where: { startAt: { gt: now }, bookings: { none: { status: "ACTIVE" } } },
+    where: { removedAt: null, startAt: { gt: now }, bookings: { none: { status: "ACTIVE" } } },
     orderBy: { startAt: "asc" },
   });
 }
@@ -42,17 +78,36 @@ export function parseBookingInput(body: { slotId?: unknown; topic?: unknown } | 
   return { slotId: slotId as number, topic };
 }
 
-export async function createBooking(customerId: number, slotId: number, topic: string, now = new Date()) {
-  const prisma = getPrisma();
-  const slot = await prisma.slot.findUnique({ where: { id: slotId }, select: { startAt: true } });
-  if (!slot) throw notFound("Slot");
-  if (slot.startAt.getTime() <= now.getTime()) {
-    throw new HttpError(422, "SLOT_NOT_BOOKABLE", "This time has already started and can no longer be booked.");
+function parseCancellationReason(value: unknown) {
+  const reason = typeof value === "string" ? value.trim() : "";
+  const length = Array.from(reason).length;
+  if (containsEmoji(reason)) throw validation({ reason: "Reasons cannot contain emoji." });
+  if (length < MIN_TOPIC || length > MAX_TOPIC) {
+    throw validation({ reason: `Enter a reason of ${MIN_TOPIC} to ${MAX_TOPIC} characters.` });
   }
+  return reason;
+}
+
+export function parseRescheduleInput(body: { slotId?: unknown } | undefined) {
+  const slotId = body?.slotId;
+  if (typeof slotId !== "number" || !Number.isSafeInteger(slotId) || slotId <= 0 || slotId > 2_147_483_647) {
+    throw validation({ slotId: "Choose a slot." });
+  }
+  return slotId;
+}
+
+export async function createBooking(customerId: number, slotId: number, topic: string, now?: Date) {
   try {
-    return await prisma.booking.create({ data: { customerId, slotId, topic }, include: { slot: slotView } });
+    return await withLockedCustomer(customerId, async (tx) => {
+      const slot = await lockedLiveTarget(tx, slotId);
+      if (slot.startAt.getTime() <= (now ?? new Date()).getTime()) {
+        throw new HttpError(422, "SLOT_NOT_BOOKABLE", "This time has already started and can no longer be booked.");
+      }
+      await ensureNoCustomerOverlap(tx, customerId, slot.startAt, slot.endAt);
+      return tx.booking.create({ data: { customerId, slotId, topic }, include: { slot: slotView } });
+    });
   } catch (err) {
-    // booking_one_active_per_slot rejected the insert: another customer holds this slot (BR-01).
+    // The partial unique index still protects the slot from other customers' writes.
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
       throw new HttpError(409, "SLOT_TAKEN", "Another customer has just taken this time.");
     }
@@ -71,4 +126,86 @@ export async function listBookings(customerId: number) {
 // BR-06: scoped by owner, so another customer's booking looks exactly like a missing one.
 export async function getOwnedBooking(id: number, customerId: number) {
   return getPrisma().booking.findFirst({ where: { id, customerId }, include: { slot: slotView } });
+}
+
+const CANCELLATION_NOTICE_MS = 24 * 60 * 60 * 1000;
+
+export async function rescheduleOwnedBooking(id: number, customerId: number, targetSlotId: number, now?: Date) {
+  try {
+    return await withLockedCustomer(customerId, async (tx) => {
+      const booking = await tx.booking.findFirst({ where: { id, customerId }, include: { slot: slotView } });
+      if (!booking) throw notFound("Booking");
+      if (booking.status !== "ACTIVE") {
+        throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
+      }
+      const checkedAt = now ?? new Date();
+      if (booking.slot.startAt.getTime() - checkedAt.getTime() < CANCELLATION_NOTICE_MS) {
+        throw new HttpError(422, "RESCHEDULE_CLOSED", "Bookings can be moved until 24 hours before the appointment.");
+      }
+      if (targetSlotId === booking.slotId) {
+        throw new HttpError(422, "SAME_SLOT", "Choose a different time for this booking.");
+      }
+      const target = await lockedLiveTarget(tx, targetSlotId);
+      if (target.startAt.getTime() <= checkedAt.getTime()) {
+        throw new HttpError(422, "SLOT_NOT_BOOKABLE", "This time has already started and can no longer be booked.");
+      }
+      await ensureNoCustomerOverlap(tx, customerId, target.startAt, target.endAt, id);
+      const changed = await tx.booking.updateMany({
+        where: { id, customerId, status: "ACTIVE", slotId: booking.slotId },
+        data: { slotId: targetSlotId },
+      });
+      if (changed.count !== 1) {
+        throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
+      }
+      return tx.booking.findUniqueOrThrow({ where: { id }, include: { slot: slotView } });
+    });
+  } catch (err) {
+    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+      throw new HttpError(409, "SLOT_TAKEN", "Another customer has just taken this time.");
+    }
+    throw err;
+  }
+}
+
+export async function cancelOwnedBooking(id: number, customerId: number, now = new Date()) {
+  const prisma = getPrisma();
+  const booking = await getOwnedBooking(id, customerId);
+  if (!booking) throw notFound("Booking");
+  if (booking.status !== "ACTIVE") {
+    throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
+  }
+  if (booking.slot.startAt.getTime() - now.getTime() < CANCELLATION_NOTICE_MS) {
+    throw new HttpError(422, "CANCELLATION_CLOSED", "Bookings can be cancelled until 24 hours before the appointment.");
+  }
+
+  // Match the slot read for the cutoff too, so a concurrent move cannot be cancelled using stale slot data.
+  const changed = await prisma.booking.updateMany({
+    where: { id, customerId, status: "ACTIVE", slotId: booking.slotId },
+    data: { status: "CANCELLED", cancelledBy: "CUSTOMER", cancelledAt: now },
+  });
+  if (changed.count !== 1) {
+    throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
+  }
+  return prisma.booking.findUniqueOrThrow({ where: { id }, include: { slot: slotView } });
+}
+
+export async function cancelBySpecialist(scheduleId: number, bookingId: number, rawReason: unknown, now = new Date()) {
+  const prisma = getPrisma();
+  const booking = await prisma.booking.findUnique({ where: { id: bookingId }, include: { slot: true } });
+  if (!booking || booking.slot.scheduleId !== scheduleId) throw notFound("Booking");
+  if (booking.status !== "ACTIVE") {
+    throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
+  }
+  if (booking.slot.startAt.getTime() <= now.getTime()) {
+    throw new HttpError(422, "BOOKING_STARTED", "This booking has already started.");
+  }
+  const reason = parseCancellationReason(rawReason);
+  const changed = await prisma.booking.updateMany({
+    where: { id: bookingId, status: "ACTIVE", slotId: booking.slotId },
+    data: { status: "CANCELLED", cancelledBy: "STAFF", cancelledAt: now, cancelReason: reason },
+  });
+  if (changed.count !== 1) {
+    throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
+  }
+  return prisma.booking.findUniqueOrThrow({ where: { id: bookingId } });
 }

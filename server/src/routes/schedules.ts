@@ -2,7 +2,8 @@ import { Router } from "express";
 import { asStaff, currentUser } from "../middleware/auth.js";
 import { getPrisma } from "../prisma.js";
 import { forbidden, notFound } from "../services/httpError.js";
-import { createSlot, parseSlotTimes } from "../services/slots.js";
+import { cancelBySpecialist } from "../services/bookings.js";
+import { createSlot, createWeeklySeries, editSlot, parseSeriesInput, parseSlotTimes, removeSlot } from "../services/slots.js";
 
 export const schedulesRouter = Router();
 
@@ -15,6 +16,18 @@ async function assignedSchedule(rawId: string, specialistId: number) {
   return schedule;
 }
 
+function parseSlotId(rawId: string) {
+  const id = Number(rawId);
+  if (!Number.isSafeInteger(id) || id <= 0 || id > 2_147_483_647) throw notFound("Slot");
+  return id;
+}
+
+function parseBookingId(rawId: string) {
+  const id = Number(rawId);
+  if (!Number.isSafeInteger(id) || id <= 0 || id > 2_147_483_647) throw notFound("Booking");
+  return id;
+}
+
 schedulesRouter.get("/mine", ...asStaff, async (req, res, next) => {
   try {
     const schedules = await getPrisma().schedule.findMany({
@@ -23,6 +36,50 @@ schedulesRouter.get("/mine", ...asStaff, async (req, res, next) => {
       orderBy: { id: "asc" },
     });
     res.json({ schedules });
+  } catch (err) {
+    next(err);
+  }
+});
+
+schedulesRouter.patch("/:id/slots/:slotId", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const slot = await editSlot(schedule.id, parseSlotId(req.params.slotId), req.body);
+    res.json({ slot: { id: slot.id, scheduleId: slot.scheduleId, startAt: slot.startAt, endAt: slot.endAt } });
+  } catch (err) {
+    next(err);
+  }
+});
+
+schedulesRouter.delete("/:id/slots/:slotId", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    await removeSlot(schedule.id, parseSlotId(req.params.slotId));
+    res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+});
+
+schedulesRouter.post("/:id/bookings/:bookingId/cancel", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const bookingId = parseBookingId(req.params.bookingId);
+    const booking = await cancelBySpecialist(schedule.id, bookingId, req.body?.reason);
+    res.json({ booking: {
+      id: booking.id, status: booking.status, slotId: booking.slotId,
+      cancelledBy: booking.cancelledBy, cancelledAt: booking.cancelledAt, cancelReason: booking.cancelReason,
+    } });
+  } catch (err) {
+    next(err);
+  }
+});
+
+schedulesRouter.post("/:id/slots/series", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const { startAt, endAt, weeks } = parseSeriesInput(req.body);
+    res.json(await createWeeklySeries(schedule.id, startAt, endAt, weeks));
   } catch (err) {
     next(err);
   }
@@ -43,7 +100,7 @@ schedulesRouter.get("/:id/slots", ...asStaff, async (req, res, next) => {
   try {
     const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
     const slots = await getPrisma().slot.findMany({
-      where: { scheduleId: schedule.id },
+      where: { scheduleId: schedule.id, removedAt: null },
       orderBy: { startAt: "asc" },
       include: { bookings: { where: { status: "ACTIVE" }, include: { customer: true } } },
     });

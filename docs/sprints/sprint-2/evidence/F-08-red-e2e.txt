@@ -1,0 +1,63 @@
+[WebServer] (node:4172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "hairroot_test", schema "public" at "localhost:5435"
+
+7 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+
+> hairroot-server@0.1.0 db:seed
+> tsx prisma/seed.ts
+
+Seeded demo data after a reset. Demo password not shown.
+
+Running 1 test using 1 worker
+
+(node:44008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\sprint-2-overlap.spec.ts:11:1 › T-61 overlapping slots on different schedules cannot both be booked by one customer (7.1s)
+
+
+  1) tests\sprint-2-overlap.spec.ts:11:1 › T-61 overlapping slots on different schedules cannot both be booked by one customer 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "You already have a booking at this time."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+
+
+      53 |   await page.getByLabel("What would you like to discuss?").fill(rejectedTopic);
+      54 |   await page.getByRole("button", { name: "Confirm booking" }).click();
+    > 55 |   await expect(page.getByRole("alert")).toContainText("You already have a booking at this time.");
+         |                                         ^
+      56 |   await expect(page).toHaveURL(/\/slots$/);
+      57 |
+      58 |   await page.getByRole("link", { name: "My bookings" }).click();
+        at C:\Users\Titinan\.codex\worktrees\lab5-deploy-workflow\hairroot\e2e\tests\sprint-2-overlap.spec.ts:55:41
+
+    Error Context: test-results\sprint-2-overlap-T-61-over-e12b2-h-be-booked-by-one-customer\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\sprint-2-overlap-T-61-over-e12b2-h-be-booked-by-one-customer\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\sprint-2-overlap-T-61-over-e12b2-h-be-booked-by-one-customer\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\sprint-2-overlap.spec.ts:11:1 › T-61 overlapping slots on different schedules cannot both be booked by one customer 

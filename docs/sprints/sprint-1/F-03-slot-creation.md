@@ -1,6 +1,6 @@
 # Contract: F-03 Slot Creation
 
-Version 0.4 — Lab 7 BR-03 change proposal, 2026-11-27. Version 0.1 was written before implementation (commit 141f3a6); 0.2 renamed the product context without a behavior change; 0.3 revised the UI section only (C-02). This proposal is pending TA approval and teammate contract review before implementation.
+Version 0.4 — Lab 7 BR-03 revision, reviewed in PR #61 and implemented in PR #63. Version 0.1 was written before implementation (commit 141f3a6); 0.2 renamed the product context without a behavior change; 0.3 revised the UI section only (C-02). The 30-minute rule is deployed in release b29aef9; TA approval was not obtained.
 
 **Linked requirements:** FR-04, BR-03, BR-04, BR-05, NFR-02.
 **Depends on:** F-01, F-02. The seed provides schedules and their assigned specialists.

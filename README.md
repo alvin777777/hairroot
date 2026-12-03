@@ -6,6 +6,10 @@ and customers book them. A time can never be given to two customers. It is a CPE
 
 Sprint 1 covers login with two roles, slot creation, booking, and booking views. All data is synthetic.
 
+The public home page shows anonymous booking totals for the next seven days. Each upcoming booking
+adds a strand to the illustration, so visitors can see how busy the clinic is before choosing a time.
+It does not show customer names or appointment topics.
+
 ## Stack
 
 | Layer | Technology |
@@ -124,6 +128,7 @@ development database.
 | System design | [docs/system-sds.md](docs/system-sds.md) |
 | Sprint plan | [docs/sprints/plan.md](docs/sprints/plan.md) |
 | Sprint 1 contracts and tests | [docs/sprints/sprint-1/](docs/sprints/sprint-1/) |
+| Sprint 2 contracts | [docs/sprints/sprint-2/](docs/sprints/sprint-2/) |
 
 ## Workflow
 
