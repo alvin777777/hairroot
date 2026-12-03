@@ -3,6 +3,7 @@ import { asStaff, currentUser } from "../middleware/auth.js";
 import { getPrisma } from "../prisma.js";
 import { forbidden, notFound } from "../services/httpError.js";
 import { cancelBySpecialist } from "../services/bookings.js";
+import { recordOutcome } from "../services/outcomes.js";
 import { createSlot, createWeeklySeries, editSlot, parseSeriesInput, parseSlotTimes, removeSlot } from "../services/slots.js";
 
 export const schedulesRouter = Router();
@@ -75,6 +76,16 @@ schedulesRouter.post("/:id/bookings/:bookingId/cancel", ...asStaff, async (req, 
   }
 });
 
+schedulesRouter.post("/:id/bookings/:bookingId/outcome", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const booking = await recordOutcome(schedule.id, parseBookingId(req.params.bookingId), req.body?.outcome);
+    res.json({ booking: { id: booking.id, status: booking.status, slotId: booking.slotId, outcomeAt: booking.outcomeAt } });
+  } catch (err) {
+    next(err);
+  }
+});
+
 schedulesRouter.post("/:id/slots/series", ...asStaff, async (req, res, next) => {
   try {
     const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
@@ -102,7 +113,7 @@ schedulesRouter.get("/:id/slots", ...asStaff, async (req, res, next) => {
     const slots = await getPrisma().slot.findMany({
       where: { scheduleId: schedule.id, removedAt: null },
       orderBy: { startAt: "asc" },
-      include: { bookings: { where: { status: "ACTIVE" }, include: { customer: true } } },
+      include: { bookings: { where: { status: { in: ["ACTIVE", "COMPLETED", "NO_SHOW"] } }, include: { customer: true } } },
     });
     res.json({
       slots: slots.map((slot) => {
@@ -112,7 +123,7 @@ schedulesRouter.get("/:id/slots", ...asStaff, async (req, res, next) => {
           startAt: slot.startAt,
           endAt: slot.endAt,
           booking: booking
-            ? { id: booking.id, topic: booking.topic, customer: { id: booking.customer.id, name: booking.customer.name } }
+            ? { id: booking.id, status: booking.status, topic: booking.topic, customer: { id: booking.customer.id, name: booking.customer.name } }
             : null,
         };
       }),

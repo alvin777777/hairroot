@@ -6,15 +6,15 @@ import * as api from "../src/api.js";
 import SchedulePage from "../src/pages/SchedulePage.js";
 import BookingDetail from "../src/pages/BookingDetail.js";
 
-const started = {
+const started: api.ScheduleSlot = {
   id: 11, startAt: "2020-12-01T02:00:00.000Z", endAt: "2020-12-01T02:30:00.000Z",
   booking: { id: 7, status: "ACTIVE", topic: "Started visit", customer: { id: 3, name: "C1" } },
 };
-const future = {
+const future: api.ScheduleSlot = {
   id: 12, startAt: "2030-12-01T02:00:00.000Z", endAt: "2030-12-01T02:30:00.000Z",
   booking: { id: 8, status: "ACTIVE", topic: "Future visit", customer: { id: 3, name: "C1" } },
 };
-const completed = {
+const completed: api.ScheduleSlot = {
   id: 13, startAt: "2020-12-02T02:00:00.000Z", endAt: "2020-12-02T02:30:00.000Z",
   booking: { id: 9, status: "COMPLETED", topic: "Done visit", customer: { id: 3, name: "C1" } },
 };
@@ -31,7 +31,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("T-92 appointment outcome UI", () => {
   it("offers both outcomes only for a started active booking and confirms success", async () => {
-    const load = schedule([{ ...started, booking: { ...started.booking, status: "COMPLETED" } }, future, completed]);
+    const load = schedule([{ ...started, booking: { ...started.booking!, status: "COMPLETED" } }, future, completed]);
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({
       ok: true, status: 200,
