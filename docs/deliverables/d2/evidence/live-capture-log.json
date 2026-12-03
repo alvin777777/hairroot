@@ -1,0 +1,155 @@
+[
+  {
+    "file": "07-persistence-booking-before-deploy.png",
+    "time": "4 Dec 2026, 00:34:41 (Bangkok)",
+    "iso": "2026-12-03T17:34:41.781Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/9",
+    "who": "C1 (Anan)",
+    "label": "NFR-06 / M-01 persistence",
+    "footer": "Version 8e8ae59",
+    "bookingId": 9,
+    "createdAt": "2026-11-26T13:36:19.088Z"
+  },
+  {
+    "file": "01a-S1-adds-slot.png",
+    "time": "4 Dec 2026, 00:34:42 (Bangkok)",
+    "iso": "2026-12-03T17:34:42.570Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "Sprint 1: S1 adds a 30-min slot 00:42 today",
+    "footer": "Version 8e8ae59"
+  },
+  {
+    "file": "01b-C1-books-slot.png",
+    "time": "4 Dec 2026, 00:34:43 (Bangkok)",
+    "iso": "2026-12-03T17:34:43.492Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/15",
+    "who": "C1 (Anan)",
+    "label": "Sprint 1: C1 books it (booking 15)",
+    "footer": "Version 8e8ae59"
+  },
+  {
+    "file": "01c-C1-my-bookings.png",
+    "time": "4 Dec 2026, 00:34:43 (Bangkok)",
+    "iso": "2026-12-03T17:34:43.666Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings",
+    "who": "C1 (Anan)",
+    "label": "Sprint 1: booking listed in My bookings",
+    "footer": "Version 8e8ae59"
+  },
+  {
+    "file": "01d-C1-reopens-booking.png",
+    "time": "4 Dec 2026, 00:34:43 (Bangkok)",
+    "iso": "2026-12-03T17:34:43.848Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/15",
+    "who": "C1 (Anan)",
+    "label": "Sprint 1: C1 reopens the saved booking",
+    "footer": "Version 8e8ae59"
+  },
+  {
+    "file": "04-C1-cancel-inside-24h-422.png",
+    "time": "4 Dec 2026, 00:34:44 (Bangkok)",
+    "iso": "2026-12-03T17:34:44.819Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/15",
+    "who": "C1 (Anan)",
+    "label": "F-06 AC: 422 CANCELLATION_CLOSED",
+    "footer": "Version 8e8ae59",
+    "status": 422,
+    "code": "CANCELLATION_CLOSED"
+  },
+  {
+    "file": "06a-S1-outcome-before-start-422.png",
+    "time": "4 Dec 2026, 00:34:45 (Bangkok)",
+    "iso": "2026-12-03T17:34:45.297Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "F-13 AC-72: 422 BOOKING_NOT_STARTED",
+    "footer": "Version 8e8ae59",
+    "status": 422,
+    "code": "BOOKING_NOT_STARTED"
+  },
+  {
+    "file": "02a-C1-moved-booking-after-reload.png",
+    "time": "4 Dec 2026, 00:34:47 (Bangkok)",
+    "iso": "2026-12-03T17:34:47.773Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/16",
+    "who": "C1 (Anan)",
+    "label": "F-07 AC-40/43: moved 09:13 → 10:13 on Sun 3 Jan, after reload",
+    "footer": "Version 8e8ae59"
+  },
+  {
+    "file": "02b-S1-old-time-available.png",
+    "time": "4 Dec 2026, 00:34:48 (Bangkok)",
+    "iso": "2026-12-03T17:34:48.165Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "F-07: old 09:13 Available, new 10:13 Booked",
+    "footer": "Version 8e8ae59"
+  },
+  {
+    "file": "05a-S2-cancel-other-schedule-403.png",
+    "time": "4 Dec 2026, 00:34:48 (Bangkok)",
+    "iso": "2026-12-03T17:34:48.703Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S2 (Dr. Nida)",
+    "label": "AC-66 / T-81: 403 for another specialist",
+    "footer": "Version 8e8ae59",
+    "status": 403,
+    "code": "FORBIDDEN"
+  },
+  {
+    "file": "05b-C1-booking-unchanged.png",
+    "time": "4 Dec 2026, 00:34:49 (Bangkok)",
+    "iso": "2026-12-03T17:34:49.139Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/16",
+    "who": "C1 (Anan)",
+    "label": "403 left the booking ACTIVE",
+    "footer": "Version 8e8ae59",
+    "status": "ACTIVE"
+  },
+  {
+    "file": "03a-S1-cancels-with-reason.png",
+    "time": "4 Dec 2026, 00:34:49 (Bangkok)",
+    "iso": "2026-12-03T17:34:49.744Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "F-11 AC-65: S1 cancels with a reason; slot Available",
+    "footer": "Version 8e8ae59"
+  },
+  {
+    "file": "03b-C1-sees-clinic-cancellation.png",
+    "time": "4 Dec 2026, 00:34:50 (Bangkok)",
+    "iso": "2026-12-03T17:34:50.338Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/16",
+    "who": "C1 (Anan)",
+    "label": "F-11 AC-70: Cancelled by the clinic + reason, after reload",
+    "footer": "Version 8e8ae59"
+  },
+  {
+    "file": "06b-S1-records-completed.png",
+    "time": "4 Dec 2026, 00:42:21 (Bangkok)",
+    "iso": "2026-12-03T17:42:21.223Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "F-13 AC-71: S1 records Completed on the started booking",
+    "footer": "Version 8e8ae59"
+  },
+  {
+    "file": "06c-C1-sees-completed-list.png",
+    "time": "4 Dec 2026, 00:42:22 (Bangkok)",
+    "iso": "2026-12-03T17:42:22.097Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings",
+    "who": "C1 (Anan)",
+    "label": "F-13 AC-76: C1 sees Completed in My bookings",
+    "footer": "Version 8e8ae59"
+  },
+  {
+    "file": "06d-C1-sees-completed-detail.png",
+    "time": "4 Dec 2026, 00:42:22 (Bangkok)",
+    "iso": "2026-12-03T17:42:22.491Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/15",
+    "who": "C1 (Anan)",
+    "label": "F-13 AC-76: Completed on detail, no actions",
+    "footer": "Version 8e8ae59"
+  }
+]

@@ -11,17 +11,17 @@ Sprint 2 completion and Sprint 3 progress. Semester 1/2026. Group TH-060_P1, Sec
 | **Sprint 2 release on `main`** | PR #90 merged 3 Dec 2026 18:35 (Bangkok); tag `v0.2.0-sprint2` at merge commit `59c2adddcb9c0248183631036d1910271edde529` |
 | **Submitted candidate** | Tag `v0.3.0-rc1` at `8e8ae59bd3b855e9ae776587b0c603efb66368f2` (PR #92, merged 3 Dec 2026 19:45 Bangkok); CI job `test-and-docker` in run 47108800366 passed |
 | **Deployed application** | https://hairroot-368003298307.asia-southeast1.run.app — revision `hairroot-sha-8e8ae59bd3b8-47108800366-1`; `/api/version` returns `8e8ae59bd3b855e9ae776587b0c603efb66368f2` |
-| **Submission date** | [PENDING: date submitted to LEB2]. The due date was 29 Nov 2026 23:59; this submission is late (see E.6). |
+| **Submission date** | 4 Dec 2026 (LEB2). The due date was 29 Nov 2026 23:59; this submission is late (see E.6). |
 
 **Navigation**
 
 | Part | Points | Pages | IDs covered | Status at the submitted candidate |
 |---|---|---|---|---|
-| A Sprint 1 continuity and change status | 5 | {{page:Part A: Sprint 1 continuity and change status}} | `v0.1.0-sprint1`; HR-F01, C-01–C-03, L7-C01, D-01–D-06 | Change register complete; continuity demonstration [PENDING] |
+| A Sprint 1 continuity and change status | 5 | {{page:Part A: Sprint 1 continuity and change status}} | `v0.1.0-sprint1`; HR-F01, C-01–C-03, L7-C01, D-01–D-06 | Change register complete; continuity shown on the live candidate (A.1) |
 | B Sprint 2 contracts and working increment | 25 | {{page:Part B: Sprint 2 contracts and working increment}} | F-06–F-11, F-16; AC-28–AC-70; T-33–T-85 | All seven features released on `main` as `v0.2.0-sprint2`; deployment run 47097425881 passed |
 | C Sprint 3 contracts and working progress | 15 | {{page:Part C: Sprint 3 contracts and working progress}} | F-12–F-15, R-01; AC-71–AC-95; T-86–T-116 | All contracts merged (PR #87); F-13 implemented, tested and merged into `sprint-3-staging` (PR #89) |
 | D Updated requirements and test traceability | 10 | {{page:Part D: Updated requirements and test traceability}} | FR-01–FR-19, BR-01–BR-16, NFR-01–NFR-13 | SRS 0.5, features 0.5, SDS 0.5; results matrix with gaps |
-| E Integrated release candidate | 15 | {{page:Part E: Integrated release candidate}} | Candidate tag, CI, deploy | `v0.3.0-rc1` deployed; CI and full suites passed (90/35/13); live checks [PENDING] |
+| E Integrated release candidate | 15 | {{page:Part E: Integrated release candidate}} | Candidate tag, CI, deploy | `v0.3.0-rc1` deployed; CI and full suites passed (90/35/13); live checks passed (E.4) |
 
 <!-- TOC -->
 
@@ -31,7 +31,17 @@ Sprint 2 completion and Sprint 3 progress. Semester 1/2026. Group TH-060_P1, Sec
 
 The accepted Sprint 1 release is tag `v0.1.0-sprint1` at commit `d1e8d81` (Deliverable 1). Its critical journey is: a specialist publishes a slot, a customer books it with a topic and retrieves it, and a second customer cannot take the same slot. Automated E2E T-31 (guided booking) and T-32 (competing booking) cover it. They are still in `e2e/tests/sprint-1.spec.ts` and run in every full E2E run, including every Sprint 2 GREEN run listed in B.3.
 
-**Continuity on the candidate.** T-30, T-31, T-32 and T-39 passed in the E2E run on the candidate commit (E.2, lines 24–27 of the log). [PENDING: one captioned screenshot of S1 adding a slot and C1 booking and reopening it on the deployed candidate.]
+**Continuity on the candidate.** T-30, T-31, T-32 and T-39 passed in the E2E run on the candidate commit (E.2, lines 24–27 of the log). On the live candidate (method in B.6), S1 added a 30-minute slot for Fri 4 Dec 00:42, C1 booked it (booking 15) and reopened it from My bookings.
+
+![01a-S1-adds-slot](../img/01a-S1-adds-slot.png)
+*S1 adds a 30-minute slot (highlighted). Live, Version 8e8ae59, 4 Dec 2026 00:34:42.*
+
+![01c-C1-my-bookings](../img/01c-C1-my-bookings.png)
+*C1's booking appears in My bookings. 00:34:43.*
+
+![01d-C1-reopens-booking](../img/01d-C1-reopens-booking.png)
+*C1 reopens the saved booking: specialist, service, topic and Confirmed status. 00:34:43.*
+
 
 ### A.2 Change and defect register
 
@@ -46,6 +56,8 @@ The accepted Sprint 1 release is tag `v0.1.0-sprint1` at commit `d1e8d81` (Deliv
 | S2-D01 | F-11 review (PR #83) | AC-69, T-82 | The specialist 409 path (customer move between the specialist's read and write) was not observed in 10 rounds; 404 = 5, 409 = 0 | Remaining test debt | Recorded in PR #85 | The guard is in code; a deterministic test is planned in C.4 |
 | S2-D02 | F-10 GREEN work | AC-62, T-75 | Concurrent series could deadlock on the exclusion constraint; retry only the aborted occurrence | Resolved | PR #82; contract note PR #84 | T-75 ten rounds pass; reviewer re-ran 5/5 |
 | D2-L01 | Course schedule | Deliverable 2 | Sprint 2 features finished on 30 Nov (Bangkok), after the 29 Nov checkpoint; this PDF is submitted late | Disclosed | — | — |
+| S3-D01 | Live capture, 4 Dec (image 02b) | NFR-08, AC-94; R-01 | A booking topic made of one long unbroken string (an earlier maximum-length test booking on S1's schedule) does not wrap in the specialist schedule row; the page grows to 1973 px in a 1280 px window, so it scrolls horizontally | Open | Planned in R-01: wrap long topics and add this case to T-116 | — |
+| S3-D02 | Live capture, 4 Dec (images 02a, 05b) | F-04/F-07 UI; AC-45 | The "Your booking is confirmed." notice is kept in browser history state, so it reappears after a reload and after the booking is moved | Open (cosmetic) | Planned in R-01: clear the notice after it is shown | — |
 | L5-F01, Issue #48 | Lab 5 deployment | NFR-11, NFR-12 | Deploy verification failed although the new Cloud Run revision was serving. Verification changed to check the running image by repository and commit | Resolved | PR #51 (merged 22 Nov), release #52 as `ac0a57b` | Deploy run 44992339630 passed on `ac0a57b`, 22 Nov 2026 |
 
 ### A.3 Approved baseline revisions
@@ -146,11 +158,37 @@ Result: passed at `9ee6605` and on the candidate `8e8ae59` (E.2).
 
 ### B.6 Program demonstrations: Sprint 2
 
-[PENDING ทิฐินันท์ data, ไอโว layout: on the deployed candidate, captioned screenshots with feature/AC IDs, role, starting conditions, steps, expected and actual results, and version:
-1. F-07 (AC-40, AC-43): C1 moves a booking; reload shows the new time (saved data retrieved); S1's schedule shows the old time Available.
-2. F-11 (AC-65, AC-70): S1 cancels with a reason; C1 sees *Cancelled by the clinic* and the reason after reload.
-3. Rule rejection: F-06 cancel inside 24 hours returns 422 `CANCELLATION_CLOSED` (API response shown).
-4. Backend protection: S2 calls `POST /api/schedules/{S1 schedule}/bookings/{id}/cancel` and gets 403; the booking is unchanged (API response and a follow-up read).]
+**Method.** All live demonstrations were captured on the deployed candidate (`v0.3.0-rc1`, revision `hairroot-sha-8e8ae59bd3b8-47108800366-1`) on 4 Dec 2026 between 00:34 and 00:42 (Bangkok) by ไอโว, using the seeded synthetic accounts S1 (Dr. Somchai), S2 (Dr. Nida) and C1 (Anan). A Playwright script (`docs/deliverables/d2/evidence/live-capture.mjs`) drove a visible Chromium. ไอโว typed each password; the script never read or filled it. The script adds a blue banner (live URL, Bangkok time, signed-in account, check), a red outline on the row being shown, and, for API checks, a yellow panel with the request and the response. The API checks were sent from the signed-in page with its own session cookie. The footer *Version 8e8ae59* is the app's own. Long schedule pages are cropped (grey bands) and trimmed to the 1280 px window (see S3-D01); the full log is `live-capture-log.json`. Two banner labels name the wrong criterion (image 02a says AC-43, image 05a says AC-66); the captions give the correct IDs. The capture created live test data: slots on Fri 4 Dec 00:42 and Sun 3 Jan 09:13 and 10:13, and bookings 15 (now *Completed*) and 16 (now *Cancelled by the clinic*).
+
+**1. F-07 reschedule (AC-40, AC-45).** C1, booking 16 on S1's Sun 3 Jan 09:13 slot; S1 had added a free 10:13 slot. Steps: *Change time* → 10:13 → confirm → reload. Expected: the same booking shows 10:13 after reload; S1's schedule shows 09:13 Available and 10:13 Booked. Actual: as expected (also S3-D02).
+
+![02a-C1-moved-booking-after-reload](../img/02a-C1-moved-booking-after-reload.png)
+*C1 after reload: booking 16 now Sun 3 Jan 10:13–10:43 (read back from the server). 00:34:47.*
+
+![02b-S1-old-time-available](../img/02b-S1-old-time-available.png)
+*S1's schedule: old 09:13 Available, new 10:13 Booked for the same topic. 00:34:48.*
+
+**2. F-11 specialist cancellation (AC-65, AC-70).** S1, booking 16 (10:13, active). Steps: *Cancel booking* → reason "Doctor unavailable (D2 demo)" → confirm; then C1 opens the booking. Expected: notice and slot Available for S1; C1 sees *Cancelled by the clinic* and the reason. Actual: as expected.
+
+![03a-S1-cancels-with-reason](../img/03a-S1-cancels-with-reason.png)
+*S1: "Booking cancelled. The customer can see your reason."; 10:13 is Available again. 00:34:49.*
+
+![03b-C1-sees-clinic-cancellation](../img/03b-C1-sees-clinic-cancellation.png)
+*C1: Cancelled by the clinic, with the reason. 00:34:50.*
+
+**3. Rule rejection: F-06 cancellation inside 24 hours (AC-36, BR-09).** C1, booking 15, which starts at 00:42, eight minutes later. The UI offers no *Cancel* for it, so the request was sent to the API directly. Expected: 422 `CANCELLATION_CLOSED`, booking unchanged. Actual: 422 `CANCELLATION_CLOSED`; booking 15 stayed active (it was later completed in C.2).
+
+![04-C1-cancel-inside-24h-422](../img/04-C1-cancel-inside-24h-422.png)
+*POST /api/bookings/15/cancel → 422 CANCELLATION_CLOSED. 00:34:44.*
+
+**4. Backend protection (F-11 AC-68, T-81).** S2, who is not assigned to S1's schedule 1. Steps: S2 sends `POST /api/schedules/1/bookings/16/cancel`; C1 then reads booking 16. Expected: 403; the booking is unchanged. Actual: 403 `FORBIDDEN`; C1's read shows `ACTIVE`, `cancelledBy: null`. (Booking 16 was cancelled by S1 afterwards in demonstration 2.)
+
+![05a-S2-cancel-other-schedule-403](../img/05a-S2-cancel-other-schedule-403.png)
+*S2 → 403 FORBIDDEN for another specialist's schedule. The banner label should read AC-68. 00:34:48.*
+
+![05b-C1-booking-unchanged](../img/05b-C1-booking-unchanged.png)
+*Follow-up read by the owner: booking 16 still ACTIVE. 00:34:49.*
+
 
 ## Part C: Sprint 3 contracts and working progress
 
@@ -176,13 +214,26 @@ The migration `20261203173000_appointment_outcomes` is additive (two enum values
 
 ### C.2 Program demonstration: Sprint 3
 
-[PENDING: on the deployed candidate, S1 records Completed on a started booking (AC-71); C1 sees *Completed* after reload; S1's attempt on a future booking returns 422 `BOOKING_NOT_STARTED` (AC-72).]
+Live, same method as B.6. S1's slot Fri 4 Dec 00:42–01:12 was booked by C1 (booking 15) at 00:34. Before the start, S1 sent the outcome request (AC-72); after the start, S1 clicked *Completed* in the schedule (AC-71) and C1 opened the booking (AC-76). Expected and actual: 422 `BOOKING_NOT_STARTED` before the start; *Completed* recorded after it, with no further buttons; C1 sees *Completed* in the list and detail.
+
+![06a-S1-outcome-before-start-422](../img/06a-S1-outcome-before-start-422.png)
+*Before the start: POST …/bookings/15/outcome → 422 BOOKING_NOT_STARTED; the row still shows Booked. 00:34:45.*
+
+![06b-S1-records-completed](../img/06b-S1-records-completed.png)
+*After the start: "Outcome recorded."; the row shows Completed with no actions. 00:42:21.*
+
+![06c-C1-sees-completed-list](../img/06c-C1-sees-completed-list.png)
+*C1's My bookings shows Completed. 00:42:22.*
+
+![06d-C1-sees-completed-detail](../img/06d-C1-sees-completed-detail.png)
+*C1's detail shows Completed and no change actions. 00:42:22.*
+
 
 ### C.3 Status by feature
 
 | Feature or defect | Current status | Achieved AC and tested commit | Remaining action | Owner and target |
 |---|---|---|---|---|
-| F-13 Appointment outcomes | Implemented, tested and merged into `sprint-3-staging` in PR #89 | AC-71–AC-76 at `e44a86d` (T-86–T-93 pass) | Release on `main` with the candidate | ทิฐินันท์; 5 Dec 2026 |
+| F-13 Appointment outcomes | Implemented, tested and merged into `sprint-3-staging` in PR #89 | AC-71–AC-76 at `e44a86d` (T-86–T-93 pass) | None for Sprint 3 progress: released in `v0.3.0-rc1` and shown live (C.2) | ทิฐินันท์; done 4 Dec 2026 |
 | F-12 Filtering | Planned: contract merged (PR #87) | None | AC-77–AC-82; T-94–T-101, including the NFR-10 measurement | ทิฐินันท์ (code), ไอโว (review); 8 Dec 2026 |
 | F-14 Booking history | Planned: contract merged (PR #87) | None | AC-83–AC-88; T-102–T-109; migration with backfill | ทิฐินันท์, ไอโว review; 10 Dec 2026 |
 | F-15 Appointment summary | Planned: contract merged (PR #87) | None | AC-89–AC-93; T-110–T-114 | ทิฐินันท์, ไอโว review; 11 Dec 2026 |
@@ -223,9 +274,9 @@ Results use the full-suite GREEN runs recorded in B.3 and the candidate run in E
 | Item | Gap | Planned final verification |
 |---|---|---|
 | FR-14, FR-15, FR-17, FR-18, BR-15, NFR-09, NFR-10 | Not implemented; tests planned only | C.3 dates; full-suite run on the final release |
-| FR-16, BR-14 | Implemented in F-13; T-86–T-93 pass on the candidate. Live demonstration pending in C.2 | Re-run on the final release |
+| FR-16, BR-14 | Implemented in F-13; T-86–T-93 pass on the candidate. Demonstrated live in C.2 | Re-run on the final release |
 | AC-69 | The specialist 409 race path was not observed (S2-D01) | Deterministic service test |
-| NFR-06 | Restart persistence verified manually in Sprint 1 (M-01) and by Lab 5 redeploys | Re-check after the final deploy |
+| NFR-06 | None on the candidate: M-01 repeated on 4 Dec, a booking created before the deploy was read back (E.4) | Re-check after the final deploy |
 | NFR-07 | None on the candidate: M-02 repeated on `v0.3.0-rc1` on 3 Dec 2026, passed (`docs/deliverables/d2/evidence/rc1-m02-secrets.txt`) | Repeat on the final release |
 | L7-C01 | TA approval of the BR-03 change was not obtained | Disclosed; no further action planned |
 
@@ -279,7 +330,19 @@ End-to-end run (every test listed):
 
 ### E.4 Post-deployment checks
 
-[PENDING ทิฐินันท์ data: on the deployed candidate, `/api/version` and `/api/ready`; the Sprint 1 journey; a booking saved and read back after a new revision (persistence); the F-13 outcome; and a 403 from the API for another specialist. Date, time, tester and result for each.]
+| Check | Date and time (Bangkok) | Tester | Result | Evidence |
+|---|---|---|---|---|
+| `/api/version` = `8e8ae59bd3b855e9ae776587b0c603efb66368f2`; `/api/ready` = ready, db connected; footer *Version 8e8ae59* | 3 Dec 19:50; API re-checked 3 Dec 20:33 | ทิฐินันท์; ไอโว | Pass | E.1 |
+| Sprint 1 journey: S1 adds a slot, C1 books and reopens it | 4 Dec 00:34 | ไอโว | Pass | A.1 |
+| Persistence (NFR-06, M-01): booking 9, created 26 Nov 20:36, read back on the candidate revision with status `ACTIVE` | 4 Dec 00:34 | ไอโว | Pass | Image 07 below |
+| F-13 outcome: 422 before the start, *Completed* after it, customer sees it | 4 Dec 00:34–00:42 | ไอโว | Pass | C.2 |
+| 403 for another specialist; booking unchanged | 4 Dec 00:34 | ไอโว | Pass | B.6 (4) |
+| 422 `CANCELLATION_CLOSED` inside 24 hours | 4 Dec 00:34 | ไอโว | Pass | B.6 (3) |
+| Layout at 1280 px on S1's schedule | 4 Dec 00:34 | ไอโว | Fail: horizontal overflow from a long unbroken topic | S3-D01 |
+
+![07-persistence-booking-before-deploy](../img/07-persistence-booking-before-deploy.png)
+*Booking 9, created 26 Nov 2026 (before the 3 Dec deploy), read back on the candidate: GET /api/bookings/9 → 200, ACTIVE. 00:34:41.*
+
 
 ### E.5 Setup summary
 
@@ -301,16 +364,16 @@ Checked against `README.md` at `v0.3.0-rc1`: steps 1–4 of its setup and its te
 |---|---|
 | Is every Sprint 2 feature complete and verified? | Yes: F-06–F-11 and F-16 pass their contract tests and full regressions (B.1). One test-coverage debt remains (S2-D01). |
 | Is Sprint 3 progress real? | Yes, for F-13: implemented through contract, RED and GREEN, reviewed, released in `v0.3.0-rc1` and passing T-86–T-93 on the candidate. F-12, F-14, F-15 and R-01 are specified only. |
-| Is the candidate deployed and identifiable? | Yes: tag `v0.3.0-rc1` = `8e8ae59bd3b855e9ae776587b0c603efb66368f2` = live `/api/version` = footer `8e8ae59`, revision `hairroot-sha-8e8ae59bd3b8-47108800366-1`. Logged-in live checks remain pending in E.4 |
-| Known defects or debt | S2-D01; L7-D01; F-14 cannot rebuild reschedules made before it (disclosed in its contract); TA approval of L7-C01 not obtained. |
+| Is the candidate deployed and identifiable? | Yes: tag `v0.3.0-rc1` = `8e8ae59bd3b855e9ae776587b0c603efb66368f2` = live `/api/version` = footer `8e8ae59`, revision `hairroot-sha-8e8ae59bd3b8-47108800366-1`. Logged-in live checks passed on 4 Dec (E.4), with one layout defect (S3-D01) |
+| Known defects or debt | S2-D01; S3-D01 (long topic overflows the specialist schedule); S3-D02 (stale confirmation notice); L7-D01; F-14 cannot rebuild reschedules made before it (disclosed in its contract); TA approval of L7-C01 not obtained. |
 | Schedule risk | Sprint 2 finished after the checkpoint and this PDF is late. The Sprint 3 plan (C.4) runs during the exam period with one feature per window; if a feature slips, it is reported as incomplete in the final release rather than merged untested. |
 
 ### E.7 Contributions and AI use
 
 | Student | Contribution |
 |---|---|
-| ไอโว ปีเตอร์ อัลวิน รันเน่ | Contracts for F-07–F-11 and Sprint 3; reviews of every Sprint 2 implementation PR with local test runs; SDS, SRS and traceability updates; this report |
-| ทิฐินันท์ สอบกิ่ง | F-16 and F-06 contracts and implementation; RED, GREEN and evidence for F-06–F-11; contract reviews; merges, CI and deployment; test data and results for this report |
+| ไอโว ปีเตอร์ อัลวิน รันเน่ | Contracts for F-07–F-11 and Sprint 3; reviews of every Sprint 2 implementation PR and F-13 with local test runs; candidate test re-run, M-02 recheck and live demonstrations; SDS, SRS and traceability updates; this report |
+| ทิฐินันท์ สอบกิ่ง | F-16 and F-06 contracts and implementation; RED, GREEN and evidence for F-06–F-11 and F-13; contract reviews; merges, the Sprint 2 and candidate releases, CI and deployment; test data and results for this report |
 
 | Student | AI tool | Used for |
 |---|---|---|
