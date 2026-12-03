@@ -46,7 +46,7 @@ The accepted Sprint 1 release is tag `v0.1.0-sprint1` at commit `d1e8d81` (Deliv
 | S2-D01 | F-11 review (PR #83) | AC-69, T-82 | The specialist 409 path (customer move between the specialist's read and write) was not observed in 10 rounds; 404 = 5, 409 = 0 | Remaining test debt | Recorded in PR #85 | The guard is in code; a deterministic test is planned in C.4 |
 | S2-D02 | F-10 GREEN work | AC-62, T-75 | Concurrent series could deadlock on the exclusion constraint; retry only the aborted occurrence | Resolved | PR #82; contract note PR #84 | T-75 ten rounds pass; reviewer re-ran 5/5 |
 | D2-L01 | Course schedule | Deliverable 2 | Sprint 2 features finished on 30 Nov (Bangkok), after the 29 Nov checkpoint; this PDF is submitted late | Disclosed | — | — |
-| Lab 5 | Lab 5 deployment | NFR-11, NFR-12 | [PENDING ทิฐินันท์: any Lab 5 deployment finding and its status, or "none recorded"] | | | |
+| L5-F01, Issue #48 | Lab 5 deployment | NFR-11, NFR-12 | Deploy verification failed although the new Cloud Run revision was serving. Verification changed to check the running image by repository and commit | Resolved | PR #51 (merged 22 Nov), release #52 as `ac0a57b` | Deploy run 44992339630 passed on `ac0a57b`, 22 Nov 2026 |
 
 ### A.3 Approved baseline revisions
 
@@ -129,7 +129,7 @@ Result: passed at `9ee6605` and on the candidate [PENDING candidate run].
 | Issue | #79 | ไอโว | — | 28 Nov |
 | Contract | PR #80, `docs/f11-specialist-cancel-contract` | ไอโว | ทิฐินันท์ requested changes: in T-82(b) a move that commits before the specialist's read gives 404, not 409. Contract revised to allow 404 and check the row; approved | Merged 29 Nov 14:13 |
 | RED, GREEN | PR #83, `codex/f11-specialist-cancel` | ทิฐินันท์ | ไอโว approved after a local run (84/84, 5/5 repeats, 32/32) with two notes: the 409 path was not observed; badge wording differed | Merged 30 Nov 05:05 |
-| Follow-up | PR #85 | ทิฐินันท์ | ไอโว approved: wording aligned, race counts recorded as observed | [PENDING merge date] |
+| Follow-up | PR #85 | ทิฐินันท์ | ไอโว approved: wording aligned, race counts recorded as observed | Merged 3 Dec 16:56, merge commit `b78119e` |
 | Staging | `sprint-2-staging`, CI `test-and-docker` passed on each PR | | | |
 | Release | [PENDING release PR into `main`, tag `v0.2.0-sprint2`, deploy run] | | | |
 
@@ -163,7 +163,16 @@ Result: passed at `9ee6605` and on the candidate [PENDING candidate run].
 
 ### C.1 Implemented Sprint 3 progress: F-13
 
-[PENDING ทิฐินันท์: F-13 PR number, RED commit and failing counts, GREEN commit and full-suite counts, T-90 race result, and the merge into `sprint-3-staging`.]
+F-13 was built from the contract merged in PR #87 (`6e1bffe`) on the new `sprint-3-staging` branch, in PR #89 (`codex/f13-appointment-outcomes`).
+
+| Phase | Commit | Result | Log |
+|---|---|---|---|
+| RED | `da0f7dd` | API T-86–T-91 failed 6/6; component T-92 failed 3/3; E2E T-93 failed 1/1, each because the outcome route, status or action was absent | `F-13-red-server.txt`, `F-13-red-client.txt`, `F-13-red-e2e.txt` |
+| GREEN | `e44a86d` | Full suites: server 90/90 (18 files), client 35/35 (11 files), E2E 13/13. T-90 ran ten rounds of two competing outcomes; each round gave exactly one 200 and one 409 | `F-13-green-server.txt`, `F-13-green-client.txt`, `F-13-green-e2e.txt` |
+| Review | `2d809b3` | ไอโว approved after a local run: server 90/90, client 35/35, E2E 13/13, server typecheck and client build passed; the outcome test file was re-run three more times (30 more race rounds), 6/6 each | PR #89 review |
+| Integration | [PENDING ทิฐินันท์: merge commit into `sprint-3-staging` and date] | CI `test-and-docker` passed on the PR (run 47085640329) | |
+
+The migration `20261203173000_appointment_outcomes` is additive (two enum values and a nullable `outcomeAt`) and was applied with `prisma migrate deploy` to a test database that already had the nine earlier migrations.
 
 ### C.2 Program demonstration: Sprint 3
 
@@ -173,11 +182,11 @@ Result: passed at `9ee6605` and on the candidate [PENDING candidate run].
 
 | Feature or defect | Current status | Achieved AC and tested commit | Remaining action | Owner and target |
 |---|---|---|---|---|
-| F-13 Appointment outcomes | [PENDING: Implemented and tested] | [PENDING] | Release on `main` with the candidate | ทิฐินันท์; 5 Dec 2026 |
-| F-12 Filtering | Planned: contract in review (PR #87) | None | AC-77–AC-82; T-94–T-101, including the NFR-10 measurement | ทิฐินันท์ (code), ไอโว (review); 8 Dec 2026 |
-| F-14 Booking history | Planned: contract in review | None | AC-83–AC-88; T-102–T-109; migration with backfill | ทิฐินันท์, ไอโว review; 10 Dec 2026 |
-| F-15 Appointment summary | Planned: contract in review | None | AC-89–AC-93; T-110–T-114 | ทิฐินันท์, ไอโว review; 11 Dec 2026 |
-| R-01 UI quality | Planned: contract in review | Sprint 1 and F-16 parts tested (T-26, T-36, T-37, T-38) | AC-94, AC-95; T-115, T-116 at 375 px | ไอโว (tests), ทิฐินันท์ (fixes); 12 Dec 2026 |
+| F-13 Appointment outcomes | Implemented and tested in PR #89 (approved); merge into `sprint-3-staging` [PENDING] | AC-71–AC-76 at `e44a86d` (T-86–T-93 pass) | Release on `main` with the candidate | ทิฐินันท์; 5 Dec 2026 |
+| F-12 Filtering | Planned: contract merged (PR #87) | None | AC-77–AC-82; T-94–T-101, including the NFR-10 measurement | ทิฐินันท์ (code), ไอโว (review); 8 Dec 2026 |
+| F-14 Booking history | Planned: contract merged (PR #87) | None | AC-83–AC-88; T-102–T-109; migration with backfill | ทิฐินันท์, ไอโว review; 10 Dec 2026 |
+| F-15 Appointment summary | Planned: contract merged (PR #87) | None | AC-89–AC-93; T-110–T-114 | ทิฐินันท์, ไอโว review; 11 Dec 2026 |
+| R-01 UI quality | Planned: contract merged (PR #87) | Sprint 1 and F-16 parts tested (T-26, T-36, T-37, T-38) | AC-94, AC-95; T-115, T-116 at 375 px | ไอโว (tests), ทิฐินันท์ (fixes); 12 Dec 2026 |
 | S2-D01 T-82 409 path | Remaining test debt | Guard implemented | Add a deterministic service test that moves the booking between the read and the write | ทิฐินันท์; 10 Dec 2026 |
 | L7-D01 live slot 115 | Remaining | — | Remove with F-09 on the live service after the final release | ไอโว; 13 Dec 2026 |
 | Final release | Planned | — | Release PR to `main`, tag `v1.0.0`, deploy, post-deploy checks, UAT re-test of changed journeys, final video | Both; 13 Dec 2026 |
@@ -284,4 +293,4 @@ Results use the full-suite GREEN runs recorded in B.3 and the candidate run in E
 | Student | AI tool | Used for |
 |---|---|---|
 | ไอโว | Claude Code (Anthropic) | Drafting contracts and this report, reviewing PRs and running tests locally; every result was checked against the repository and test output |
-| ทิฐินันท์ | OpenAI Codex | [PENDING ทิฐินันท์: confirm the wording] Implementation, tests and evidence logs for Sprint 2 features |
+| ทิฐินันท์ | OpenAI Codex | Writing code, tests and evidence for Sprint 2; reviewing and merging PRs; checking deployments. Results were checked against the repository and real test output |
