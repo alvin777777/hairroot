@@ -6,7 +6,8 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { marked } from "marked";
 import { chromium } from "playwright";
 
@@ -86,17 +87,17 @@ function findExecutable() {
   return undefined;
 }
 
-const mermaidJs = resolve(dirname(new URL(import.meta.url).pathname), "node_modules/mermaid/dist/mermaid.min.js");
+const mermaidJs = resolve(dirname(fileURLToPath(import.meta.url)), "node_modules/mermaid/dist/mermaid.min.js");
 const mermaidScript = md.includes("```mermaid")
-  ? `<script src="file://${mermaidJs}"></script><script>mermaid.initialize({ startOnLoad: false, theme: "neutral" }); mermaid.run({ querySelector: "pre.mermaid" });</script>`
+  ? `<script src="${pathToFileURL(mermaidJs).href}"></script><script>mermaid.initialize({ startOnLoad: false, theme: "neutral" }); mermaid.run({ querySelector: "pre.mermaid" });</script>`
   : "";
 const tmp = mkdtempSync(join(tmpdir(), "report-"));
 const browser = await chromium.launch({ executablePath: findExecutable() });
 async function render(pages, path) {
   const html = join(tmp, "report.html");
-  writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"><base href="file://${dirname(resolve(input))}/"><style>${css}</style></head><body>${bodyWith(pages)}${mermaidScript}</body></html>`);
+  writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"><base href="${pathToFileURL(dirname(resolve(input)) + sep).href}"><style>${css}</style></head><body>${bodyWith(pages)}${mermaidScript}</body></html>`);
   const page = await browser.newPage();
-  await page.goto(`file://${html}`, { waitUntil: "load" });
+  await page.goto(pathToFileURL(html).href, { waitUntil: "load" });
   await page.waitForFunction(() => [...document.querySelectorAll("pre.mermaid")].every((p) => p.querySelector("svg")), null, { timeout: 30000 });
   const missing = await page.$$eval("img", (imgs) => imgs.filter((i) => !i.naturalWidth).map((i) => i.getAttribute("src")));
   await page.pdf({
@@ -109,7 +110,15 @@ async function render(pages, path) {
 }
 // Page numbers come from the rendered PDF: render, find each heading's page, then render again.
 function locate(path) {
-  const texts = execFileSync("pdftotext", ["-layout", path, "-"], { encoding: "utf8", maxBuffer: 1 << 28 }).split("\f");
+  let extracted;
+  try {
+    extracted = execFileSync("pdftotext", ["-layout", path, "-"], { encoding: "utf8", maxBuffer: 1 << 28 });
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    // Cloud Shell has Poppler; Windows contributors can use the installed pypdf package.
+    extracted = execFileSync("python", ["-c", "from pypdf import PdfReader; import sys; sys.stdout.reconfigure(encoding='utf-8'); print('\\f'.join((page.extract_text() or '') for page in PdfReader(sys.argv[1]).pages))", path], { encoding: "utf8", maxBuffer: 1 << 28 });
+  }
+  const texts = extracted.split("\f");
   const pages = {};
   // Content starts on the page after the contents table (it ends with a page break), so headings are
   // searched only from there; pdftotext can print a contents row's title on a line of its own.
