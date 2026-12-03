@@ -134,6 +134,7 @@ The course brief names the roles Customer and Staff. The code uses those names, 
 | D-05 | How is double booking prevented? | A partial unique index on active bookings per slot | Holds under concurrency, unlike a check made only in application code. |
 | D-06 | Which stack? | The stack from Labs 1 to 4 | The course encourages it and both students know it. |
 | D-07 | What booking activity is public? | Aggregate active future-booking counts by day only; never return appointment or customer details. | Visitors can see busy days without exposing private booking data. |
+| D-08 | Can an appointment outcome be changed? | No. Completed or No-show is final in this release. | Keeps the outcome a single guarded transition; corrections can be added later as a reviewed change. |
 
 ## 9. Open questions
 

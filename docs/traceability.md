@@ -20,11 +20,11 @@ are written with their feature contracts before implementation.
 | FR-11 | F-09 | 2 | AC-52, AC-54, AC-58 | T-62, T-64, T-68, T-69 |
 | FR-12 | F-10 | 2 | AC-59 to AC-64 | T-70 to T-77 |
 | FR-13 | F-11 | 2 | AC-65, AC-70 | T-78, T-84, T-85 |
-| FR-14 | F-12 | 3 | Sprint 3 contract | Sprint 3 contract |
-| FR-15 | F-12 | 3 | Sprint 3 contract | Sprint 3 contract |
-| FR-16 | F-13 | 3 | Sprint 3 contract | Sprint 3 contract |
-| FR-17 | F-15 | 3 | Sprint 3 contract | Sprint 3 contract |
-| FR-18 | F-14 | 3 | Sprint 3 contract | Sprint 3 contract |
+| FR-14 | F-12 | 3 | AC-77, AC-78, AC-81 | T-94, T-95, T-98, T-100 |
+| FR-15 | F-12 | 3 | AC-79, AC-81 | T-96, T-99, T-100 |
+| FR-16 | F-13 | 3 | AC-71, AC-76 | T-86, T-92, T-93 |
+| FR-17 | F-15 | 3 | AC-89, AC-90, AC-91, AC-93 | T-110, T-111, T-112, T-114 |
+| FR-18 | F-14 | 3 | AC-83 to AC-88 | T-102 to T-109 |
 | FR-19 | F-16 | 2 | AC-28, AC-29, AC-31, AC-32 | T-33, T-35, T-37 |
 | BR-01 | F-04 | 1 | AC-16, AC-17 | T-16, T-17, T-32 |
 | BR-02 | F-04 | 1 | AC-18 | T-18 |
@@ -39,8 +39,8 @@ are written with their feature contracts before implementation.
 | BR-11 | F-08 | 2 | AC-46 to AC-51 | T-54 to T-61 |
 | BR-12 | F-09 | 2 | AC-55, AC-57 | T-65, T-67 |
 | BR-13 | F-11 | 2 | AC-66 | T-79 |
-| BR-14 | F-13 | 3 | Sprint 3 contract | Sprint 3 contract |
-| BR-15 | F-15 | 3 | Sprint 3 contract | Sprint 3 contract |
+| BR-14 | F-13 | 3 | AC-72, AC-73, AC-75 | T-87, T-88, T-90 |
+| BR-15 | F-15 | 3 | AC-92 | T-110, T-113 |
 | BR-16 | F-16 | 2 | AC-29, AC-30 | T-33, T-34 |
 | NFR-01 | F-01, F-02 | 1 | AC-05 | T-05 |
 | NFR-02 | F-02 | 1 | AC-06, AC-13, AC-21, AC-23 | T-06, T-13, T-21, T-23, T-39 |
@@ -49,9 +49,9 @@ are written with their feature contracts before implementation.
 | NFR-05 | F-01 | 1 | AC-03, AC-08 | T-03, T-08 |
 | NFR-06 | F-04 | 1 | AC-24 | M-01 (manual) |
 | NFR-07 | R-02 | 1 | AC-25 | M-02 (manual) |
-| NFR-08 | R-01, F-16 | 1 to 3 | AC-26 for Sprint 1 screens; AC-33 for F-16 | T-26, T-36 |
-| NFR-09 | R-01 | 3 | Sprint 3 contract | Sprint 3 contract |
-| NFR-10 | F-12 | 3 | Sprint 3 contract | Sprint 3 contract |
+| NFR-08 | R-01, F-16, F-12, F-14, F-15 | 1 to 3 | AC-26 for Sprint 1 screens; AC-33 for F-16; AC-81, AC-88, AC-93, AC-94 for Sprint 2 and 3 screens | T-26, T-36; T-98, T-99, T-108, T-114, T-115 |
+| NFR-09 | R-01 | 3 | AC-95 | T-116 |
+| NFR-10 | F-12 | 3 | AC-82 | T-101 (scripted measurement) |
 | NFR-11 | R-02 | 2 and Lab 5 | Lab 5 | Lab 5 pipeline |
 | NFR-12 | R-02 | 1 to 3 | Definition of Done | Local run in Sprint 1; CI from Lab 5 |
 | NFR-13 | F-16 | 2 | AC-34 | T-37, T-38 |
