@@ -1,6 +1,6 @@
 # HairRoot — Three-Sprint Plan
 
-Version 0.3 — reviewed and approved in PR #24, 2026-11-14.
+Version 0.5 — 2026-12-03. Scope unchanged since 0.3 (PR #24). All Sprint 2 features were merged into `sprint-2-staging` by 30 Nov 2026 (Bangkok), after the 29 Nov checkpoint; Sprint 3 order and status are in `sprint-3/README.md`.
 
 | Sprint | Goal | Features | Depends on | Completion outcome | Checkpoint |
 |---|---|---|---|---|---|

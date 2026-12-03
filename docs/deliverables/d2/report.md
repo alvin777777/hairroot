@@ -1,0 +1,287 @@
+# CPE 334 Project Deliverable 2: HairRoot
+
+Sprint 2 completion and Sprint 3 progress. Semester 1/2026. Group TH-060_P1, Section 131.
+
+| | |
+|---|---|
+| **Team** | ไอโว ปีเตอร์ อัลวิน รันเน่, 67070501051 (`alvin777777`); ทิฐินันท์ สอบกิ่ง, 67070501018 (`Ohmmykung09`) |
+| **Theme and context** | Theme 1, Appointment and Scheduling System: consultation appointments at a hair transplant clinic |
+| **Repository** | https://github.com/alvin777777/hairroot (public) |
+| **Accepted Sprint 1 release** | Tag `v0.1.0-sprint1`, commit `d1e8d81` |
+| **Sprint 2 release on `main`** | [PENDING ทิฐินันท์: tag `v0.2.0-sprint2`, merge commit, release PR number and date] |
+| **Submitted candidate** | [PENDING ทิฐินันท์: tag `v0.3.0-rc1`, full commit SHA, CI run ID] |
+| **Deployed application** | https://hairroot-368003298307.asia-southeast1.run.app — [PENDING ทิฐินันท์: Cloud Run revision and the commit shown by `/api/version`] |
+| **Submission date** | [PENDING: date submitted to LEB2]. The due date was 29 Nov 2026 23:59; this submission is late (see E.6). |
+
+**Navigation**
+
+| Part | Points | Pages | IDs covered | Status at the submitted candidate |
+|---|---|---|---|---|
+| A Sprint 1 continuity and change status | 5 | {{page:Part A: Sprint 1 continuity and change status}} | `v0.1.0-sprint1`; HR-F01, C-01–C-03, L7-C01, D-01–D-06 | Change register complete; continuity demonstration [PENDING] |
+| B Sprint 2 contracts and working increment | 25 | {{page:Part B: Sprint 2 contracts and working increment}} | F-06–F-11, F-16; AC-28–AC-70; T-33–T-85 | All seven features implemented, reviewed and merged into `sprint-2-staging`; release on `main` [PENDING] |
+| C Sprint 3 contracts and working progress | 15 | {{page:Part C: Sprint 3 contracts and working progress}} | F-12–F-15, R-01; AC-71–AC-95; T-86–T-116 | All contracts written (PR #87); F-13 [PENDING: implemented and tested] |
+| D Updated requirements and test traceability | 10 | {{page:Part D: Updated requirements and test traceability}} | FR-01–FR-19, BR-01–BR-16, NFR-01–NFR-13 | SRS 0.5, features 0.5, SDS 0.5; results matrix with gaps |
+| E Integrated release candidate | 15 | {{page:Part E: Integrated release candidate}} | Candidate tag, CI, deploy | [PENDING: candidate CI and deploy] |
+
+<!-- TOC -->
+
+## Part A: Sprint 1 continuity and change status
+
+### A.1 Accepted Sprint 1 release
+
+The accepted Sprint 1 release is tag `v0.1.0-sprint1` at commit `d1e8d81` (Deliverable 1). Its critical journey is: a specialist publishes a slot, a customer books it with a topic and retrieves it, and a second customer cannot take the same slot. Automated E2E T-31 (guided booking) and T-32 (competing booking) cover it. They are still in `e2e/tests/sprint-1.spec.ts` and run in every full E2E run, including every Sprint 2 GREEN run listed in B.3.
+
+**Continuity on the candidate.** [PENDING ทิฐินันท์: T-30, T-31, T-32 and T-39 results from the E2E run on the candidate commit, and one captioned screenshot of S1 adding a slot and C1 booking and reopening it on the deployed candidate.]
+
+### A.2 Change and defect register
+
+| ID | Source | Affected requirement or feature | Accepted decision | Status | Fix or change release | Re-test outcome |
+|---|---|---|---|---|---|---|
+| C-01 | Team, Deliverable 1 | All; context and product name | Change context from academic advising to a hair transplant clinic; IDs and behaviour unchanged | Resolved | `d1e8d81` (Sprint 1) | Sprint 1 suites passed at `d1e8d81` |
+| C-02 | Teammate trial of Sprint 1 | FR-05, FR-06; F-04 UI | Booking-app style customer and specialist screens; AC-27 and T-27 added; API unchanged | Resolved | `d1e8d81` | T-27 passes in every client run, latest `9ee6605` |
+| C-03 | Team, Sprint 2 planning | FR-19, BR-16, NFR-13; F-16 | Add the public booking pulse in Sprint 2; contract reviewed in PR #24 | Resolved | PR #20, merged 28 Nov | T-33–T-38 pass in the F-11 GREEN regression |
+| HR-F01, Issue #57 | Lab 6 UAT by DineQ (UAT-07) | BR-08, AC-15b | Accepted defect: `topic.length` counted UTF-16 units, so `🙂🙂` was accepted. Also a dated amendment: topics must not contain emoji (agreed with DineQ before re-test) | Resolved | PR #58, released by #59 as `cbaf1ba` | DineQ re-test R02 PASS, 27 Nov 2026 |
+| L7-C01, Issue #60 | Lab 7 maintenance change | BR-03, FR-04; F-03, F-10 | New slots last 30–120 minutes; existing shorter slots stay bookable | Resolved; TA approval not obtained | PR #61 (contract), #63, release #65 as `b29aef9`, deploy run 46126115471 | Six post-deploy checks passed on 28 Nov (Lab 7 E-B9); DineQ did not re-test `b29aef9` |
+| L7-D01 | Lab 7 report limitation | Live data | The 30-minute check slot 115 (20 Dec 10:00) was left on the live service | Remaining (accepted) | — | Read-only; does not affect rules. Remove with F-09 before the final release |
+| S2-D01 | F-11 review (PR #83) | AC-69, T-82 | The specialist 409 path (customer move between the specialist's read and write) was not observed in 10 rounds; 404 = 5, 409 = 0 | Remaining test debt | Recorded in PR #85 | The guard is in code; a deterministic test is planned in C.4 |
+| S2-D02 | F-10 GREEN work | AC-62, T-75 | Concurrent series could deadlock on the exclusion constraint; retry only the aborted occurrence | Resolved | PR #82; contract note PR #84 | T-75 ten rounds pass; reviewer re-ran 5/5 |
+| D2-L01 | Course schedule | Deliverable 2 | Sprint 2 features finished on 30 Nov (Bangkok), after the 29 Nov checkpoint; this PDF is submitted late | Disclosed | — | — |
+| Lab 5 | Lab 5 deployment | NFR-11, NFR-12 | [PENDING ทิฐินันท์: any Lab 5 deployment finding and its status, or "none recorded"] | | | |
+
+### A.3 Approved baseline revisions
+
+| Version | Document | Revision | Rationale | Review |
+|---|---|---|---|---|
+| SRS 0.3 → 0.4 | SRS, traceability | FR-19, BR-16, NFR-13 (F-16); BR-03 30–120 minutes; BR-08 emoji amendment | C-03, L7-C01, HR-F01 | PRs #24, #61, #58 |
+| SRS 0.5 | SRS | Decision D-08: an appointment outcome is final in this release | Keeps F-13 a single guarded transition | PR #87 |
+| Features and plan 0.5 | Feature inventory, plan | Status notes only; no feature moved between sprints | Sprint 2 finished late; scope unchanged | This PR |
+| SDS 0.5 | System-Level SDS | Data model, concurrency, API and permission tables for Sprint 2; Sprint 3 items marked planned | Match the current product | This PR |
+
+## Part B: Sprint 2 contracts and working increment
+
+### B.1 Sprint 2 completion table
+
+Every Sprint 2 feature was specified in a contract PR, reviewed by the teammate before its RED tests (F-06 and F-16 contracts were reviewed together with the code; see their headers), implemented with RED and GREEN evidence, reviewed by ไอโว, and merged into `sprint-2-staging` after CI passed.
+
+| Feature | AC | Contract PR | Implementation PR | Executed verification (GREEN, full suites) | Result | Accepted release |
+|---|---|---|---|---|---|---|
+| F-16 Public booking pulse | AC-28–AC-34 | #24 | #20 | T-33–T-38; server 35/35, client 9/9 | Pass | [PENDING `v0.2.0-sprint2`] |
+| F-06 Customer cancellation | AC-35–AC-39 | In #67 (contract commit `9723526` before RED) | #67 | T-40–T-45; server 52/52, client 12/12, E2E 5/5 | Pass | [PENDING] |
+| F-07 Rescheduling | AC-40–AC-45 | #69 | #70 | T-46–T-53; at `9fab284` server 60/60, client 23/23, E2E 8/8 | Pass | [PENDING] |
+| F-08 Overlap protection | AC-46–AC-51 | #72 | #73 | T-54–T-61; at `70b7e4f` server 66/66, client 25/25, E2E 9/9 | Pass | [PENDING] |
+| F-09 Slot maintenance | AC-52–AC-58 | #75 | #76 | T-62–T-69; at `b1d0526` server 72/72, client 27/27, E2E 10/10 | Pass | [PENDING] |
+| F-10 Recurring slots | AC-59–AC-64 | #78, note #84 | #82 (E2E fix #81) | T-70–T-77; at `8427dcc` server 78/78, client 29/29, E2E 11/11 | Pass | [PENDING] |
+| F-11 Specialist cancellation | AC-65–AC-70 | #80 | #83, wording #85 | T-78–T-85; at `9ee6605` server 84/84, client 32/32, E2E 12/12 | Pass, with S2-D01 | [PENDING] |
+
+No Sprint 2 feature was moved to Sprint 3. Each GREEN run is the full suite, so every later run also re-ran the earlier features.
+
+### B.2 Sprint 2 contracts
+
+The contracts below are the versions in the repository at the submitted candidate. Their earlier versions and review comments are kept in the contract PRs and Git history; justified revisions are listed in each contract's header and in A.2.
+
+<!-- include: docs/sprints/sprint-2/F-16-public-booking-pulse.md -->
+<!-- include: docs/sprints/sprint-2/F-06-customer-cancellation.md -->
+<!-- include: docs/sprints/sprint-2/F-07-rescheduling.md -->
+<!-- include: docs/sprints/sprint-2/F-08-overlap-protection.md -->
+<!-- include: docs/sprints/sprint-2/F-09-slot-maintenance.md -->
+<!-- include: docs/sprints/sprint-2/F-10-recurring-slots.md -->
+<!-- include: docs/sprints/sprint-2/F-11-specialist-cancellation.md -->
+<!-- include: docs/sprints/sprint-1/definition-of-done.md -->
+
+### B.3 TDD evidence: RED and GREEN by version
+
+<!-- include: docs/sprints/sprint-2/evidence/F-07-run-index.md -->
+<!-- include: docs/sprints/sprint-2/evidence/F-08-run-index.md -->
+<!-- include: docs/sprints/sprint-2/evidence/F-09-run-index.md -->
+<!-- include: docs/sprints/sprint-2/evidence/F-10-run-index.md -->
+<!-- include: docs/sprints/sprint-2/evidence/F-11-run-index.md -->
+
+F-06 and F-16 kept their logs without a run index: `F-06-red.txt` (4/4 failed before the route existed), `F-06-green-*.txt`, `F-16-red.txt` and `F-16-green.txt` in `docs/sprints/sprint-2/evidence/`.
+
+**RED excerpt, F-11 at `f0ed4a0`** (`npm test -- specialist-cancellation.api.test.ts` in `server/`, exit 1):
+
+<!-- excerpt: docs/sprints/sprint-2/evidence/F-11-red-server.txt 7 24 text -->
+
+**GREEN excerpt, F-11 at `9ee6605`** (`npm test` in `server/`, exit 0):
+
+<!-- excerpt: docs/sprints/sprint-2/evidence/F-11-green-server.txt 64 71 text -->
+
+### B.4 Automated test excerpts
+
+**Domain and cross-feature rule: T-82**, a specialist cancel racing a customer cancel and a customer move (F-11 with F-06 and F-07), `server/tests/specialist-cancellation.api.test.ts`:
+
+<!-- excerpt: server/tests/specialist-cancellation.api.test.ts 102 137 ts -->
+
+Result: passed in the F-11 GREEN run at `9ee6605` and in five repeated runs by the reviewer at `6335c79`, each printing `T-82(b) move-winner specialist responses: 404=5, 409=0` (S2-D01).
+
+**Access restriction: T-81**, role, schedule ownership and IDs, same file:
+
+<!-- excerpt: server/tests/specialist-cancellation.api.test.ts 90 100 ts -->
+
+Result: passed at `9ee6605` and on the candidate [PENDING candidate run].
+
+### B.5 Issue and PR chains
+
+**Chain 1: F-11 Specialist cancellation.**
+
+| Step | ID and branch | Author | Reviewer and substance | Date (Bangkok) |
+|---|---|---|---|---|
+| Issue | #79 | ไอโว | — | 28 Nov |
+| Contract | PR #80, `docs/f11-specialist-cancel-contract` | ไอโว | ทิฐินันท์ requested changes: in T-82(b) a move that commits before the specialist's read gives 404, not 409. Contract revised to allow 404 and check the row; approved | Merged 29 Nov 14:13 |
+| RED, GREEN | PR #83, `codex/f11-specialist-cancel` | ทิฐินันท์ | ไอโว approved after a local run (84/84, 5/5 repeats, 32/32) with two notes: the 409 path was not observed; badge wording differed | Merged 30 Nov 05:05 |
+| Follow-up | PR #85 | ทิฐินันท์ | ไอโว approved: wording aligned, race counts recorded as observed | [PENDING merge date] |
+| Staging | `sprint-2-staging`, CI `test-and-docker` passed on each PR | | | |
+| Release | [PENDING release PR into `main`, tag `v0.2.0-sprint2`, deploy run] | | | |
+
+**Chain 2: F-10 Recurring slots.**
+
+| Step | ID and branch | Author | Reviewer and substance | Date (Bangkok) |
+|---|---|---|---|---|
+| Issue | #77 | ไอโว | — | 28 Nov |
+| Contract | PR #78, `docs/f10-recurring-contract` | ไอโว | ทิฐินันท์ reviewed before RED: per-week skip instead of all-or-nothing accepted | Merged 29 Nov 04:03 |
+| Test fix | PR #81, `codex/f09-e2e-day-scope` | ทิฐินันท์ | ไอโว approved: E2E rows limited to their day | Merged 29 Nov 14:09 |
+| RED, GREEN | PR #82, `codex/f10-recurring-slots` | ทิฐินันท์ | ไอโว approved after a local run (78/78, T-75 file 5/5, 29/29) with three notes, including the undocumented deadlock retry | Merged 29 Nov 14:09 |
+| Contract note | PR #84, `docs/f10-deadlock-retry` | ทิฐินันท์ | ไอโว approved: the note matches the retry | Merged 30 Nov 05:04 |
+| Release | [PENDING, as chain 1] | | | |
+
+### B.6 Program demonstrations: Sprint 2
+
+[PENDING ทิฐินันท์ data, ไอโว layout: on the deployed candidate, captioned screenshots with feature/AC IDs, role, starting conditions, steps, expected and actual results, and version:
+1. F-07 (AC-40, AC-43): C1 moves a booking; reload shows the new time (saved data retrieved); S1's schedule shows the old time Available.
+2. F-11 (AC-65, AC-70): S1 cancels with a reason; C1 sees *Cancelled by the clinic* and the reason after reload.
+3. Rule rejection: F-06 cancel inside 24 hours returns 422 `CANCELLATION_CLOSED` (API response shown).
+4. Backend protection: S2 calls `POST /api/schedules/{S1 schedule}/bookings/{id}/cancel` and gets 403; the booking is unchanged (API response and a follow-up read).]
+
+## Part C: Sprint 3 contracts and working progress
+
+<!-- include: docs/sprints/sprint-3/README.md -->
+<!-- include: docs/sprints/sprint-3/F-13-appointment-outcomes.md -->
+<!-- include: docs/sprints/sprint-3/F-12-filtering.md -->
+<!-- include: docs/sprints/sprint-3/F-14-booking-history.md -->
+<!-- include: docs/sprints/sprint-3/F-15-appointment-summary.md -->
+<!-- include: docs/sprints/sprint-3/R-01-ui-quality.md -->
+
+### C.1 Implemented Sprint 3 progress: F-13
+
+[PENDING ทิฐินันท์: F-13 PR number, RED commit and failing counts, GREEN commit and full-suite counts, T-90 race result, and the merge into `sprint-3-staging`.]
+
+### C.2 Program demonstration: Sprint 3
+
+[PENDING: on the deployed candidate, S1 records Completed on a started booking (AC-71); C1 sees *Completed* after reload; S1's attempt on a future booking returns 422 `BOOKING_NOT_STARTED` (AC-72).]
+
+### C.3 Status by feature
+
+| Feature or defect | Current status | Achieved AC and tested commit | Remaining action | Owner and target |
+|---|---|---|---|---|
+| F-13 Appointment outcomes | [PENDING: Implemented and tested] | [PENDING] | Release on `main` with the candidate | ทิฐินันท์; 5 Dec 2026 |
+| F-12 Filtering | Planned: contract in review (PR #87) | None | AC-77–AC-82; T-94–T-101, including the NFR-10 measurement | ทิฐินันท์ (code), ไอโว (review); 8 Dec 2026 |
+| F-14 Booking history | Planned: contract in review | None | AC-83–AC-88; T-102–T-109; migration with backfill | ทิฐินันท์, ไอโว review; 10 Dec 2026 |
+| F-15 Appointment summary | Planned: contract in review | None | AC-89–AC-93; T-110–T-114 | ทิฐินันท์, ไอโว review; 11 Dec 2026 |
+| R-01 UI quality | Planned: contract in review | Sprint 1 and F-16 parts tested (T-26, T-36, T-37, T-38) | AC-94, AC-95; T-115, T-116 at 375 px | ไอโว (tests), ทิฐินันท์ (fixes); 12 Dec 2026 |
+| S2-D01 T-82 409 path | Remaining test debt | Guard implemented | Add a deterministic service test that moves the booking between the read and the write | ทิฐินันท์; 10 Dec 2026 |
+| L7-D01 live slot 115 | Remaining | — | Remove with F-09 on the live service after the final release | ไอโว; 13 Dec 2026 |
+| Final release | Planned | — | Release PR to `main`, tag `v1.0.0`, deploy, post-deploy checks, UAT re-test of changed journeys, final video | Both; 13 Dec 2026 |
+
+### C.4 Remaining-work plan to 13 December
+
+The final examination period is 1–11 December. The plan keeps one feature per short window, each with its own contract review, RED, GREEN, review and merge, so that a late feature cannot block the others.
+
+| Date (2026) | Work | Depends on | Owner |
+|---|---|---|---|
+| 3 Dec | Review Sprint 3 contracts (PR #87); release Sprint 2 to `main` | — | ทิฐินันท์ review; ไอโว release PR |
+| 3–5 Dec | F-13 RED, GREEN, review, candidate release and deploy | Sprint 2 release | ทิฐินันท์; ไอโว review |
+| 5–8 Dec | F-12, including T-101 measurement | F-13 statuses | ทิฐินันท์; ไอโว review |
+| 8–10 Dec | F-14 with backfill; S2-D01 test | F-13 | ทิฐินันท์; ไอโว review |
+| 10–11 Dec | F-15 | F-12, F-13 | ทิฐินันท์; ไอโว review |
+| 11–12 Dec | R-01 tests and layout fixes; full regression | All UI | ไอโว; ทิฐินันท์ fixes |
+| 13 Dec | Final release, deploy, post-deploy checks, UAT re-test, video | All | Both |
+
+## Part D: Updated requirements and test traceability
+
+<!-- include: docs/srs.md -->
+<!-- include: docs/features.md -->
+<!-- include: docs/system-sds.md -->
+<!-- include: docs/sprints/plan.md -->
+
+### D.1 Requirements-to-verification results matrix
+
+Results use the full-suite GREEN runs recorded in B.3 and the candidate run in E.2. Test files: `*.api.test.ts` and `*.unit.test.ts` are in `server/tests`, `*.test.tsx` in `client/tests`, and `*.spec.ts` in `e2e/tests`. "Passed" means the named test ran and passed at that commit. Sprint 3 rows are planned and have not run.
+
+<!-- matrix -->
+
+### D.2 Coverage gaps and planned final verification
+
+| Item | Gap | Planned final verification |
+|---|---|---|
+| FR-14, FR-15, FR-17, FR-18, BR-15, NFR-09, NFR-10 | Not implemented; tests planned only | C.3 dates; full-suite run on the final release |
+| FR-16, BR-14 | [PENDING: implemented and tested on the candidate, or planned] | T-86–T-93 |
+| AC-69 | The specialist 409 race path was not observed (S2-D01) | Deterministic service test |
+| NFR-06 | Restart persistence verified manually in Sprint 1 (M-01) and by Lab 5 redeploys | Re-check after the final deploy |
+| NFR-07 | Repository search (M-02) last done for Deliverable 1 | Repeat on the final release |
+| L7-C01 | TA approval of the BR-03 change was not obtained | Disclosed; no further action planned |
+
+## Part E: Integrated release candidate
+
+### E.1 Candidate identity
+
+| Item | Value |
+|---|---|
+| Sprint 2 release | [PENDING: release PR, merge commit, tag `v0.2.0-sprint2`, deploy run, revision] |
+| Candidate | [PENDING: tag `v0.3.0-rc1`, full SHA, release PR] |
+| CI on the candidate | [PENDING: `ci-docker.yml` run ID and result] |
+| Deploy | [PENDING: `deploy.yml` run ID, Cloud Run revision, `/api/version` commit] |
+
+### E.2 Build, automated suite and CI on the candidate
+
+[PENDING ทิฐินันท์: commands, commit, and readable output with passed, failed and skipped counts for `npm run build` and `npm test` in `server/` and `client/`, `npm test` in `e2e/`, and the CI job summary. State every failed or skipped test.]
+
+### E.3 Cross-feature checks
+
+| Check | Features | Test | Result |
+|---|---|---|---|
+| A cancelled slot can be booked again by another customer | F-06, F-11, F-04 | T-42, T-78 | Passed at `9ee6605`; candidate [PENDING] |
+| A move frees the old slot and is blocked by overlap | F-07, F-08 | T-46, T-56 | Passed at `9ee6605`; candidate [PENDING] |
+| A booked slot cannot be edited or removed; a cancelled one can be removed but not edited | F-09, F-06, F-11 | T-65 | Passed at `9ee6605`; candidate [PENDING] |
+| A weekly series respects overlap with existing and removed slots | F-10, F-09, F-03 | T-71 | Passed at `9ee6605`; candidate [PENDING] |
+| The public pulse counts only active future bookings after cancel, move and outcome | F-16, F-06, F-07, F-13 | T-33, T-91 | T-33 passed; T-91 [PENDING] |
+| Legacy 15-minute slots remain bookable after L7-C01 | F-03, F-04 | T-11c | Passed at `9ee6605`; candidate [PENDING] |
+
+### E.4 Post-deployment checks
+
+[PENDING ทิฐินันท์ data: on the deployed candidate, `/api/version` and `/api/ready`; the Sprint 1 journey; a booking saved and read back after a new revision (persistence); the F-13 outcome; and a 403 from the API for another specialist. Date, time, tester and result for each.]
+
+### E.5 Setup summary
+
+| Step | Command or setting |
+|---|---|
+| Dependencies | Node.js 20 or later, npm, Docker; PostgreSQL 16 in Docker on port 5435, with a separate `hairroot_test` database for API tests |
+| Environment | `server/.env` from `server/.env.example`: `DATABASE_URL`, `SEED_DEMO_PASSWORD`, `SEED_RESET`, `PORT`, `CLIENT_ORIGIN`, `NODE_ENV`; `client/.env`: `VITE_API_URL` (empty for same origin). Values are local and synthetic; production values are in Secret Manager. |
+| Database | `docker run … postgres:16` (README step 1); `cd server && npm install && npx prisma generate && npm run db:migrate && npm run db:seed`. The seed is rerunnable; `SEED_RESET=true` starts clean and is refused in production |
+| Run | `npm run dev` in `server/` (API on 3001) and `client/` (UI on 5173); or `docker compose up --build` for the production image with its own database (app on 3000) |
+| Tests | `npm test` in `server/` (uses `hairroot_test`), `client/`, and `e2e/` (after `npx playwright install chromium`) |
+| Deploy | A PR into `main` runs `ci-docker.yml`; the merge runs `deploy.yml`: build, push to Artifact Registry, `prisma migrate deploy`, deploy to Cloud Run (`asia-southeast1`), smoke test `/api/ready` |
+| Accounts | Synthetic seeded accounts; passwords are given through the private course handoff, never in Git or this PDF |
+
+[PENDING ทิฐินันท์: confirm each command against the README at the candidate commit.]
+
+### E.6 Readiness review
+
+| Question | Answer |
+|---|---|
+| Is every Sprint 2 feature complete and verified? | Yes: F-06–F-11 and F-16 pass their contract tests and full regressions (B.1). One test-coverage debt remains (S2-D01). |
+| Is Sprint 3 progress real? | [PENDING: F-13 implemented and tested on the candidate.] F-12, F-14, F-15 and R-01 are specified only. |
+| Is the candidate deployed and identifiable? | [PENDING] |
+| Known defects or debt | S2-D01; L7-D01; F-14 cannot rebuild reschedules made before it (disclosed in its contract); TA approval of L7-C01 not obtained. |
+| Schedule risk | Sprint 2 finished after the checkpoint and this PDF is late. The Sprint 3 plan (C.4) runs during the exam period with one feature per window; if a feature slips, it is reported as incomplete in the final release rather than merged untested. |
+
+### E.7 Contributions and AI use
+
+| Student | Contribution |
+|---|---|
+| ไอโว ปีเตอร์ อัลวิน รันเน่ | Contracts for F-07–F-11 and Sprint 3; reviews of every Sprint 2 implementation PR with local test runs; SDS, SRS and traceability updates; this report |
+| ทิฐินันท์ สอบกิ่ง | F-16 and F-06 contracts and implementation; RED, GREEN and evidence for F-06–F-11; contract reviews; merges, CI and deployment; test data and results for this report |
+
+| Student | AI tool | Used for |
+|---|---|---|
+| ไอโว | Claude Code (Anthropic) | Drafting contracts and this report, reviewing PRs and running tests locally; every result was checked against the repository and test output |
+| ทิฐินันท์ | OpenAI Codex | [PENDING ทิฐินันท์: confirm the wording] Implementation, tests and evidence logs for Sprint 2 features |

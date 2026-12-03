@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.4 — C-03/F-16 contract reviewed in PR #24; Lab 7 BR-03 change reviewed in PR #61, implemented in PR #63 and deployed by PR #65. TA approval of the BR-03 change was not obtained. |
+| **Version** | 0.5 — 2026-12-03: D-08 added with the Sprint 3 contracts (PR #87); no requirement changed. 0.4 — C-03/F-16 contract reviewed in PR #24; Lab 7 BR-03 change reviewed in PR #61, implemented in PR #63 and deployed by PR #65. TA approval of the BR-03 change was not obtained. |
 | **Course theme** | Theme 1: Appointment and Scheduling System |
 | **Chosen context** | Consultation appointments at a hair transplant clinic |
 
