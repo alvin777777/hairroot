@@ -1,0 +1,73 @@
+[WebServer] (node:7756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "hairroot_test", schema "public" at "localhost:5435"
+
+9 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 5.22.0 -> 8.0.0-rc.39                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+> hairroot-server@0.1.0 db:seed
+> tsx prisma/seed.ts
+
+Seeded demo data after a reset. Demo password not shown.
+
+Running 1 test using 1 worker
+
+(node:31412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\sprint-3-appointment-outcomes.spec.ts:12:1 › T-93 specialist records Completed on a started booking and customer sees it (11.3s)
+
+
+  1) tests\sprint-3-appointment-outcomes.spec.ts:12:1 › T-93 specialist records Completed on a started booking and customer sees it
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('schedule-slot').filter({ hasText: 'Completed outcome E2E' }).getByRole('button', { name: 'Completed' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('schedule-slot').filter({ hasText: 'Completed outcome E2E' }).getByRole('button', { name: 'Completed' }) with timeout 5000ms
+      - waiting for getByTestId('schedule-slot').filter({ hasText: 'Completed outcome E2E' }).getByRole('button', { name: 'Completed' })
+
+
+      27 |   await page.getByLabel("Service").selectOption({ label: "Hair transplant consultation" });
+      28 |   const row = page.getByTestId("schedule-slot").filter({ hasText: "Completed outcome E2E" });
+    > 29 |   await expect(row.getByRole("button", { name: "Completed" })).toBeVisible();
+         |                                                                ^
+      30 |   page.once("dialog", (dialog) => dialog.accept());
+      31 |   await row.getByRole("button", { name: "Completed" }).click();
+      32 |   await expect(page.getByText("Outcome recorded.")).toBeVisible();
+        at C:\Users\Titinan\.codex\worktrees\lab5-deploy-workflow\hairroot\e2e\tests\sprint-3-appointment-outcomes.spec.ts:29:64
+
+    Error Context: test-results\sprint-3-appointment-outco-27d86-ooking-and-customer-sees-it\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\sprint-3-appointment-outco-27d86-ooking-and-customer-sees-it\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\sprint-3-appointment-outco-27d86-ooking-and-customer-sees-it\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\sprint-3-appointment-outcomes.spec.ts:12:1 › T-93 specialist records Completed on a started booking and customer sees it

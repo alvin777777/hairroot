@@ -4,11 +4,11 @@ Version 0.1 — 2026-12-03. Contracts written by ไอโว (Issue #86). Imple
 
 | Order | Contract | Requirements | AC | Tests | Status on 2026-12-03 |
 |---|---|---|---|---|---|
-| 1 | [F-13 Appointment outcomes](F-13-appointment-outcomes.md) | FR-16, BR-14 | AC-71–76 | T-86–93 | Planned: contract in review |
-| 2 | [F-12 Filtering](F-12-filtering.md) | FR-14, FR-15, NFR-10 | AC-77–82 | T-94–101 | Planned: contract in review |
-| 3 | [F-14 Booking history](F-14-booking-history.md) | FR-18 | AC-83–88 | T-102–109 | Planned: contract in review |
-| 4 | [F-15 Appointment summary](F-15-appointment-summary.md) | FR-17, BR-15 | AC-89–93 | T-110–114 | Planned: contract in review |
-| 5 | [R-01 UI quality](R-01-ui-quality.md) | NFR-08, NFR-09 | AC-94–95 | T-115–116 | Planned: contract in review |
+| 1 | [F-13 Appointment outcomes](F-13-appointment-outcomes.md) | FR-16, BR-14 | AC-71–76 | T-86–93 | Tested: PR #89 approved, merge pending (RED `da0f7dd`, GREEN `e44a86d`) |
+| 2 | [F-12 Filtering](F-12-filtering.md) | FR-14, FR-15, NFR-10 | AC-77–82 | T-94–101 | Planned: contract merged (PR #87) |
+| 3 | [F-14 Booking history](F-14-booking-history.md) | FR-18 | AC-83–88 | T-102–109 | Planned: contract merged (PR #87) |
+| 4 | [F-15 Appointment summary](F-15-appointment-summary.md) | FR-17, BR-15 | AC-89–93 | T-110–114 | Planned: contract merged (PR #87) |
+| 5 | [R-01 UI quality](R-01-ui-quality.md) | NFR-08, NFR-09 | AC-94–95 | T-115–116 | Planned: contract merged (PR #87) |
 
 Status values: Planned → In progress → Implemented → Tested → Accepted (teammate-reviewed PR merged and released on `main`). This table is updated in each implementation PR; earlier versions remain in Git history.
 

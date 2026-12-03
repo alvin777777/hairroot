@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { ApiError, Schedule, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, cancelStaffBooking, createSlot, createSlotSeries, dayKey, formatDay, formatTime, getMySchedules, getScheduleSlots, groupByDay, removeSlot, updateSlot } from "../api.js";
+import { ApiError, Schedule, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, cancelStaffBooking, createSlot, createSlotSeries, dayKey, formatDay, formatTime, getMySchedules, getScheduleSlots, groupByDay, recordBookingOutcome, removeSlot, updateSlot } from "../api.js";
 
 const DURATIONS = [30, 45, 60, 90, 120];
 
@@ -153,6 +153,25 @@ export default function SchedulePage() {
     }
   }
 
+  async function onOutcome(slot: ScheduleSlot, outcome: "COMPLETED" | "NO_SHOW") {
+    if (scheduleId === null || !slot.booking) return;
+    const label = outcome === "COMPLETED" ? "Completed" : "No-show";
+    if (!window.confirm(`Record ${label} for ${slot.booking.customer.name} at ${formatTime(slot.startAt)}?`)) return;
+    setBusySlotId(slot.id);
+    setNotice(null);
+    setRowErrors((current) => ({ ...current, [slot.id]: "" }));
+    try {
+      await recordBookingOutcome(scheduleId, slot.booking.id, outcome);
+      setNotice("Outcome recorded.");
+      await loadSlots(scheduleId);
+    } catch (err) {
+      setRowErrors((current) => ({ ...current, [slot.id]: err instanceof Error ? err.message : "Unable to record this outcome." }));
+      if (err instanceof ApiError && err.code === "BOOKING_NOT_ACTIVE") await loadSlots(scheduleId);
+    } finally {
+      setBusySlotId(null);
+    }
+  }
+
   if (loadError) return <div className="alert alert-danger" role="alert">{loadError}</div>;
   if (!schedules) return <p className="text-body-secondary" role="status">Loading schedules…</p>;
   if (schedules.length === 0) return <p>No schedules are assigned to you yet.</p>;
@@ -227,12 +246,18 @@ export default function SchedulePage() {
                 <div className="d-flex flex-wrap justify-content-between align-items-center gap-2">
                   <span className="fw-semibold">{formatTime(slot.startAt)} to {formatTime(slot.endAt)}</span>
                   {slot.booking ? (
-                    <span><span className="badge text-bg-primary me-2">Booked</span>{slot.booking.customer.name}: {slot.booking.topic}</span>
+                    <span><span className="badge text-bg-primary me-2">{slot.booking.status === "COMPLETED" ? "Completed" : slot.booking.status === "NO_SHOW" ? "No-show" : "Booked"}</span>{slot.booking.customer.name}: {slot.booking.topic}</span>
                   ) : (
                     <span className="badge text-bg-light border">Available</span>
                   )}
                   {slot.booking && new Date(slot.startAt).getTime() > Date.now() && (
                     <button type="button" className="btn btn-sm btn-outline-danger" disabled={busySlotId !== null} onClick={() => startStaffCancel(slot)}>Cancel booking</button>
+                  )}
+                  {slot.booking?.status === "ACTIVE" && new Date(slot.startAt).getTime() <= Date.now() && (
+                    <span className="d-flex flex-wrap gap-2">
+                      <button type="button" className="btn btn-sm btn-outline-success" disabled={busySlotId !== null} onClick={() => void onOutcome(slot, "COMPLETED")}>Completed</button>
+                      <button type="button" className="btn btn-sm btn-outline-secondary" disabled={busySlotId !== null} onClick={() => void onOutcome(slot, "NO_SHOW")}>No-show</button>
+                    </span>
                   )}
                   {!slot.booking && new Date(slot.startAt).getTime() > Date.now() && (
                     <span className="d-flex gap-2">

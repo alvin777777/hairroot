@@ -85,6 +85,7 @@ export interface Booking {
   createdAt: string;
   cancelledBy?: "CUSTOMER" | "STAFF" | null;
   cancelReason?: string | null;
+  outcomeAt?: string | null;
   slot: SlotView;
 }
 
@@ -111,7 +112,7 @@ export interface ScheduleSlot {
   id: number;
   startAt: string;
   endAt: string;
-  booking: { id: number; topic: string; customer: { id: number; name: string } } | null;
+  booking: { id: number; status?: "ACTIVE" | "COMPLETED" | "NO_SHOW"; topic: string; customer: { id: number; name: string } } | null;
 }
 
 export const getScheduleSlots = (scheduleId: number) =>
@@ -120,6 +121,11 @@ export const cancelStaffBooking = (scheduleId: number, bookingId: number, reason
   apiFetch<{ booking: { id: number; status: "CANCELLED"; slotId: number; cancelledBy: "STAFF"; cancelledAt: string; cancelReason: string } }>(
     `/api/schedules/${scheduleId}/bookings/${bookingId}/cancel`,
     { method: "POST", body: JSON.stringify({ reason }) },
+  );
+export const recordBookingOutcome = (scheduleId: number, bookingId: number, outcome: "COMPLETED" | "NO_SHOW") =>
+  apiFetch<{ booking: { id: number; status: "COMPLETED" | "NO_SHOW"; slotId: number; outcomeAt: string } }>(
+    `/api/schedules/${scheduleId}/bookings/${bookingId}/outcome`,
+    { method: "POST", body: JSON.stringify({ outcome }) },
   );
 
 // A date and time from form inputs have no zone. All times in the product are Asia/Bangkok (SRS A-01).

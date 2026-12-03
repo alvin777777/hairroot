@@ -109,7 +109,7 @@ async function withLockedSlot<T>(
   change: (tx: Prisma.TransactionClient, slot: {
     id: number;
     startAt: Date;
-    bookings: { status: "ACTIVE" | "CANCELLED" }[];
+    bookings: { status: "ACTIVE" | "CANCELLED" | "COMPLETED" | "NO_SHOW" }[];
   }) => Promise<T>,
 ) {
   return getPrisma().$transaction(async (tx) => {
