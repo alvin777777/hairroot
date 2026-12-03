@@ -1,6 +1,6 @@
 # HairRoot — Feature Inventory
 
-Version 0.3 — reviewed and approved in PR #24, 2026-11-14.
+Version 0.5 — 2026-12-03. No feature added or removed since 0.3 (reviewed in PR #24); Sprint 2 features F-06 to F-11 and F-16 are implemented, and Sprint 3 contracts for F-12 to F-15 and R-01 are in PR #87.
 
 | ID | Feature or responsibility | Description | Requirements | Depends on | Sprint |
 |---|---|---|---|---|---|

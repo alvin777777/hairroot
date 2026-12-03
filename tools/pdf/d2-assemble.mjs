@@ -1,0 +1,100 @@
+// Assembles the Deliverable 2 report into one Markdown file for build-report.mjs.
+// Directives in docs/deliverables/d2/report.md:
+//   <!-- include: path -->            the repository document, headings demoted by two levels
+//   <!-- excerpt: path from to lang --> lines from..to of a file as a code block
+//   <!-- matrix -->                   the requirements-to-verification results matrix
+// Usage: node d2-assemble.mjs <out.md>
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const read = (p) => readFileSync(join(root, p), "utf8");
+const out = process.argv[2];
+if (!out) {
+  console.error("Usage: node d2-assemble.mjs <out.md>");
+  process.exit(2);
+}
+
+function demote(md) {
+  let fence = false;
+  return md
+    .split("\n")
+    .map((line) => {
+      if (/^```/.test(line)) fence = !fence;
+      if (fence) return line;
+      if (/^#{1,4} /.test(line)) return "##" + line;
+      // Repository-relative links do not work inside a PDF: keep the text only.
+      return line.replace(/\[([^\]]+)\]\((?!https?:)[^)]+\)/g, "$1");
+    })
+    .join("\n");
+}
+
+function excerpt(path, from, to, lang) {
+  const lines = read(path).split("\n").slice(Number(from) - 1, Number(to));
+  return `*${path}, lines ${from}–${to}*\n\n\`\`\`${lang}\n${lines.join("\n")}\n\`\`\``;
+}
+
+// Test ID -> files that contain it, found by scanning the test folders.
+const testFiles = {};
+for (const dir of ["server/tests", "client/tests", "e2e/tests"]) {
+  for (const f of readdirSync(join(root, dir))) {
+    if (!/\.(ts|tsx)$/.test(f)) continue;
+    for (const id of new Set(read(`${dir}/${f}`).match(/\bT-\d+[a-c]?\b/g) ?? [])) {
+      (testFiles[id] ??= new Set()).add(`${dir}/${f}`);
+    }
+  }
+}
+
+function expand(cell) {
+  const ids = [];
+  for (const part of cell.split(/[;,]/)) {
+    const range = part.match(/T-(\d+) to T-(\d+)/);
+    if (range) for (let n = +range[1]; n <= +range[2]; n++) ids.push(`T-${n}`);
+    else ids.push(...(part.match(/\b[TM]-\d+[a-c]?\b/g) ?? []));
+  }
+  return ids;
+}
+
+const GREEN = "`9ee6605`";
+function matrix() {
+  const rows = read("docs/traceability.md")
+    .split("\n")
+    .filter((l) => /^\| (FR|BR|NFR)-\d+ \|/.test(l))
+    .map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+  const head =
+    "| Req. | Feature | Sprint | AC or NFR verification | Planned tests | Actual test files | Implemented | Result and version |\n|---|---|---|---|---|---|---|---|";
+  const body = rows.map(([req, feature, sprint, ac, tests]) => {
+    const ids = expand(tests);
+    // Folder is implied by the name: *.api/*.unit = server/tests, *.test.tsx = client/tests, *.spec.ts = e2e/tests.
+    const files = [...new Set(ids.flatMap((id) => [...(testFiles[id] ?? [])]))].map((f) => f.split("/").pop());
+    const manual = ids.filter((id) => id.startsWith("M-"));
+    const missing = ids.filter((id) => id.startsWith("T-") && !testFiles[id]);
+    const s3 = sprint.trim() === "3";
+    const f13 = /F-13/.test(feature);
+    let implemented, result;
+    if (s3 && f13) {
+      implemented = "[PENDING]";
+      result = "[PENDING: F-13 candidate run]";
+    } else if (s3) {
+      implemented = "No (planned)";
+      result = "Planned; not run";
+    } else if (req === "NFR-11" || req === "NFR-12") {
+      implemented = "Yes";
+      result = "Lab 5 pipeline; CI `test-and-docker` on every PR; candidate run [PENDING]";
+    } else {
+      implemented = "Yes";
+      result = `Passed in full suites at ${GREEN}${manual.length ? `; ${manual.join(", ")} manual (Deliverable 1)` : ""}`;
+    }
+    if (!s3 && missing.length) result += `; Sprint 3 tests ${missing.join(", ")} planned, not yet written`;
+    return `| ${req} | ${feature} | ${sprint} | ${ac} | ${tests} | ${files.join("<br>") || (manual.length ? "Manual check" : "—")} | ${implemented} | ${result} |`;
+  });
+  return `${head}\n${body.join("\n")}`;
+}
+
+const md = read("docs/deliverables/d2/report.md")
+  .replace(/<!-- include: (\S+) -->/g, (_, p) => demote(read(p)))
+  .replace(/<!-- excerpt: (\S+) (\d+) (\d+) (\w+) -->/g, (_, p, a, b, lang) => excerpt(p, a, b, lang))
+  .replace("<!-- matrix -->", matrix());
+writeFileSync(resolve(out), md);
+console.log(`Wrote ${resolve(out)}`);

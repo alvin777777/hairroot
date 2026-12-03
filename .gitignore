@@ -14,3 +14,6 @@ __pycache__/
 # Lab PDF screenshots that show personal emails stay local (folder or link)
 docs/labs/*/private-assets
 docs/labs/*/*.pdf
+
+# Deliverable 2 build output (assembled Markdown and PDF)
+docs/deliverables/*/build/
