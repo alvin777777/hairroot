@@ -39,7 +39,7 @@ test("T-100 customer filters and books a specialist/date match; specialist finds
   await page.getByLabel("From").fill(date);
   await page.getByLabel("To").fill(date);
   await page.getByRole("button", { name: "Apply" }).click();
-  await page.getByRole("button", { name: new RegExp(schedule.name) }).click();
+  await page.getByRole("button", { name: new RegExp(`${schedule.name}.*${staff.name}`) }).click();
   await page.getByRole("button", { name: new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Bangkok", hour: "2-digit", minute: "2-digit" }).format(startAt) }).click();
   await page.getByLabel("What would you like to discuss?").fill(topic);
   await page.getByRole("button", { name: "Confirm booking" }).click();
