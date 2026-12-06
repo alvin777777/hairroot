@@ -16,8 +16,18 @@ test("T-100 customer filters and books a specialist/date match; specialist finds
   const staff = await prisma.user.findUniqueOrThrow({ where: { email: "specialist.somchai@hairroot.test" } });
   const customer = await prisma.user.findUniqueOrThrow({ where: { email: "customer.anan@hairroot.test" } });
   const schedule = await prisma.schedule.findFirstOrThrow({ where: { specialistId: staff.id } });
-  const startAt = new Date(Date.now() + 36 * 60 * 60 * 1000);
+  let startAt = new Date(Date.now() + 36 * 60 * 60 * 1000);
   startAt.setMinutes(0, 0, 0);
+  for (let attempt = 0; attempt < 96; attempt += 1) {
+    const endAt = new Date(startAt.getTime() + 30 * 60_000);
+    const conflict = await prisma.slot.findFirst({
+      where: { scheduleId: schedule.id, removedAt: null, startAt: { lt: endAt }, endAt: { gt: startAt } },
+      select: { id: true },
+    });
+    if (!conflict) break;
+    startAt = new Date(startAt.getTime() + 30 * 60_000);
+    if (attempt === 95) throw new Error("Could not find a free future interval for the F-12 E2E test.");
+  }
   const slot = await prisma.slot.create({ data: {
     scheduleId: schedule.id, startAt, endAt: new Date(startAt.getTime() + 30 * 60_000),
   } });
