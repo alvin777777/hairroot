@@ -60,7 +60,7 @@ describe("F-12 filtering", () => {
   it("T-95 treats Bangkok date bounds as inclusive calendar days", async () => {
     const fromMidnight = await addSlot(scheduleId, 10, 0, 0);
     const toLastMinute = await addSlot(scheduleId, 12, 23, 59);
-    const nextMidnight = await addSlot(scheduleId, 13, 0, 0);
+    const nextMidnight = await addSlot(otherScheduleId, 13, 0, 0);
     const res = await api().get("/api/slots/available?from=2026-12-10&to=2026-12-12").set("Cookie", customer);
     expect(res.status).toBe(200);
     expect(res.body.slots.map((slot: { id: number }) => slot.id)).toEqual([fromMidnight.id, toLastMinute.id]);
@@ -105,7 +105,7 @@ describe("F-12 filtering", () => {
       ["/api/slots/available?specialistId=abc", "specialistId"],
       [`/api/schedules/${scheduleId}/bookings?status=DONE`, "status"],
     ]) {
-      const response = await api().get(url).set("Cookie", customer);
+      const response = await api().get(url).set("Cookie", url.includes("/api/schedules/") ? specialist : customer);
       expect(response.status).toBe(400);
       expect(response.body.fields).toHaveProperty(field);
     }
