@@ -16,6 +16,7 @@ const active: api.Booking = {
     endAt: "2030-12-01T02:30:00.000Z",
     scheduleName: "Consultation",
     specialistName: "Dr. One",
+    specialistId: 1,
   },
 };
 

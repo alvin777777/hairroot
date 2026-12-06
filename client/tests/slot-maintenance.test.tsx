@@ -17,6 +17,7 @@ const past: api.ScheduleSlot = {
 
 function setup(slots = [free, booked, past]) {
   vi.spyOn(api, "getMySchedules").mockResolvedValue({ schedules: [{ id: 5, name: "Consultation" }] });
+  vi.spyOn(api, "getScheduleBookings").mockResolvedValue({ bookings: [] });
   const load = vi.spyOn(api, "getScheduleSlots").mockResolvedValue({ slots });
   render(<SchedulePage />);
   return load;

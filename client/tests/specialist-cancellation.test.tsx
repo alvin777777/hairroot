@@ -17,6 +17,7 @@ const started = {
 
 function schedule(nextSlots?: api.ScheduleSlot[]) {
   vi.spyOn(api, "getMySchedules").mockResolvedValue({ schedules: [{ id: 5, name: "Consultation" }] });
+  vi.spyOn(api, "getScheduleBookings").mockResolvedValue({ bookings: [] });
   const load = vi.spyOn(api, "getScheduleSlots").mockResolvedValue({ slots: nextSlots ?? [future, started] });
   if (nextSlots) load.mockResolvedValueOnce({ slots: [future, started] });
   render(<SchedulePage />);
@@ -66,7 +67,7 @@ describe("T-84 specialist cancellation UI", () => {
     const cancelled = {
       id: 7, status: "CANCELLED", topic: "Hairline", createdAt: "2030-01-01T00:00:00Z",
       cancelledBy: "STAFF", cancelReason: "Doctor unavailable", cancelledAt: "2030-01-02T00:00:00Z",
-      slot: { id: 11, startAt: future.startAt, endAt: future.endAt, scheduleName: "Consultation", specialistName: "Dr. One" },
+      slot: { id: 11, startAt: future.startAt, endAt: future.endAt, scheduleName: "Consultation", specialistName: "Dr. One", specialistId: 1 },
     } as api.Booking;
     vi.spyOn(api, "getBooking").mockResolvedValue({ booking: cancelled });
     render(<MemoryRouter initialEntries={["/bookings/7"]}><Routes><Route path="/bookings/:id" element={<BookingDetail />} /></Routes></MemoryRouter>);

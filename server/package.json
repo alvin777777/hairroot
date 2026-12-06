@@ -10,6 +10,7 @@
     "start": "node --env-file=.env dist/index.js",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
+    "measure:available": "tsx scripts/measure-available.ts",
     "test": "vitest run"
   },
   "prisma": {

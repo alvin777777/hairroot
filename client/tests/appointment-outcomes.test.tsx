@@ -21,6 +21,7 @@ const completed: api.ScheduleSlot = {
 
 function schedule(after?: api.ScheduleSlot[]) {
   vi.spyOn(api, "getMySchedules").mockResolvedValue({ schedules: [{ id: 5, name: "Consultation" }] });
+  vi.spyOn(api, "getScheduleBookings").mockResolvedValue({ bookings: [] });
   const load = vi.spyOn(api, "getScheduleSlots").mockResolvedValue({ slots: after ?? [started, future, completed] });
   if (after) load.mockResolvedValueOnce({ slots: [started, future, completed] });
   render(<SchedulePage />);
@@ -69,7 +70,7 @@ describe("T-92 appointment outcome UI", () => {
     vi.spyOn(api, "getBooking").mockResolvedValue({ booking: {
       id: 7, status: "NO_SHOW", topic: "Started visit", createdAt: "2020-12-01T01:00:00Z",
       outcomeAt: "2020-12-01T02:30:00Z",
-      slot: { id: 11, startAt: started.startAt, endAt: started.endAt, scheduleName: "Consultation", specialistName: "Dr. One" },
+      slot: { id: 11, startAt: started.startAt, endAt: started.endAt, scheduleName: "Consultation", specialistName: "Dr. One", specialistId: 1 },
     } as api.Booking });
     render(<MemoryRouter initialEntries={["/bookings/7"]}><Routes><Route path="/bookings/:id" element={<BookingDetail />} /></Routes></MemoryRouter>);
     expect(await screen.findByText("No-show")).toBeVisible();

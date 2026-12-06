@@ -14,6 +14,7 @@ afterEach(() => vi.restoreAllMocks());
 describe("T-26 data screen states (AC-26)", () => {
   it("slot list shows loading, empty, and error states", async () => {
     const spy = vi.spyOn(api, "getAvailableSlots").mockImplementation(pending);
+    vi.spyOn(api, "getSpecialists").mockResolvedValue({ specialists: [] });
     const first = show(<SlotsPage />);
     expect(screen.getByRole("status")).toHaveTextContent("Loading available times");
     first.unmount();
@@ -47,6 +48,7 @@ describe("T-26 data screen states (AC-26)", () => {
   it("schedule screen shows loading, empty, and error states", async () => {
     const schedules = vi.spyOn(api, "getMySchedules").mockImplementation(pending);
     const slots = vi.spyOn(api, "getScheduleSlots");
+    vi.spyOn(api, "getScheduleBookings").mockResolvedValue({ bookings: [] });
     const first = show(<SchedulePage />);
     expect(screen.getByRole("status")).toHaveTextContent("Loading schedules");
     first.unmount();

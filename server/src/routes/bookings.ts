@@ -2,9 +2,12 @@ import { Router } from "express";
 import { asCustomer, currentUser } from "../middleware/auth.js";
 import { cancelOwnedBooking, createBooking, getOwnedBooking, listAvailableSlots, listBookings, parseBookingInput, parseRescheduleInput, rescheduleOwnedBooking } from "../services/bookings.js";
 import { notFound } from "../services/httpError.js";
+import { parseDateFilter, parseSpecialistId } from "../services/filters.js";
+import { getPrisma } from "../prisma.js";
 
 export const slotsRouter = Router();
 export const bookingsRouter = Router();
+export const specialistsRouter = Router();
 
 type SlotRow = Awaited<ReturnType<typeof listAvailableSlots>>[number];
 
@@ -15,6 +18,7 @@ export function serializeSlot(slot: SlotRow) {
     endAt: slot.endAt,
     scheduleName: slot.schedule.name,
     specialistName: slot.schedule.specialist.name,
+    specialistId: slot.schedule.specialist.id,
   };
 }
 
@@ -33,9 +37,23 @@ function serializeBooking(booking: BookingRow) {
   };
 }
 
-slotsRouter.get("/available", ...asCustomer, async (_req, res, next) => {
+slotsRouter.get("/available", ...asCustomer, async (req, res, next) => {
   try {
-    res.json({ slots: (await listAvailableSlots()).map(serializeSlot) });
+    const filters = { ...parseDateFilter(req.query), specialistId: parseSpecialistId(req.query.specialistId) };
+    res.json({ slots: (await listAvailableSlots(filters)).map(serializeSlot) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+specialistsRouter.get("/", ...asCustomer, async (_req, res, next) => {
+  try {
+    const specialists = await getPrisma().user.findMany({
+      where: { role: "STAFF", schedules: { some: {} } },
+      select: { id: true, name: true },
+      orderBy: [{ name: "asc" }, { id: "asc" }],
+    });
+    res.json({ specialists });
   } catch (err) {
     next(err);
   }
