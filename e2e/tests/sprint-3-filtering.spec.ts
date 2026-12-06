@@ -52,6 +52,7 @@ test("T-100 customer filters and books a specialist/date match; specialist finds
   await page.getByLabel("From").fill(date);
   await page.getByLabel("To").fill(date);
   await page.getByRole("button", { name: "Apply" }).click();
-  await expect(page.getByText(topic)).toBeVisible();
-  await expect(page.getByText(customer.name)).toBeVisible();
+  const historyRow = page.getByTestId("schedule-booking").filter({ hasText: topic });
+  await expect(historyRow).toBeVisible();
+  await expect(historyRow).toContainText(customer.name);
 });

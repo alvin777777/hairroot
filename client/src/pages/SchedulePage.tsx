@@ -382,7 +382,7 @@ export default function SchedulePage() {
         {!bookings && !bookingsError && <p className="text-body-secondary" role="status">Loading bookings…</p>}
         {bookings?.length === 0 && <p>No bookings match these filters.</p>}
         {bookings && bookings.length > 0 && <div className="list-group">
-          {bookings.map((booking) => <article className="list-group-item" key={booking.id}>
+          {bookings.map((booking) => <article className="list-group-item" data-testid="schedule-booking" key={booking.id}>
             <div className="d-flex flex-wrap justify-content-between gap-2">
               <strong>{formatRange(booking.slot.startAt, booking.slot.endAt)}</strong>
               <span className={`badge ${booking.status === "ACTIVE" ? "text-bg-primary" : booking.status === "CANCELLED" ? "text-bg-secondary" : "text-bg-success"}`}>
