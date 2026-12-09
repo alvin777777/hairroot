@@ -1,0 +1,314 @@
+# CPE 334 Final Project Delivery: HairRoot
+
+Complete integrated and verified product release. Semester 1/2026. Group TH-060_P1, Section 131.
+
+| | |
+|---|---|
+| **Team** | ไอโว ปีเตอร์ อัลวิน รันเน่, 67070501051 (`alvin777777`); ทิฐินันท์ สอบกิ่ง, 67070501018 (`Ohmmykung09`) |
+| **Theme and context** | Theme 1, Appointment and Scheduling System: consultation appointments at a hair transplant clinic |
+| **Repository** | https://github.com/alvin777777/hairroot (public) |
+| **Submitted release** | [PENDING: tag `v1.0.0`, full commit SHA, release PR and merge time] |
+| **Deployed application** | https://hairroot-368003298307.asia-southeast1.run.app — [PENDING: Cloud Run revision and the commit shown by `/api/version` and the footer] |
+| **Demonstration video** | [PENDING: YouTube link (viewable by anyone with the link)] |
+| **Submission date** | [PENDING: date submitted to LEB2]. Due 13 Dec 2026 23:59. |
+
+**Navigation**
+
+| Part | Points | Pages | IDs covered | Status at the submitted release |
+|---|---|---|---|---|
+| A Final working product | 35 | {{page:Part A: Final working product}} | F-01–F-16, R-01, R-02 | [PENDING: final completion status] |
+| B Engineering process and team evidence | 15 | {{page:Part B: Engineering process and team evidence}} | Releases `v0.1.0-sprint1` to `v1.0.0`; chains F-11 (Sprint 2), F-13 (Sprint 3) | History table and chains complete up to `v0.3.0-rc1`; final release [PENDING] |
+| C Final requirements and verification traceability | 20 | {{page:Part C: Final requirements and verification traceability}} | FR-01–FR-19, BR-01–BR-16, NFR-01–NFR-13 | Matrix generated; final results [PENDING] |
+| D Final QA and Product Definition of Done | 20 | {{page:Part D: Final QA and Product Definition of Done}} | Final suites, UAT-01–UAT-07, defect register, DoD | [PENDING: final run, independent UAT re-test, post-deploy checks] |
+| E Demonstration video | 10 | {{page:Part E: Demonstration video}} | Video ≤ 4 minutes | [PENDING: recording] |
+| Appendices | — | {{page:Appendices}} | SRS, feature inventory, SDS, plan, all contracts | Included from the repository at the submitted release |
+
+<!-- TOC -->
+
+## Part A: Final working product
+
+### A.1 Product completion table
+
+Every feature from the feature inventory (Appendix B) with its final status. Status values: *Complete* (contract tests and regression pass on the final release and it is shown live), *Incomplete* (part of the AC is missing; the gap is stated), *Not delivered*.
+
+| Feature | Sprint | AC | Final status | Evidence |
+|---|---|---|---|---|
+| F-01, F-02 Sign-in, sign-out and role access | 1 | AC-01–AC-08 | [PENDING] | D.1, A.3 |
+| F-03 Specialist publishes slots | 1 | AC-10–AC-13 | [PENDING] | D.1 |
+| F-04 Customer books a slot | 1 | AC-14–AC-19, AC-15b, AC-24, AC-27 | [PENDING] | A.2 |
+| F-05 Booking views | 1 | AC-20–AC-23, AC-26 | [PENDING] | A.2 |
+| F-16 Public booking pulse | 2 | AC-28–AC-34 | [PENDING] | D.1 |
+| F-06 Customer cancellation, 24-hour cutoff | 2 | AC-35–AC-39 | [PENDING] | A.2 |
+| F-07 Rescheduling | 2 | AC-40–AC-45 | [PENDING] | A.2 |
+| F-08 Overlap protection | 2 | AC-46–AC-51 | [PENDING] | D.1 |
+| F-09 Slot maintenance | 2 | AC-52–AC-58 | [PENDING] | D.1 |
+| F-10 Weekly recurring slots | 2 | AC-59–AC-64 | [PENDING] | D.1 |
+| F-11 Specialist cancellation with reason | 2 | AC-65–AC-70 | [PENDING] | A.2, A.3 |
+| F-13 Appointment outcomes | 3 | AC-71–AC-76 | [PENDING] | A.2 |
+| F-12 Filtering | 3 | AC-77–AC-82 | [PENDING: PR #96 in review on 9 Dec] | A.2, C.2 |
+| F-14 Booking history | 3 | AC-83–AC-88 | [PENDING] | A.2 |
+| F-15 Appointment summary | 3 | AC-89–AC-93 | [PENDING] | A.2 |
+| R-01 UI quality | 3 | AC-94, AC-95 | [PENDING] | D.1 |
+| R-02 Delivery: configuration, Docker, CI/CD, GCP | 1–3 | AC-25; NFR-07, NFR-11, NFR-12 | [PENDING] | D.5 |
+
+### A.2 Program demonstrations on the final release
+
+Method: the same capture as Deliverable 2 B.6 (visible Playwright browser, passwords typed by the tester, banner with URL, Bangkok time and account, app footer *Version*), run against the final release. Each demonstration gives feature/AC IDs, role, starting conditions, steps, expected and actual results.
+
+[PENDING: final live capture. Planned journeys that span all three sprints:
+1. Specialist publishes a weekly series (F-10, F-03); customer filters by specialist and date (F-12) and books (F-04); the booking is read back after reload (persistence).
+2. Customer moves the booking (F-07); specialist cancels another with a reason (F-11); customer sees *Cancelled by the clinic*; history shows each change (F-14).
+3. After the start time, specialist records Completed (F-13); the summary counts and utilisation change (F-15).
+4. Rule rejections: cancel inside 24 hours (422 `CANCELLATION_CLOSED`), outcome before start (422 `BOOKING_NOT_STARTED`), overlapping booking (F-08).]
+
+### A.3 Access restrictions on every protected endpoint
+
+Backend checks, not hidden UI controls. The table lists each protected endpoint, including those added after Sprint 1, with the automated test that sends the request without a session, with the wrong role, and for another user's record.
+
+| Endpoint | Unauthenticated | Wrong role | Another user's record | Tests |
+|---|---|---|---|---|
+| `GET/POST /api/bookings`, `GET /api/bookings/:id` | 401 | 403 (staff) | 404 (another customer) | T-06, T-21, T-39 (E2E) |
+| `POST /api/bookings/:id/cancel` | 401 | 403 | 404 | T-42 |
+| `POST /api/bookings/:id/reschedule` | 401 | 403 | 404 | T-48 |
+| `GET /api/schedules/:id/slots` | 401 | 403 (customer) | 403 (unassigned specialist) | T-06, T-23 |
+| `POST/PATCH/DELETE /api/schedules/:id/slots…` | 401 | 403 (customer) | 403 (another specialist) | T-13, T-66 |
+| `POST /api/schedules/:id/slots/series` | 401 | 403 | 403 | T-74 |
+| `POST /api/schedules/:id/bookings/:id/cancel` | 401 | 403 | 403 / 404 | T-81 |
+| `POST /api/schedules/:id/bookings/:id/outcome` | 401 | 403 | 403 / 404 | T-89 |
+| `GET /api/slots/available`, `GET /api/specialists` | 401 | 403 | — | T-97 (PR #96) |
+| `GET /api/schedules/:id/bookings` | 401 | 403 | 403 | T-97 (PR #96) |
+| `GET /api/bookings/:id/history`, `GET /api/schedules/:id/bookings/:id/history` | 401 | 403 | 404 / 403 | [PENDING: F-14 tests] |
+| `GET /api/schedules/:id/summary` | 401 | 403 | 403 | [PENDING: F-15 tests] |
+
+[PENDING: confirm each test ID against the final test files; result of each on the final release; one live API capture of a forbidden request on the final release.]
+
+## Part B: Engineering process and team evidence
+
+### B.1 Release history
+
+Every release was a reviewed PR from a staging branch into `main`; each merge into `main` ran `deploy.yml` (build, migrate, deploy to Cloud Run, smoke test).
+
+| Release | PR into `main` | Merge commit | Date (Bangkok) | Content |
+|---|---|---|---|---|
+| `v0.1.0-sprint1` | #25 | `d1e8d81` | 10 Nov 2026 21:08 | Sprint 1: F-01–F-05 (Deliverable 1) |
+| Lab 5 | #47 | `e1a408a` | 22 Nov 02:37 | Deploy workflow and version footer |
+| Lab 5 fix | #50, #52 | `c40463c`, `ac0a57b` | 22 Nov 11:27, 13:07 | Deploy verification (L5-F01) |
+| Lab 6 fix | #59 | `cbaf1ba` | 27 Nov 16:37 | HR-F01 topic validation; DineQ re-test R02 |
+| Lab 7 change | #65 | `b29aef9` | 28 Nov 15:30 | L7-C01: 30-minute minimum for new slots |
+| `v0.2.0-sprint2` | #90 | `59c2add` | 3 Dec 18:35 | Sprint 2: F-06–F-11, F-16; deploy run 47097425881 |
+| `v0.3.0-rc1` | #92 | `8e8ae59` | 3 Dec 19:45 | D2 candidate: F-13; deploy run 47108800366 |
+| `v1.0.0` | [PENDING] | [PENDING] | [PENDING] | Final: F-12, F-14, F-15, R-01 |
+
+### B.2 Issue and PR chains from different sprints
+
+**Chain 1 (Sprint 2): F-11 specialist cancellation.**
+
+| Step | ID and branch | Author | Reviewer and substance | Date (Bangkok) |
+|---|---|---|---|---|
+| Issue | #79 | ไอโว | — | 28 Nov |
+| Contract | PR #80, `docs/f11-specialist-cancel-contract` | ไอโว | ทิฐินันท์ requested changes: in T-82(b) a move that commits before the specialist's read gives 404, not 409. Contract revised; approved | Merged 29 Nov 14:13 |
+| RED, GREEN | PR #83, `codex/f11-specialist-cancel` | ทิฐินันท์ | ไอโว approved after a local run (84/84, 5/5 repeats, 32/32), noting the unobserved 409 path and differing badge wording | Merged 30 Nov 05:05 |
+| Follow-up | PR #85 | ทิฐินันท์ | ไอโว approved: wording aligned, race counts recorded | Merged 3 Dec 16:56 (`b78119e`) |
+| Release | PR #90 → `v0.2.0-sprint2` | ทิฐินันท์ | CI, migration job, smoke test passed | 3 Dec 18:35 |
+
+**Chain 2 (Sprint 3): F-13 appointment outcomes.**
+
+| Step | ID and branch | Author | Reviewer and substance | Date (Bangkok) |
+|---|---|---|---|---|
+| Issue | #86 (Sprint 3 contracts) | ไอโว | — | 3 Dec 14:49 |
+| Contract | PR #87, `docs/sprint-3-contracts` | ไอโว | ทิฐินันท์ approved after checking F-13 against the F-06/F-07/F-11 paths: only started ACTIVE bookings transition, guarded update on status and slot, error order, AC-71–76 and T-86–93 | Merged 3 Dec 17:00 |
+| RED, GREEN | PR #89, `codex/f13-appointment-outcomes`; RED `da0f7dd`, GREEN `e44a86d` | ทิฐินันท์ | ไอโว approved after a local run (server 90/90, client 35/35, E2E 13/13, 30 extra T-90 race rounds), with two non-blocking test notes | Merged 3 Dec 18:41 (`53f9818`) |
+| Release | PR #92 → `v0.3.0-rc1` | ทิฐินันท์ | ไอโว approved: code identical to the reviewed head; CI 47099275164 passed | 3 Dec 19:45; deploy run 47108800366 |
+
+### B.3 TDD evidence by sprint
+
+| Sprint | Feature or change | RED | GREEN | Logs |
+|---|---|---|---|---|
+| 1 | F-01–F-05 | Deliverable 1 | `d1e8d81` | Deliverable 1 |
+| Lab 6 | HR-F01 topic length | PR #58 | `cbaf1ba` | `docs/labs/lab-06/` |
+| Lab 7 | L7-C01 30-minute minimum | `9b3816d` | PR #63 | Lab 7 report |
+| 2 | F-07–F-11 | See D2 B.3 | `9fab284`, `70b7e4f`, `b1d0526`, `8427dcc`, `9ee6605` | `docs/sprints/sprint-2/evidence/` |
+| 3 | F-13 | `da0f7dd` (6/6, 3/3, 1/1 failing) | `e44a86d` (90/90, 35/35, 13/13) | `docs/sprints/sprint-3/evidence/F-13-*` |
+| 3 | F-12, F-14, F-15, R-01 | [PENDING] | [PENDING] | [PENDING] |
+
+### B.4 Contributions and AI use
+
+| Student | Contribution |
+|---|---|
+| ไอโว ปีเตอร์ อัลวิน รันเน่ | [PENDING: final wording] Contracts for F-07–F-11 and Sprint 3; reviews of every implementation PR with local test runs; live demonstrations; SRS, SDS and traceability; reports |
+| ทิฐินันท์ สอบกิ่ง | [PENDING: final wording] F-16 and F-06 contracts and implementation; RED, GREEN and evidence for F-06–F-13 and Sprint 3; releases, CI and deployment |
+
+| Student | AI tool | Used for |
+|---|---|---|
+| ไอโว | Claude Code (Anthropic) | Drafting contracts and reports, reviewing PRs and running tests locally, scripting the live capture; results were checked against the repository, test output and the live service |
+| ทิฐินันท์ | OpenAI Codex | Writing code, tests and evidence for Sprints 2 and 3; reviewing and merging PRs; checking deployments; results checked against the repository and real test output |
+
+## Part C: Final requirements and verification traceability
+
+### C.1 Requirements-to-verification results matrix
+
+Every baseline FR, BR and NFR from the SRS (Appendix A), generated from `docs/traceability.md` and the test files at the submitted release. *Earlier result* is history only; the assessed result is the last column, from the final release. Result values: PASS, FAIL, SKIPPED, INCOMPLETE.
+
+<!-- matrix -->
+
+### C.2 NFR measurements against targets
+
+| NFR | Target (SRS) | Method | Result | Version |
+|---|---|---|---|---|
+| NFR-10 | `GET /api/slots/available` p95 ≤ 500 ms with 1,000 future slots, 100 requests after 10 warm-ups | T-101 `npm run measure:available` | [PENDING: final run. Review run of PR #96 on 9 Dec (Apple M3, 16 GB): filtered p95 32.5–32.9 ms, unfiltered p95 34.1–34.5 ms] | [PENDING] |
+| NFR-06 | Bookings survive restart and redeploy | M-01: read back a booking created before the final deploy | [PENDING] | [PENDING] |
+| NFR-07 | No secrets in Git | M-02 search on the release tag | [PENDING] | [PENDING] |
+| NFR-08 | No horizontal scroll at 375 px on core pages | T-38, T-116 | [PENDING; S3-D01 must be fixed] | [PENDING] |
+| NFR-11, NFR-12 | Deployed from `main` with durable PostgreSQL; version identifiable | Deploy run, `/api/version`, footer | [PENDING] | [PENDING] |
+
+### C.3 Approved changes and baseline revisions
+
+| ID | Change | Requirements | Approved in | Released in |
+|---|---|---|---|---|
+| C-01 | Context changed to a hair transplant clinic | All | Deliverable 1 | `v0.1.0-sprint1` |
+| C-02 | Booking-app style screens; AC-27, T-27 | FR-05, FR-06 | Deliverable 1 | `v0.1.0-sprint1` |
+| C-03 | Public booking pulse added | FR-19, BR-16, NFR-13 | PR #24 | `v0.2.0-sprint2` |
+| HR-F01 | Topic length by user-perceived characters; no emoji | BR-08, AC-15b | Lab 6, PR #58 | `cbaf1ba` |
+| L7-C01 | New slots 30–120 minutes | BR-03 | Lab 7, PR #61 (TA approval not obtained) | `b29aef9` |
+| D-08 | An appointment outcome is final | FR-16, BR-14 | PR #87 | `v0.3.0-rc1` |
+
+## Part D: Final QA and Product Definition of Done
+
+### D.1 Final build, automated suite and CI
+
+[PENDING: on the final release commit, the commands and readable output with passed, failed and skipped counts for `npm run build` and `npm test` in `server/` and `client/`, `npm test` in `e2e/`, and the CI job in the deploy run. Every failed or skipped test named.]
+
+### D.2 Automated test excerpts
+
+**Domain and cross-feature rule: T-82**, a specialist cancel racing a customer cancel and a customer move (F-11 with F-06 and F-07):
+
+<!-- excerpt: server/tests/specialist-cancellation.api.test.ts 102 137 ts -->
+
+**Access restriction: T-81**, role, schedule ownership and IDs:
+
+<!-- excerpt: server/tests/specialist-cancellation.api.test.ts 90 100 ts -->
+
+[PENDING: result of both on the final release; check that the line ranges still match the file at the release.]
+
+### D.3 Independent UAT and re-test records
+
+Lab 6 cases UAT-01 to UAT-07 (Sprint 1 scope) were executed by the independent team DineQ; HR-F01 (UAT-07) was re-tested as R02 and passed on `cbaf1ba` on 27 Nov. The final release changes the journeys these cases cover (cancellation, rescheduling, outcomes, filters), so the affected cases must be re-run by an independent tester on the final release.
+
+| Case | Journey | Tester | Version | Expected | Actual | Result |
+|---|---|---|---|---|---|---|
+| UAT-01 | Add a time, book it, retrieve it | DineQ (Lab 6) | Sprint 1 | — | — | See Lab 6 record |
+| UAT-07-R02 | Emoji prohibition | DineQ | `cbaf1ba` | Rejected | Rejected | PASS, 27 Nov |
+| [PENDING] | Re-test of affected journeys on `v1.0.0` | [PENDING: independent tester] | `v1.0.0` | | | |
+
+### D.4 Defect, change and debt register
+
+| ID | Severity | Affected behaviour | Status | Fix or re-test version |
+|---|---|---|---|---|
+| HR-F01 | Major | Topic length and emoji (BR-08) | Resolved | `cbaf1ba`; DineQ R02 PASS |
+| L5-F01 | Major (pipeline) | Deploy verification failed on a serving revision | Resolved | `ac0a57b`; run 44992339630 |
+| S2-D02 | Major | Concurrent weekly series could deadlock (AC-62) | Resolved | PR #82; T-75 |
+| S2-D01 | Minor (test debt) | Specialist 409 path of AC-69 not observed | [PENDING: deterministic test planned] | — |
+| S3-D01 | Minor (UI) | Long unbroken topic overflows the specialist schedule (NFR-08) | [PENDING: R-01] | — |
+| S3-D02 | Cosmetic | Booking confirmation notice reappears after reload or move | [PENDING: R-01] | — |
+| F12-R01 | Minor (UI) | Filter 400 leaves "Loading…" on screen; Bookings list stale after actions (PR #96 review, 9 Dec) | [PENDING: fix in PR #96] | — |
+| L7-D01 | Data | Lab 7 check slot left on the live service | [PENDING: remove before release] | — |
+
+### D.5 Deployment evidence and post-deployment checks
+
+[PENDING: deploy run, migration execution, revision, `/api/version`, `/api/ready`, footer on the final release; post-deploy checks with date, time, tester and result; durable data read back after the final redeploy.]
+
+### D.6 Setup summary
+
+| Step | Command or setting |
+|---|---|
+| Dependencies | Node.js 20 or later, npm, Docker; PostgreSQL 16 in Docker on port 5435, with a separate `hairroot_test` database for API tests |
+| Environment | `server/.env` from `server/.env.example`: `DATABASE_URL`, `SEED_DEMO_PASSWORD`, `SEED_RESET`, `PORT`, `CLIENT_ORIGIN`, `NODE_ENV`; `client/.env`: `VITE_API_URL` (empty for same origin). Values are local and synthetic; production values are in Secret Manager |
+| Database | `cd server && npm install && npx prisma generate && npm run db:migrate && npm run db:seed`; the seed is rerunnable; `SEED_RESET=true` starts clean and is refused in production |
+| Run | `npm run dev` in `server/` (API on 3001) and `client/` (UI on 5173); or `docker compose up --build` (app on 3000) |
+| Tests | `npm test` in `server/`, `client/` and `e2e/` (after `npx playwright install chromium`); `npm run measure:available` in `server/` for NFR-10 |
+| Deploy | A PR into `main` runs `ci-docker.yml`; the merge runs `deploy.yml`: build, push to Artifact Registry, `prisma migrate deploy`, deploy to Cloud Run (`asia-southeast1`), smoke test `/api/ready` |
+| Accounts | Synthetic seeded accounts; passwords through the private course handoff, never in Git or this PDF |
+
+[PENDING: confirm against `README.md` at the release tag.]
+
+### D.7 Product Definition of Done review
+
+| DoD item | Evidence | Met? |
+|---|---|---|
+| Required behaviour for every feature | A.1, C.1 | [PENDING] |
+| Contract before implementation; RED then GREEN | B.2, B.3 | [PENDING: F-12, F-14, F-15, R-01] |
+| Automated suites pass on the final commit; none disabled | D.1 | [PENDING] |
+| Teammate review on every implementation PR; staging integration | B.1, B.2 | [PENDING] |
+| Independent acceptance of affected journeys | D.3 | [PENDING] |
+| Deployed from `main`; post-deploy checks; durable data | D.5 | [PENDING] |
+| Documents and setup current at the release | Appendices, D.6 | [PENDING] |
+
+### D.8 Known limitations and technical debt
+
+| Item | Kind | Impact | Next action |
+|---|---|---|---|
+| F-14 cannot rebuild reschedules made before it | Limitation (disclosed in the contract) | History for older bookings starts at their current slot | None planned; documented |
+| Timezone fixed to Asia/Bangkok | Design limitation | One-clinic product only | Make the zone a clinic setting if needed |
+| [PENDING] | | | |
+
+## Part E: Demonstration video
+
+| | |
+|---|---|
+| **Title** | [PENDING] |
+| **Link** | [PENDING: YouTube, viewable by anyone with the link] |
+| **Assessed release** | [PENDING: `v1.0.0`, footer version shown in the video] |
+| **Length** | [PENDING] (limit 4 minutes) |
+
+| Time | Segment | Presenter |
+|---|---|---|
+| [PENDING] | Introduction: team, theme, final version | Both |
+| [PENDING] | Major journeys and a persisted result | [PENDING] |
+| [PENDING] | Business rule rejection and a forbidden request | [PENDING] |
+| [PENDING] | Closing: completion and known limitations | Both |
+
+## Appendices
+
+### Appendix A: Software Requirements Specification
+
+<!-- include: docs/srs.md -->
+
+### Appendix B: Feature inventory
+
+<!-- include: docs/features.md -->
+
+### Appendix C: System-Level Software Design
+
+<!-- include: docs/system-sds.md -->
+
+### Appendix D: Three-sprint plan
+
+<!-- include: docs/sprints/plan.md -->
+
+### Appendix E: Sprint 1 contracts and test specification
+
+<!-- include: docs/sprints/sprint-1/F-01-F-02-auth-access.md -->
+<!-- include: docs/sprints/sprint-1/F-03-slot-creation.md -->
+<!-- include: docs/sprints/sprint-1/F-04-booking.md -->
+<!-- include: docs/sprints/sprint-1/F-05-booking-views.md -->
+<!-- include: docs/sprints/sprint-1/sts.md -->
+<!-- include: docs/sprints/sprint-1/definition-of-done.md -->
+
+### Appendix F: Sprint 2 contracts
+
+<!-- include: docs/sprints/sprint-2/F-16-public-booking-pulse.md -->
+<!-- include: docs/sprints/sprint-2/F-06-customer-cancellation.md -->
+<!-- include: docs/sprints/sprint-2/F-07-rescheduling.md -->
+<!-- include: docs/sprints/sprint-2/F-08-overlap-protection.md -->
+<!-- include: docs/sprints/sprint-2/F-09-slot-maintenance.md -->
+<!-- include: docs/sprints/sprint-2/F-10-recurring-slots.md -->
+<!-- include: docs/sprints/sprint-2/F-11-specialist-cancellation.md -->
+
+### Appendix G: Sprint 3 contracts
+
+<!-- include: docs/sprints/sprint-3/README.md -->
+<!-- include: docs/sprints/sprint-3/F-13-appointment-outcomes.md -->
+<!-- include: docs/sprints/sprint-3/F-12-filtering.md -->
+<!-- include: docs/sprints/sprint-3/F-14-booking-history.md -->
+<!-- include: docs/sprints/sprint-3/F-15-appointment-summary.md -->
+<!-- include: docs/sprints/sprint-3/R-01-ui-quality.md -->
