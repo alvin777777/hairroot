@@ -15,6 +15,7 @@ export default function SchedulePage() {
   const [repeatWeekly, setRepeatWeekly] = useState(false);
   const [weeks, setWeeks] = useState(4);
   const [skipped, setSkipped] = useState<SeriesResult["skipped"]>([]);
+  const [nothingAdded, setNothingAdded] = useState(false);
   const [fields, setFields] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -100,6 +101,7 @@ export default function SchedulePage() {
     setError(null);
     setNotice(null);
     setSkipped([]);
+    setNothingAdded(false);
     setSubmitting(true);
     try {
       const startAt = bangkokToIso(date, time);
@@ -108,6 +110,7 @@ export default function SchedulePage() {
         const result = await createSlotSeries(scheduleId, startAt, endAt, weeks);
         setSkipped(result.skipped);
         setNotice(`Added ${result.created.length} of ${weeks} times.`);
+        setNothingAdded(result.created.length === 0);
       } else {
         await createSlot(scheduleId, startAt, endAt);
         setNotice("Time added.");
@@ -227,6 +230,7 @@ export default function SchedulePage() {
     <div style={{ maxWidth: 720 }}>
       <h1 className="h4 mb-3">My schedule</h1>
       {notice && <div className="alert alert-success" role="status">{notice}</div>}
+      {nothingAdded && <p role="status">No times were added. See the skipped dates below.</p>}
       {skipped.length > 0 && (
         <ul className="list-group mb-3" aria-label="Skipped weekly times">
           {skipped.map((item) => <li className="list-group-item" key={item.startAt}>
@@ -320,7 +324,7 @@ export default function SchedulePage() {
                     <input id={`cancel-reason-${slot.id}`} className={`form-control ${cancelReasonError ? "is-invalid" : ""}`} value={cancelReason} onChange={(event) => setCancelReason(event.target.value)} />
                     {cancelReasonError && <div className="invalid-feedback">{cancelReasonError}</div>}
                     <div className="d-flex gap-2 mt-2">
-                      <button type="submit" className="btn btn-danger btn-sm" disabled={busySlotId !== null}>Confirm cancellation</button>
+                      <button type="submit" className="btn btn-danger btn-sm" disabled={busySlotId !== null}>{busySlotId === slot.id ? "Cancelling…" : "Confirm cancellation"}</button>
                       <button type="button" className="btn btn-outline-secondary btn-sm" disabled={busySlotId !== null} onClick={() => setCancelBookingId(null)}>Keep booking</button>
                     </div>
                   </form>
@@ -342,7 +346,7 @@ export default function SchedulePage() {
                       </select>
                     </div>
                     <div className="col-12 d-flex gap-2">
-                      <button type="submit" className="btn btn-primary btn-sm" disabled={busySlotId !== null}>Save changes</button>
+                      <button type="submit" className="btn btn-primary btn-sm" disabled={busySlotId !== null}>{busySlotId === slot.id ? "Saving…" : "Save changes"}</button>
                       <button type="button" className="btn btn-outline-secondary btn-sm" disabled={busySlotId !== null} onClick={() => setEditingId(null)}>Cancel edit</button>
                     </div>
                   </form>

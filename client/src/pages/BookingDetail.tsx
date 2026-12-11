@@ -112,7 +112,10 @@ export default function BookingDetail() {
         {pickerOpen && canChange && <section className="border rounded p-3 mb-3" aria-label="Change booking time">
           <h2 className="h6">Choose a new time</h2>
           {slots === null && !pickerError && <p role="status">Loading available times…</p>}
-          {pickerError && <div className="alert alert-danger" role="alert">{pickerError}</div>}
+          {pickerError && <div className="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2" role="alert">
+            <span>{pickerError}</span>
+            <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => void loadAlternativeSlots()}>Try again</button>
+          </div>}
           {slots?.length === 0 && <p>No other times are available.</p>}
           {slots && slots.length > 0 && <>
             <label htmlFor="reschedule-slot" className="form-label">Available time</label>
