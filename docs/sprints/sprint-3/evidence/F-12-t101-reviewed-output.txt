@@ -1,0 +1,26 @@
+F-12 T-101 reviewed measurement summary
+======================================
+
+Attribution: alvin777777 (PR #96 reviewer), run against commit 44e0dbf.
+The reviewer supplied the measurements in the GitHub review; raw benchmark
+stdout was not included in the checkout, so this file records the supplied
+summary rather than reproducing an unavailable console transcript.
+
+Environment reported by reviewer:
+- PostgreSQL 16 in Docker
+- Apple M3
+- 16 GB memory
+
+Filtered GET /api/slots/available (script: npm run measure:available)
+- 3 runs
+- p50: 30.5–31.0 ms
+- p95: 32.5–32.9 ms
+- passed: true (contract threshold p95 <= 500 ms)
+
+Unfiltered GET /api/slots/available
+- 2 runs using a temporary copy of the measurement script (not committed)
+- p95: 34.1 ms and 34.5 ms
+
+Scope note: both filtered and unfiltered variants are reported. The unfiltered
+numbers came from a temporary script and are attributed to the reviewer; they
+were not reproduced on this Windows workstation.

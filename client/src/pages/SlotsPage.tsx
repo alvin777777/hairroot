@@ -28,7 +28,10 @@ export default function SlotsPage() {
     return getAvailableSlots(filters)
       .then((r) => setSlots(r.slots))
       .catch((err: Error) => {
-        if (err instanceof ApiError && Object.keys(err.fields).length) setFilterFields(err.fields);
+        if (err instanceof ApiError && Object.keys(err.fields).length) {
+          setFilterFields(err.fields);
+          setSlots([]);
+        }
         else setLoadError(err.message);
       });
   }, [appliedFilters]);
@@ -157,7 +160,8 @@ export default function SlotsPage() {
       {error && <div className="alert alert-warning" role="alert">{error}</div>}
       {loadError && <div className="alert alert-danger" role="alert">{loadError}</div>}
       {!slots && !loadError && <p className="text-body-secondary" role="status">Loading available times…</p>}
-      {slots?.length === 0 && <p>{Object.keys(appliedFilters).length ? "No times match these filters." : "No times are available right now. Please check again later."}</p>}
+      {Object.keys(filterFields).length > 0 && <p role="status">Fix the highlighted filters to load available times.</p>}
+      {slots?.length === 0 && Object.keys(filterFields).length === 0 && <p>{Object.keys(appliedFilters).length ? "No times match these filters." : "No times are available right now. Please check again later."}</p>}
 
       {services.length > 0 && (
         <section className="mb-4">

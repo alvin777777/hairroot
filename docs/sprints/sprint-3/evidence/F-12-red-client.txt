@@ -1,0 +1,904 @@
+
+> hairroot-client@0.1.0 test
+> vitest run --reporter=verbose filtering.test.tsx specialist-cancellation.test.tsx appointment-outcomes.test.tsx
+
+
+ RUN  v2.1.9 C:/Users/Titinan/.codex/worktrees/codex-f12-red-old/hairroot/client
+
+stderr | tests/filtering.test.tsx > F-12 filtering UI > T-98 applies customer filters to the server and clears them
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ × tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > offers both outcomes only for a started active booking and confirms success
+   → expected "getScheduleBookings" to be called 2 times, but got 1 times
+ × tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > refreshes Bookings after recording No-show
+   → expected "getScheduleBookings" to be called 2 times, but got 1 times
+stderr | tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > shows No-show on customer detail without change actions
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > reloads the schedule and shows the message when another outcome won
+ ✓ tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > shows No-show on customer detail without change actions
+ × tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > offers cancellation only for an upcoming booking and shows its saved success 617ms
+   → expected "getScheduleBookings" to be called 2 times, but got 1 times
+ ✓ tests/filtering.test.tsx > F-12 filtering UI > T-98 applies customer filters to the server and clears them 721ms
+ ✓ tests/filtering.test.tsx > F-12 filtering UI > T-98 shows the filtered empty state
+stderr | tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > shows the clinic reason in customer detail and removes change actions
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > keeps reason validation under the field, then reloads on a conflict 661ms
+ ✓ tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > shows the clinic reason in customer detail and removes change actions
+ × tests/filtering.test.tsx > F-12 filtering UI > T-98 shows server validation under the matching filter field 501ms
+   → Unable to find an element with the text: Fix the highlighted filters to load available times.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mstyle[39m=[32m"max-width: 720px;"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"h4 mb-3"[39m
+      [36m>[39m
+        [0mBook an appointment[0m
+      [36m</h1>[39m
+      [36m<form[39m
+        [33maria-label[39m=[32m"Filter available times"[39m
+        [33mclass[39m=[32m"card card-body mb-4"[39m
+        [33mnovalidate[39m=[32m""[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"h6"[39m
+        [36m>[39m
+          [0mFilter times[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"row g-2 align-items-end"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"col-sm-4"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"form-label"[39m
+              [33mfor[39m=[32m"filter-specialist"[39m
+            [36m>[39m
+              [0mSpecialist[0m
+            [36m</label>[39m
+            [36m<select[39m
+              [33mclass[39m=[32m"form-select "[39m
+              [33mid[39m=[32m"filter-specialist"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0mAll specialists[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"form-label"[39m
+              [33mfor[39m=[32m"filter-from"[39m
+            [36m>[39m
+              [0mFrom[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"form-control is-invalid"[39m
+              [33mid[39m=[32m"filter-from"[39m
+              [33mtype[39m=[32m"date"[39m
+              [33mvalue[39m=[32m"2030-12-02"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"invalid-feedback"[39m
+            [36m>[39m
+              [0mFrom date must be on or before To date.[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"col-sm-3"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"form-label"[39m
+              [33mfor[39m=[32m"filter-to"[39m
+            [36m>[39m
+              [0mTo[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mclass[39m=[32m"form-control "[39m
+              [33mid[39m=[32m"filter-to"[39m
+              [33mtype[39m=[32m"date"[39m
+              [33mvalue[39m=[32m"2030-12-01"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"col-sm-2 d-flex gap-2"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn btn-primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mApply[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"btn btn-outline-secondary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mClear[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</form>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-body-secondary"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0mLoading available times…[0m
+      [36m</p>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ✓ tests/filtering.test.tsx > F-12 filtering UI > T-99 filters and displays schedule booking history with cancellation reason 315ms
+ × tests/filtering.test.tsx > F-12 filtering UI > T-99 clears the booking loading state and explains invalid date filters 509ms
+   → Unable to find an element with the text: Fix the highlighted filters to load bookings.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mstyle[39m=[32m"max-width: 720px;"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"h4 mb-3"[39m
+      [36m>[39m
+        [0mMy schedule[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mb-3"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"form-label"[39m
+          [33mfor[39m=[32m"schedule"[39m
+        [36m>[39m
+          [0mService[0m
+        [36m</label>[39m
+        [36m<select[39m
+          [33mclass[39m=[32m"form-select"[39m
+          [33mid[39m=[32m"schedule"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"5"[39m
+          [36m>[39m
+            [0mConsultation[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"card mb-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"card-body"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mAdd an available time[0m
+          [36m</h2>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"row g-2"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"date"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"time"[39m
+              [36m>[39m
+                [0mStart time (Bangkok)[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"time"[39m
+                [33mtype[39m=[32m"time"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"duration"[39m
+              [36m>[39m
+                [0mDuration[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33mclass[39m=[32m"form-select "[39m
+                [33mid[39m=[32m"duration"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"30"[39m
+                [36m>[39m
+                  [0m30[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"45"[39m
+                [36m>[39m
+                  [0m45[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"60"[39m
+                [36m>[39m
+                  [0m60[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"90"[39m
+                [36m>[39m
+                  [0m90[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"120"[39m
+                [36m>[39m
+                  [0m120[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-12"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-check"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mclass[39m=[32m"form-check-input"[39m
+                  [33mid[39m=[32m"repeat-weekly"[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"form-check-label"[39m
+                  [33mfor[39m=[32m"repeat-weekly"[39m
+                [36m>[39m
+                  [0mRepeat weekly[0m
+                [36m</label>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-12"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-primary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mAdd time[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<h2[39m
+        [33mclass[39m=[32m"h5"[39m
+      [36m>[39m
+        [0mTimes and bookings[0m
+      [36m</h2>[39m
+      [36m<p>[39m
+        [0mNo slots on this schedule yet. Add an available time above.[0m
+      [36m</p>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"schedule-bookings-heading"[39m
+        [33mclass[39m=[32m"mt-5"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"h5"[39m
+          [33mid[39m=[32m"schedule-bookings-heading"[39m
+        [36m>[39m
+          [0mBookings[0m
+        [36m</h2>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Filter schedule bookings"[39m
+          [33mclass[39m=[32m"card card-body mb-3"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"row g-2 align-items-end"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"booking-status"[39m
+              [36m>[39m
+                [0mStatus[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33mclass[39m=[32m"form-select "[39m
+                [33mid[39m=[32m"booking-status"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mAll[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"ACTIVE"[39m
+                [36m>[39m
+                  [0mActive[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"CANCELLED"[39m
+                [36m>[39m
+                  [0mCancelled[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"COMPLETED"[39m
+                [36m>[39m
+                  [0mCompleted[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"NO_SHOW"[39m
+                [36m>[39m
+                  [0mNo-show[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-3"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"booking-from"[39m
+              [36m>[39m
+                [0mFrom[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control is-invalid"[39m
+                [33mid[39m=[32m"booking-from"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m"2030-12-03"[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"invalid-feedback"[39m
+              [36m>[39m
+                [0mFrom date must be on or before To date.[0m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-3"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"booking-to"[39m
+              [36m>[39m
+                [0mTo[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"booking-to"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m"2030-12-01"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-2 d-flex gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-primary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mApply[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-outline-secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mClear[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-body-secondary"[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0mLoading bookings…[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > offers both outcomes only for a started active booking and confirms success
+AssertionError: expected "getScheduleBookings" to be called 2 times, but got 1 times
+ ❯ tests/appointment-outcomes.test.tsx:63:22
+     61|     expect(await screen.findByText("Outcome recorded.")).toBeVisible();
+     62|     expect(load).toHaveBeenCalledTimes(2);
+     63|     expect(bookings).toHaveBeenCalledTimes(2);
+       |                      ^
+     64|     expect(within(screen.getByTestId("schedule-booking")).getByText("C…
+     65|     expect(within((await screen.findAllByTestId("schedule-slot"))[0]).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/appointment-outcomes.test.tsx > T-92 appointment outcome UI > refreshes Bookings after recording No-show
+AssertionError: expected "getScheduleBookings" to be called 2 times, but got 1 times
+ ❯ tests/appointment-outcomes.test.tsx:88:22
+     86|     expect(await screen.findByText("Outcome recorded.")).toBeVisible();
+     87|     expect(load).toHaveBeenCalledTimes(2);
+     88|     expect(bookings).toHaveBeenCalledTimes(2);
+       |                      ^
+     89|     expect(within(screen.getByTestId("schedule-booking")).getByText("N…
+     90|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/filtering.test.tsx > F-12 filtering UI > T-98 shows server validation under the matching filter field
+TestingLibraryElementError: Unable to find an element with the text: Fix the highlighted filters to load available times.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      style="max-width: 720px;"
+    >
+      <h1
+        class="h4 mb-3"
+      >
+        Book an appointment
+      </h1>
+      <form
+        aria-label="Filter available times"
+        class="card card-body mb-4"
+        novalidate=""
+      >
+        <h2
+          class="h6"
+        >
+          Filter times
+        </h2>
+        <div
+          class="row g-2 align-items-end"
+        >
+          <div
+            class="col-sm-4"
+          >
+            <label
+              class="form-label"
+              for="filter-specialist"
+            >
+              Specialist
+            </label>
+            <select
+              class="form-select "
+              id="filter-specialist"
+            >
+              <option
+                value=""
+              >
+                All specialists
+              </option>
+            </select>
+          </div>
+          <div
+            class="col-sm-3"
+          >
+            <label
+              class="form-label"
+              for="filter-from"
+            >
+              From
+            </label>
+            <input
+              class="form-control is-invalid"
+              id="filter-from"
+              type="date"
+              value="2030-12-02"
+            />
+            <div
+              class="invalid-feedback"
+            >
+              From date must be on or before To date.
+            </div>
+          </div>
+          <div
+            class="col-sm-3"
+          >
+            <label
+              class="form-label"
+              for="filter-to"
+            >
+              To
+            </label>
+            <input
+              class="form-control "
+              id="filter-to"
+              type="date"
+              value="2030-12-01"
+            />
+          </div>
+          <div
+            class="col-sm-2 d-flex gap-2"
+          >
+            <button
+              class="btn btn-primary"
+              type="submit"
+            >
+              Apply
+            </button>
+            <button
+              class="btn btn-outline-secondary"
+              type="button"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+      </form>
+      <p
+        class="text-body-secondary"
+        role="status"
+      >
+        Loading available times…
+      </p>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../../lab5-deploy-workflow/hairroot/client/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../lab5-deploy-workflow/hairroot/client/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../lab5-deploy-workflow/hairroot/client/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../lab5-deploy-workflow/hairroot/client/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/filtering.test.tsx:57:19
+     55|     await user.click(screen.getByRole("button", { name: "Apply" }));
+     56|     expect(await screen.findByText("From date must be on or before To …
+     57|     expect(screen.getByText("Fix the highlighted filters to load avail…
+       |                   ^
+     58|     expect(screen.queryByText("Loading available times…")).not.toBeInT…
+     59|     expect(screen.queryByText("No times match these filters.")).not.to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/filtering.test.tsx > F-12 filtering UI > T-99 clears the booking loading state and explains invalid date filters
+TestingLibraryElementError: Unable to find an element with the text: Fix the highlighted filters to load bookings.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      style="max-width: 720px;"
+    >
+      <h1
+        class="h4 mb-3"
+      >
+        My schedule
+      </h1>
+      <div
+        class="mb-3"
+      >
+        <label
+          class="form-label"
+          for="schedule"
+        >
+          Service
+        </label>
+        <select
+          class="form-select"
+          id="schedule"
+        >
+          <option
+            value="5"
+          >
+            Consultation
+          </option>
+        </select>
+      </div>
+      <section
+        class="card mb-4"
+      >
+        <div
+          class="card-body"
+        >
+          <h2
+            class="h6"
+          >
+            Add an available time
+          </h2>
+          <form
+            class="row g-2"
+            novalidate=""
+          >
+            <div
+              class="col-sm-4"
+            >
+              <label
+                class="form-label"
+                for="date"
+              >
+                Date
+              </label>
+              <input
+                class="form-control "
+                id="date"
+                type="date"
+                value=""
+              />
+            </div>
+            <div
+              class="col-sm-4"
+            >
+              <label
+                class="form-label"
+                for="time"
+              >
+                Start time (Bangkok)
+              </label>
+              <input
+                class="form-control "
+                id="time"
+                type="time"
+                value=""
+              />
+            </div>
+            <div
+              class="col-sm-4"
+            >
+              <label
+                class="form-label"
+                for="duration"
+              >
+                Duration
+              </label>
+              <select
+                class="form-select "
+                id="duration"
+              >
+                <option
+                  value="30"
+                >
+                  30
+                   minutes
+                </option>
+                <option
+                  value="45"
+                >
+                  45
+                   minutes
+                </option>
+                <option
+                  value="60"
+                >
+                  60
+                   minutes
+                </option>
+                <option
+                  value="90"
+                >
+                  90
+                   minutes
+                </option>
+                <option
+                  value="120"
+                >
+                  120
+                   minutes
+                </option>
+              </select>
+            </div>
+            <div
+              class="col-12"
+            >
+              <div
+                class="form-check"
+              >
+                <input
+                  class="form-check-input"
+                  id="repeat-weekly"
+                  type="checkbox"
+                />
+                <label
+                  class="form-check-label"
+                  for="repeat-weekly"
+                >
+                  Repeat weekly
+                </label>
+              </div>
+            </div>
+            <div
+              class="col-12"
+            >
+              <button
+                class="btn btn-primary"
+                type="submit"
+              >
+                Add time
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+      <h2
+        class="h5"
+      >
+        Times and bookings
+      </h2>
+      <p>
+        No slots on this schedule yet. Add an available time above.
+      </p>
+      <section
+        aria-labelledby="schedule-bookings-heading"
+        class="mt-5"
+      >
+        <h2
+          class="h5"
+          id="schedule-bookings-heading"
+        >
+          Bookings
+        </h2>
+        <form
+          aria-label="Filter schedule bookings"
+          class="card card-body mb-3"
+          novalidate=""
+        >
+          <div
+            class="row g-2 align-items-end"
+          >
+            <div
+              class="col-sm-4"
+            >
+              <label
+                class="form-label"
+                for="booking-status"
+              >
+                Status
+              </label>
+              <select
+                class="form-select "
+                id="booking-status"
+              >
+                <option
+                  value=""
+                >
+                  All
+                </option>
+                <option
+                  value="ACTIVE"
+                >
+                  Active
+                </option>
+                <option
+                  value="CANCELLED"
+                >
+                  Cancelled
+                </option>
+                <option
+                  value="COMPLETED"
+                >
+                  Completed
+                </option>
+                <option
+                  value="NO_SHOW"
+                >
+                  No-show
+                </option>
+              </select>
+            </div>
+            <div
+              class="col-sm-3"
+            >
+              <label
+                class="form-label"
+                for="booking-from"
+              >
+                From
+              </label>
+              <input
+                class="form-control is-invalid"
+                id="booking-from"
+                type="date"
+                value="2030-12-03"
+              />
+              <div
+                class="invalid-feedback"
+              >
+                From date must be on or before To date.
+              </div>
+            </div>
+            <div
+              class="col-sm-3"
+            >
+              <label
+                class="form-label"
+                for="booking-to"
+              >
+                To
+              </label>
+              <input
+                class="form-control "
+                id="booking-to"
+                type="date"
+                value="2030-12-01"
+              />
+            </div>
+            <div
+              class="col-sm-2 d-flex gap-2"
+            >
+              <button
+                class="btn btn-primary"
+                type="submit"
+              >
+                Apply
+              </button>
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+        </form>
+        <p
+          class="text-body-secondary"
+          role="status"
+        >
+          Loading bookings…
+        </p>
+      </section>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../../lab5-deploy-workflow/hairroot/client/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../lab5-deploy-workflow/hairroot/client/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../lab5-deploy-workflow/hairroot/client/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../lab5-deploy-workflow/hairroot/client/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/filtering.test.tsx:93:19
+     91|     await user.click(screen.getByRole("button", { name: "Apply" }));
+     92|     expect(await screen.findByText("From date must be on or before To …
+     93|     expect(screen.getByText("Fix the highlighted filters to load booki…
+       |                   ^
+     94|     expect(screen.queryByText("Loading bookings…")).not.toBeInTheDocum…
+     95|     expect(screen.queryByText("No bookings match these filters.")).not…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/specialist-cancellation.test.tsx > T-84 specialist cancellation UI > offers cancellation only for an upcoming booking and shows its saved success
+AssertionError: expected "getScheduleBookings" to be called 2 times, but got 1 times
+ ❯ tests/specialist-cancellation.test.tsx:54:22
+     52|     expect(await screen.findByText("Booking cancelled. The customer ca…
+     53|     expect(load).toHaveBeenCalledTimes(2);
+     54|     expect(bookings).toHaveBeenCalledTimes(2);
+       |                      ^
+     55|     expect(within(screen.getByTestId("schedule-booking")).getByText("C…
+     56|     expect(await screen.findByText("Available")).toBeVisible();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  3 failed (3)
+      Tests  5 failed | 7 passed (12)
+   Start at  08:33:17
+   Duration  4.17s (transform 222ms, setup 422ms, collect 1.32s, tests 4.04s, environment 2.31s, prepare 588ms)
+

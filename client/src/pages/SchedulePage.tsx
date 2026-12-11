@@ -55,7 +55,10 @@ export default function SchedulePage() {
     return getScheduleBookings(id, filters)
       .then((response) => setBookings(response.bookings))
       .catch((err: Error) => {
-        if (err instanceof ApiError && Object.keys(err.fields).length) setBookingFilterFields(err.fields);
+        if (err instanceof ApiError && Object.keys(err.fields).length) {
+          setBookingFilterFields(err.fields);
+          setBookings([]);
+        }
         else setBookingsError(err.message);
       });
   }, [bookingFilters]);
@@ -184,11 +187,13 @@ export default function SchedulePage() {
       await cancelStaffBooking(scheduleId, slot.booking.id, cancelReason);
       setCancelBookingId(null);
       setNotice("Booking cancelled. The customer can see your reason.");
-      await loadSlots(scheduleId);
+      await Promise.all([loadSlots(scheduleId), loadBookings(scheduleId)]);
     } catch (err) {
       if (err instanceof ApiError && err.fields.reason) setCancelReasonError(err.fields.reason);
       else setRowErrors((current) => ({ ...current, [slot.id]: err instanceof Error ? err.message : "Unable to cancel this booking." }));
-      if (err instanceof ApiError && err.code === "BOOKING_NOT_ACTIVE") await loadSlots(scheduleId);
+      if (err instanceof ApiError && err.code === "BOOKING_NOT_ACTIVE") {
+        await Promise.all([loadSlots(scheduleId), loadBookings(scheduleId)]);
+      }
     } finally {
       setBusySlotId(null);
     }
@@ -204,10 +209,12 @@ export default function SchedulePage() {
     try {
       await recordBookingOutcome(scheduleId, slot.booking.id, outcome);
       setNotice("Outcome recorded.");
-      await loadSlots(scheduleId);
+      await Promise.all([loadSlots(scheduleId), loadBookings(scheduleId)]);
     } catch (err) {
       setRowErrors((current) => ({ ...current, [slot.id]: err instanceof Error ? err.message : "Unable to record this outcome." }));
-      if (err instanceof ApiError && err.code === "BOOKING_NOT_ACTIVE") await loadSlots(scheduleId);
+      if (err instanceof ApiError && err.code === "BOOKING_NOT_ACTIVE") {
+        await Promise.all([loadSlots(scheduleId), loadBookings(scheduleId)]);
+      }
     } finally {
       setBusySlotId(null);
     }
@@ -380,7 +387,8 @@ export default function SchedulePage() {
         </form>
         {bookingsError && <div className="alert alert-danger" role="alert">{bookingsError}</div>}
         {!bookings && !bookingsError && <p className="text-body-secondary" role="status">Loading bookings…</p>}
-        {bookings?.length === 0 && <p>No bookings match these filters.</p>}
+        {Object.keys(bookingFilterFields).length > 0 && <p role="status">Fix the highlighted filters to load bookings.</p>}
+        {bookings?.length === 0 && Object.keys(bookingFilterFields).length === 0 && <p>No bookings match these filters.</p>}
         {bookings && bookings.length > 0 && <div className="list-group">
           {bookings.map((booking) => <article className="list-group-item" data-testid="schedule-booking" key={booking.id}>
             <div className="d-flex flex-wrap justify-content-between gap-2">

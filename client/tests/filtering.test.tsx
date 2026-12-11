@@ -51,9 +51,13 @@ describe("F-12 filtering UI", () => {
     render(<MemoryRouter><SlotsPage /></MemoryRouter>);
     await screen.findByText("Consultation");
     await user.type(screen.getByLabelText("From"), "2030-12-02");
+    await user.type(screen.getByLabelText("To"), "2030-12-01");
     await user.click(screen.getByRole("button", { name: "Apply" }));
     expect(await screen.findByText("From date must be on or before To date.")).toBeVisible();
-    expect(getSlots).toHaveBeenLastCalledWith({ from: "2030-12-02" });
+    expect(screen.getByText("Fix the highlighted filters to load available times.")).toBeVisible();
+    expect(screen.queryByText("Loading available times…")).not.toBeInTheDocument();
+    expect(screen.queryByText("No times match these filters.")).not.toBeInTheDocument();
+    expect(getSlots).toHaveBeenLastCalledWith({ from: "2030-12-02", to: "2030-12-01" });
   });
 
   it("T-99 filters and displays schedule booking history with cancellation reason", async () => {
@@ -71,5 +75,24 @@ describe("F-12 filtering UI", () => {
     await user.type(screen.getByLabelText("From"), "2030-12-01");
     await user.click(screen.getByRole("button", { name: "Apply" }));
     expect(getBookings).toHaveBeenLastCalledWith(5, { status: "CANCELLED", from: "2030-12-01" });
+  });
+
+  it("T-99 clears the booking loading state and explains invalid date filters", async () => {
+    vi.spyOn(api, "getMySchedules").mockResolvedValue({ schedules: [{ id: 5, name: "Consultation" }] });
+    vi.spyOn(api, "getScheduleSlots").mockResolvedValue({ slots: [] });
+    const getBookings = vi.spyOn(api, "getScheduleBookings")
+      .mockResolvedValueOnce({ bookings: [] })
+      .mockRejectedValueOnce(new api.ApiError(400, { fields: { from: "From date must be on or before To date." } }));
+    const user = userEvent.setup();
+    render(<SchedulePage />);
+    await screen.findByText("No bookings match these filters.");
+    await user.type(screen.getByLabelText("From"), "2030-12-03");
+    await user.type(screen.getByLabelText("To"), "2030-12-01");
+    await user.click(screen.getByRole("button", { name: "Apply" }));
+    expect(await screen.findByText("From date must be on or before To date.")).toBeVisible();
+    expect(screen.getByText("Fix the highlighted filters to load bookings.")).toBeVisible();
+    expect(screen.queryByText("Loading bookings…")).not.toBeInTheDocument();
+    expect(screen.queryByText("No bookings match these filters.")).not.toBeInTheDocument();
+    expect(getBookings).toHaveBeenLastCalledWith(5, { from: "2030-12-03", to: "2030-12-01" });
   });
 });
