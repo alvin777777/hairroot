@@ -71,7 +71,7 @@ const CANDIDATE = "`v0.3.0-rc1` (`8e8ae59`)";
 const FINAL_VERSION = "`v1.0.0` (`63ecd40`)";
 const FINAL_EVIDENCE = "docs/deliverables/final/evidence";
 const FINAL_MANUAL = {
-  "M-01": process.env.FINAL_M01 ?? null, // set once the live read-back on v1.0.0 is captured
+  "M-01": "M-01 on the live `v1.0.0`, 12 Dec 2026: booking 1 (created 22 Nov) read back after the final redeploy (D.5)",
   "M-02": "M-02 on the `v1.0.0` tag: passed (`v1-m02-secrets.txt`)",
 };
 const FINAL_RESULTS = {};

@@ -29,7 +29,7 @@ Complete integrated and verified product release. Semester 1/2026. Group TH-060_
 
 ### A.1 Product completion table
 
-Every feature from the feature inventory (Appendix B) with its final status. Every acceptance test of every feature passed on `v1.0.0` (D.1, C.1); no feature is incomplete or dropped. Status values: *Complete* (contract tests and regression pass on the final release and it is shown live), *Incomplete* (part of the AC is missing; the gap is stated), *Not delivered*.
+Every feature from the feature inventory (Appendix B) with its final status. Every acceptance test of every feature passed on `v1.0.0` (D.1, C.1); no feature is incomplete or dropped. Status values: *Complete* (contract tests and regression pass on the final release, and the feature is shown live in A.2 or checked by its automated end-to-end test), *Incomplete* (part of the AC is missing; the gap is stated), *Not delivered*.
 
 | Feature | Sprint | AC | Final status | Evidence |
 |---|---|---|---|---|
@@ -55,11 +55,84 @@ Every feature from the feature inventory (Appendix B) with its final status. Eve
 
 Method: the same capture as Deliverable 2 B.6 (visible Playwright browser, passwords typed by the tester, banner with URL, Bangkok time and account, app footer *Version*), run against the final release. Each demonstration gives feature/AC IDs, role, starting conditions, steps, expected and actual results.
 
-[PENDING: final live capture. Planned journeys that span all three sprints:
-1. Specialist publishes a weekly series (F-10, F-03); customer filters by specialist and date (F-12) and books (F-04); the booking is read back after reload (persistence).
-2. Customer moves the booking (F-07); specialist cancels another with a reason (F-11); customer sees *Cancelled by the clinic*; history shows each change (F-14).
-3. After the start time, specialist records Completed (F-13); the summary counts and utilisation change (F-15).
-4. Rule rejections: cancel inside 24 hours (422 `CANCELLATION_CLOSED`), outcome before start (422 `BOOKING_NOT_STARTED`), overlapping booking (F-08).]
+Captured on 12 Dec 2026 between 01:13 and 01:22 (Bangkok) against the deployed final release; every screenshot's footer shows *Version 63ecd40*. ไอโว ran `docs/deliverables/final/evidence/live-capture-final.mjs` in a visible Chromium with three separate sessions: S1 (Dr. Somchai), C1 (Anan) and S2 (Dr. Nida). The tester typed each password; the script fills only the email and never reads the password field. Each screenshot has a banner showing the URL, the Bangkok time, the signed-in account and the IDs being demonstrated. The step under test is outlined in red. API results appear in a yellow panel; their status and code are also recorded in `live-capture-log.json`. Tall schedule pages are cropped to the banner, the header, each outlined box and the footer (`live-crop.py`); the originals are kept outside the repository.
+
+**Journey 1: weekly series, filtered booking, persistence (F-10, F-03, F-12, F-04).**
+
+| | |
+|---|---|
+| Role and start | S1 and C1 signed in; no times on Mon 11 Jan 2027 at 15:33 |
+| Steps | S1 adds a 30-minute time at 15:33 that repeats weekly for 2 weeks. C1 filters **Book** to Dr. Somchai Prasert on 2027-01-11, picks 15:33 and books it with the topic *Final live journey 1812*. C1 then reloads the booking. |
+| Expected | *Added 2 of 2 times*. The filter shows only Dr. Somchai on that date. The booking is confirmed and still there after the reload. |
+| Actual | As expected; booking 18 was read back after the reload. |
+
+![F-10 / F-03: S1 adds a weekly series of 2; the first time, Mon 11 Jan 15:33, is outlined](../img/01a-S1-adds-weekly-series.png)
+*F-10 / F-03: S1 adds a weekly series of 2; the first time, Mon 11 Jan 15:33, is outlined*
+
+![F-12 AC-77/78: C1 filters by specialist and date](../img/01b-C1-filters-specialist-date.png)
+*F-12 AC-77/78: C1 filters by specialist and date*
+
+![F-04: booking 18 read back after a reload](../img/01c-C1-booked-after-reload.png)
+*F-04: booking 18 read back after a reload*
+
+**Journey 2: move, clinic cancellation, history (F-07, F-11, F-14).**
+
+| | |
+|---|---|
+| Role and start | Booking 18 is active on Mon 11 Jan 15:33; the series has a free time on Mon 18 Jan 15:33 |
+| Steps | C1 clicks **Change time**, chooses Mon 18 Jan 15:33 and confirms. S1 cancels the booking with the reason *Doctor unavailable (final demo)* and opens **History** in the Bookings section. C1 opens the booking. |
+| Expected | The booking moves to the second week. The clinic cancellation shows its reason to the customer. Both roles see the History: *Booked for*, *Moved from … to …*, *Cancelled by the clinic: reason*. |
+| Actual | As expected for both roles. |
+
+![F-07: C1 moves the booking to the second week](../img/02a-C1-moves-booking.png)
+*F-07: C1 moves the booking to the second week*
+
+![F-11 + F-14: S1 cancels with a reason and reads the History in the Bookings section](../img/02b-S1-cancels-and-reads-history.png)
+*F-11 + F-14: S1 cancels with a reason and reads the History in the Bookings section*
+
+![F-14 AC-83/88: C1 sees Booked, Moved and Cancelled by the clinic with the reason](../img/02c-C1-history-booked-moved-cancelled.png)
+*F-14 AC-83/88: C1 sees Booked, Moved and Cancelled by the clinic with the reason*
+
+**Journey 3: appointment outcome and summary (F-13, F-15).**
+
+| | |
+|---|---|
+| Role and start | S1 added a time starting at 01:22, and C1 booked it at 01:13 |
+| Steps | S1 reads the **Summary**. After 01:22, S1 clicks **Completed** on the booking and confirms. S1 reads the Summary again. C1 opens the booking. |
+| Expected | Completed is recorded. In the summary, Booked goes down by one and Completed goes up by one. Utilisation, (booked + completed + no-show) ÷ slots, does not change. C1 sees *Completed* with no change actions and *Marked completed* in the History. |
+| Actual | Before: slots 100, booked 13, cancelled 2, completed 1, no-show 0, utilisation 14.0%. After: booked 12, completed 2, utilisation 14.0%. C1 saw *Completed* and *Marked completed*. |
+
+![F-15: summary before the outcome](../img/03b-S1-summary-before.png)
+*F-15: summary before the outcome*
+
+![F-13 + F-15 AC-93: Completed recorded; Completed 1 → 2, Booked 13 → 12](../img/03c-S1-completed-summary-after.png)
+*F-13 + F-15 AC-93: Completed recorded; Completed 1 → 2, Booked 13 → 12*
+
+![F-13 AC-76 + F-14: C1 sees Completed and Marked completed](../img/03d-C1-completed-with-history.png)
+*F-13 AC-76 + F-14: C1 sees Completed and Marked completed*
+
+**Rule rejections and backend protection (F-06, F-13, F-08, F-15).** The UI hides these actions, so each request was sent to the API directly from the signed-in page.
+
+| Request | Role | Expected | Actual |
+|---|---|---|---|
+| `POST /api/bookings/:id/cancel` on the booking starting at 01:22 (under 24 hours away) | C1 | 422 `CANCELLATION_CLOSED` (BR-09) | 422 `CANCELLATION_CLOSED` |
+| `POST /api/schedules/1/bookings/:id/outcome` before 01:22 | S1 | 422 `BOOKING_NOT_STARTED` (BR-14) | 422 `BOOKING_NOT_STARTED` |
+| `POST /api/bookings` for Dr. Nida's time at 01:22, while C1 already has a booking with Dr. Somchai then | C1 | 409 `BOOKING_OVERLAP` (BR-11) | 409 `BOOKING_OVERLAP` |
+| `GET /api/schedules/1/summary` for S1's schedule | S2 | 403 `FORBIDDEN` (BR-15) | 403 `FORBIDDEN` |
+
+![F-06: 422 CANCELLATION_CLOSED](../img/04a-C1-cancel-inside-24h-422.png)
+*F-06: 422 CANCELLATION_CLOSED*
+
+![F-13: 422 BOOKING_NOT_STARTED](../img/04b-S1-outcome-before-start-422.png)
+*F-13: 422 BOOKING_NOT_STARTED*
+
+![F-08: 409 BOOKING_OVERLAP](../img/04c-C1-overlap-409.png)
+*F-08: 409 BOOKING_OVERLAP*
+
+![F-15 AC-92: 403 when another specialist reads the summary](../img/04d-S2-summary-other-schedule-403.png)
+*F-15 AC-92: 403 when another specialist reads the summary*
+
+After the overlap check, S2's extra time was removed. The test data made in these journeys is synthetic and stays on the live service.
 
 ### A.3 Access restrictions on every protected endpoint
 
@@ -80,7 +153,7 @@ Backend checks, not hidden UI controls. The table lists each protected endpoint,
 | `GET /api/bookings/:id/history`, `GET /api/schedules/:id/bookings/:id/history` | 401 | 403 | 404 (another customer) / 403 (another specialist) | T-105 |
 | `GET /api/schedules/:id/summary` | 401 | 403 | 403 (another specialist) | T-113 |
 
-Every test ID above is in the test files at `v1.0.0`, and all of them passed in the final run (D.1). Unauthenticated requests to the deployed final release were checked on 12 Dec 2026 00:56: `GET /api/bookings/mine`, `GET /api/schedules/1/summary` and `GET /api/bookings/1/history` each returned 401 `UNAUTHENTICATED` (`docs/deliverables/final/evidence/v1-live-api-health.txt`). [PENDING: one signed-in forbidden request on the live final release (a specialist reading another specialist's schedule summary, 403), from the final live capture.]
+Every test ID above is in the test files at `v1.0.0`, and all of them passed in the final run (D.1). Unauthenticated requests to the deployed final release were checked on 12 Dec 2026 00:56: `GET /api/bookings/mine`, `GET /api/schedules/1/summary` and `GET /api/bookings/1/history` each returned 401 `UNAUTHENTICATED` (`docs/deliverables/final/evidence/v1-live-api-health.txt`). With a signed-in session, S2 reading S1's schedule summary got 403 `FORBIDDEN` on the live final release (A.2, *Rule rejections*).
 
 ## Part B: Engineering process and team evidence
 
@@ -159,7 +232,7 @@ Every baseline FR, BR and NFR from the SRS (Appendix A), generated from `docs/tr
 | NFR | Target (SRS) | Method | Result | Version |
 |---|---|---|---|---|
 | NFR-10 | `GET /api/slots/available` p95 ≤ 500 ms with 1,000 future slots, 100 requests after 10 warm-ups | T-101 `npm run measure:available` (Apple M3, 16 GB, PostgreSQL 16 in Docker) | PASS: 3 runs, p95 31.86, 32.56 and 34.05 ms (`v1-t101.txt`). Earlier review run on `44e0dbf`: filtered 32.5–32.9 ms, unfiltered 34.1–34.5 ms | `v1.0.0` (`63ecd40`) |
-| NFR-06 | Bookings survive restart and redeploy | M-01: read back a booking created before the final deploy | [PENDING] | [PENDING] |
+| NFR-06 | Bookings survive restart and redeploy | M-01: read back a booking created before the final deploy | PASS: booking 1, created 22 Nov 2026, read back signed in on 12 Dec 2026 01:13, after the 12 Dec deploy (D.5) | `v1.0.0` (`63ecd40`) |
 | NFR-07 | No secrets in Git | M-02 search on the release tag | PASS: only `.env.example` files are tracked; `.env` files are ignored; no key or token pattern matches; the only password values are placeholders and CI-only test values (`v1-m02-secrets.txt`) | `v1.0.0` (`63ecd40`) |
 | NFR-08 | Distinct loading, empty and error states on data screens | T-26, T-36, T-98, T-99, T-108, T-114, T-115 | PASS in the final suites (D.1) | `v1.0.0` (`63ecd40`) |
 | NFR-09 | No horizontal page scroll at 375 px on the core journeys | T-116 (Playwright, 375 × 812, long unbroken topic) | PASS: `scrollWidth ≤ innerWidth` on all 7 pages, including booking detail with History and My schedule with Bookings and Summary; S3-D01 fixed (`v1-t116/*.png`) | `v1.0.0` (`63ecd40`) |
@@ -227,7 +300,7 @@ Lab 6 cases UAT-01 to UAT-07 (Sprint 1 scope) were executed by the independent t
 | S3-D01 | Minor (UI) | Long unbroken topic overflows the specialist schedule (NFR-09) | Resolved in R-01 (`7909f1f`, PR #98) | T-116 on `v1.0.0` |
 | S3-D02 | Cosmetic | Booking confirmation notice reappears after reload or move | Open, deferred: not in the R-01 scope; no data or rule is affected | — (D.8) |
 | F12-R01 | Minor (UI) | Filter 400 leaves "Loading…" on screen; Bookings list stale after actions (PR #96 review, 9 Dec) | Resolved in PR #96 (`021affd`); re-reviewed and approved 11 Dec | T-98, T-99, T-84, T-92 on `v1.0.0` |
-| L7-D01 | Data | Lab 7 check slot left on the live service | [PENDING: remove it in the final live capture, or record it as known test data] | — |
+| L7-D01 | Data | Lab 7 check slot 115 (20 Dec 10:00) left on the live service | Resolved: S1 removed it with F-09 on 12 Dec 2026 01:13 (`DELETE /api/schedules/1/slots/115` → 204) | `v1.0.0`; `live-capture-log.json` |
 
 ### D.5 Deployment evidence and post-deployment checks
 
@@ -248,7 +321,7 @@ Post-deploy checks:
 | `/api/health` | 12 Dec 2026 00:56 | ไอโว | 200 `{"status":"ok"}` | same |
 | Footer on Home | 12 Dec 2026 00:56 | ไอโว | *Version 63ecd40* | `v1-live-home-footer.png`, `v1-live-post-deploy.json` |
 | Protected endpoints without a session | 12 Dec 2026 00:56 | ไอโว | 401 `UNAUTHENTICATED` for bookings, history and summary | `v1-live-api-health.txt` |
-| Durable data after the final redeploy (M-01, NFR-06) | [PENDING] | [PENDING] | [PENDING: booking created before the 12 Dec deploy, such as booking 9 (26 Nov) or booking 15 (4 Dec), read back signed in on `v1.0.0`] | [PENDING] |
+| Durable data after the final redeploy (M-01, NFR-06) | 12 Dec 2026 01:13 | ไอโว (C1 session) | Booking 1, created 22 Nov 2026 03:16 (Bangkok), weeks before the 12 Dec deploy, read back with `GET /api/bookings/1` → 200; its History shows the F-14 backfill | `00-C1-persistence-before-deploy.png`, `live-capture-log.json` |
 
 ### D.6 Setup summary
 
@@ -268,12 +341,12 @@ Checked against `README.md` at `v1.0.0`: the database port and test database, th
 
 | DoD item | Evidence | Met? |
 |---|---|---|
-| Required behaviour for every feature | A.1, C.1 | Yes: every FR, BR and NFR passed on `v1.0.0`; NFR-06 by the live read-back in D.5 |
+| Required behaviour for every feature | A.1, A.2, C.1 | Yes: every FR, BR and NFR passed on `v1.0.0`, and the major journeys were shown live (A.2) |
 | Contract before implementation; RED then GREEN | B.2, B.3 | Yes for every feature, with one recorded exception: the F-12 RED was run retrospectively (B.3) |
 | Automated suites pass on the final commit; none disabled | D.1 | Yes: 104 + 57 + 16, 0 failed, 0 skipped |
 | Teammate review on every implementation PR; staging integration | B.1, B.2 | Yes: #96 reviewed by ไอโว; #98, #99, #100 reviewed by ทิฐินันท์; all merged to `sprint-3-staging`, then released by #101 (reviewed by ไอโว) |
 | Independent acceptance of affected journeys | D.3 | [PENDING] |
-| Deployed from `main`; post-deploy checks; durable data | D.5 | Yes: deploy run 48839075026 and the post-deploy checks; durable data [PENDING: live read-back] |
+| Deployed from `main`; post-deploy checks; durable data | D.5 | Yes: deploy run 48839075026, the post-deploy checks, and booking 1 (22 Nov) read back on `v1.0.0` |
 | Documents and setup current at the release | Appendices, D.6 | Yes: appendices built from the tag; D.6 checked against the README |
 
 ### D.8 Known limitations and technical debt

@@ -1,0 +1,182 @@
+[
+  {
+    "file": "00-C1-persistence-before-deploy.png",
+    "time": "12 Dec 2026, 01:13:50 (Bangkok)",
+    "iso": "2026-12-11T18:13:50.304Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/1",
+    "who": "C1 (Anan)",
+    "label": "NFR-06 / M-01 persistence on v1.0.0",
+    "footer": "Version 63ecd40",
+    "bookingId": 1,
+    "createdAt": "2026-11-21T20:16:33.616Z"
+  },
+  {
+    "file": "00b-S1-removes-lab7-slot-115.png",
+    "time": "12 Dec 2026, 01:13:51 (Bangkok)",
+    "iso": "2026-12-11T18:13:51.008Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "L7-D01 resolved: slot 115 removed",
+    "footer": "Version 63ecd40",
+    "status": 204
+  },
+  {
+    "file": "01a-S1-adds-weekly-series.png",
+    "time": "12 Dec 2026, 01:13:53 (Bangkok)",
+    "iso": "2026-12-11T18:13:53.114Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "F-10 / F-03: weekly series of 2 at 15:33 from Mon 11 Jan",
+    "footer": "Version 63ecd40"
+  },
+  {
+    "file": "01b-C1-filters-specialist-date.png",
+    "time": "12 Dec 2026, 01:13:53 (Bangkok)",
+    "iso": "2026-12-11T18:13:53.976Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/slots",
+    "who": "C1 (Anan)",
+    "label": "F-12 AC-77/78: filtered to Dr. Somchai on 2027-01-11",
+    "footer": "Version 63ecd40"
+  },
+  {
+    "file": "01c-C1-booked-after-reload.png",
+    "time": "12 Dec 2026, 01:13:54 (Bangkok)",
+    "iso": "2026-12-11T18:13:54.547Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/18",
+    "who": "C1 (Anan)",
+    "label": "F-04: booking 18 read back after reload",
+    "footer": "Version 63ecd40",
+    "bookingId": 18
+  },
+  {
+    "file": "02a-C1-moves-booking.png",
+    "time": "12 Dec 2026, 01:13:55 (Bangkok)",
+    "iso": "2026-12-11T18:13:55.243Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/18",
+    "who": "C1 (Anan)",
+    "label": "F-07: moved to the second week, Mon 18 Jan 15:33",
+    "footer": "Version 63ecd40"
+  },
+  {
+    "file": "02b-S1-cancels-and-reads-history.png",
+    "time": "12 Dec 2026, 01:13:56 (Bangkok)",
+    "iso": "2026-12-11T18:13:56.101Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "F-11 + F-14: clinic cancellation with reason; History in the Bookings section",
+    "footer": "Version 63ecd40"
+  },
+  {
+    "file": "02c-C1-history-booked-moved-cancelled.png",
+    "time": "12 Dec 2026, 01:13:56 (Bangkok)",
+    "iso": "2026-12-11T18:13:56.757Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/18",
+    "who": "C1 (Anan)",
+    "label": "F-14 AC-83/88: Booked, Moved, Cancelled by the clinic: reason",
+    "footer": "Version 63ecd40"
+  },
+  {
+    "file": "04a-C1-cancel-inside-24h-422.png",
+    "time": "12 Dec 2026, 01:13:57 (Bangkok)",
+    "iso": "2026-12-11T18:13:57.171Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/17",
+    "who": "C1 (Anan)",
+    "label": "F-06: 422 CANCELLATION_CLOSED",
+    "footer": "Version 63ecd40",
+    "status": 422,
+    "code": "CANCELLATION_CLOSED"
+  },
+  {
+    "file": "04b-S1-outcome-before-start-422.png",
+    "time": "12 Dec 2026, 01:13:57 (Bangkok)",
+    "iso": "2026-12-11T18:13:57.668Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "F-13: 422 BOOKING_NOT_STARTED",
+    "footer": "Version 63ecd40",
+    "status": 422,
+    "code": "BOOKING_NOT_STARTED"
+  },
+  {
+    "file": "04c-C1-overlap-409.png",
+    "time": "12 Dec 2026, 01:13:58 (Bangkok)",
+    "iso": "2026-12-11T18:13:58.364Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings",
+    "who": "C1 (Anan)",
+    "label": "F-08: 409 BOOKING_OVERLAP",
+    "footer": "Version 63ecd40",
+    "status": 409,
+    "code": "BOOKING_OVERLAP"
+  },
+  {
+    "file": "04d-S2-summary-other-schedule-403.png",
+    "time": "12 Dec 2026, 01:13:58 (Bangkok)",
+    "iso": "2026-12-11T18:13:58.748Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S2 (Dr. Nida)",
+    "label": "F-15 AC-92: 403 for another specialist",
+    "footer": "Version 63ecd40",
+    "status": 403,
+    "code": "FORBIDDEN"
+  },
+  {
+    "file": "03b-S1-summary-before.png",
+    "time": "12 Dec 2026, 01:13:59 (Bangkok)",
+    "iso": "2026-12-11T18:13:59.217Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "F-15: summary before the outcome",
+    "footer": "Version 63ecd40",
+    "summary": {
+      "scheduleId": 1,
+      "from": null,
+      "to": null,
+      "slots": 100,
+      "booked": 13,
+      "cancelled": 2,
+      "completed": 1,
+      "noShow": 0,
+      "utilisation": 0.14
+    }
+  },
+  {
+    "file": "03c-S1-completed-summary-after.png",
+    "time": "12 Dec 2026, 01:22:27 (Bangkok)",
+    "iso": "2026-12-11T18:22:27.427Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+    "who": "S1 (Dr. Somchai)",
+    "label": "F-13 + F-15 AC-93: Completed recorded; completed 1 → 2",
+    "footer": "Version 63ecd40",
+    "before": {
+      "scheduleId": 1,
+      "from": null,
+      "to": null,
+      "slots": 100,
+      "booked": 13,
+      "cancelled": 2,
+      "completed": 1,
+      "noShow": 0,
+      "utilisation": 0.14
+    },
+    "after": {
+      "scheduleId": 1,
+      "from": null,
+      "to": null,
+      "slots": 100,
+      "booked": 12,
+      "cancelled": 2,
+      "completed": 2,
+      "noShow": 0,
+      "utilisation": 0.14
+    }
+  },
+  {
+    "file": "03d-C1-completed-with-history.png",
+    "time": "12 Dec 2026, 01:22:28 (Bangkok)",
+    "iso": "2026-12-11T18:22:28.644Z",
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/17",
+    "who": "C1 (Anan)",
+    "label": "F-13 AC-76 + F-14: Completed, History shows Marked completed",
+    "footer": "Version 63ecd40"
+  }
+]
