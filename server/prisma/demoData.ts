@@ -36,6 +36,7 @@ const HOUR = 60 * 60 * 1000;
 
 export async function seedDemo(prisma: PrismaClient, options: SeedOptions, now = new Date()): Promise<void> {
   if (options.reset) {
+    await prisma.bookingEvent.deleteMany();
     await prisma.booking.deleteMany();
     await prisma.schedule.deleteMany();
     await prisma.session.deleteMany();

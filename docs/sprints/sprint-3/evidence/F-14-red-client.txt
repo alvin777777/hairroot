@@ -1,0 +1,81 @@
+
+ RUN  v2.1.9 <repo>/client
+
+ × tests/booking-history.test.tsx > T-108 booking history UI (AC-88) > customer detail shows every event as a sentence, oldest first, with its Bangkok time
+   → getBookingHistory does not exist
+ × tests/booking-history.test.tsx > T-108 booking history UI (AC-88) > customer detail History: loading
+   → getBookingHistory does not exist
+ × tests/booking-history.test.tsx > T-108 booking history UI (AC-88) > customer detail History: empty
+   → getBookingHistory does not exist
+ × tests/booking-history.test.tsx > T-108 booking history UI (AC-88) > customer detail History: error
+   → getBookingHistory does not exist
+ × tests/booking-history.test.tsx > T-108 booking history UI (AC-88) > specialist Bookings row opens the same history inline, worded for the clinic
+   → getScheduleBookingHistory does not exist
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/booking-history.test.tsx > T-108 booking history UI (AC-88) > customer detail shows every event as a sentence, oldest first, with its Bangkok time
+Error: getBookingHistory does not exist
+ ❯ tests/booking-history.test.tsx:40:24
+     38| describe("T-108 booking history UI (AC-88)", () => {
+     39|   it("customer detail shows every event as a sentence, oldest first, w…
+     40|     const history = vi.spyOn(api, "getBookingHistory").mockResolvedVal…
+       |                        ^
+     41|     renderDetail();
+     42|     const list = await screen.findByRole("list", { name: "History" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/booking-history.test.tsx > T-108 booking history UI (AC-88) > customer detail History: loading
+Error: getBookingHistory does not exist
+ ❯ tests/booking-history.test.tsx:58:8
+     56| 
+     57|   it("customer detail History: loading", async () => {
+     58|     vi.spyOn(api, "getBookingHistory").mockImplementation(pending);
+       |        ^
+     59|     renderDetail();
+     60|     const section = await screen.findByRole("region", { name: "History…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/booking-history.test.tsx > T-108 booking history UI (AC-88) > customer detail History: empty
+Error: getBookingHistory does not exist
+ ❯ tests/booking-history.test.tsx:65:8
+     63| 
+     64|   it("customer detail History: empty", async () => {
+     65|     vi.spyOn(api, "getBookingHistory").mockResolvedValue({ events: [] …
+       |        ^
+     66|     renderDetail();
+     67|     const section = await screen.findByRole("region", { name: "History…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/booking-history.test.tsx > T-108 booking history UI (AC-88) > customer detail History: error
+Error: getBookingHistory does not exist
+ ❯ tests/booking-history.test.tsx:72:8
+     70| 
+     71|   it("customer detail History: error", async () => {
+     72|     vi.spyOn(api, "getBookingHistory").mockImplementation(failing);
+       |        ^
+     73|     renderDetail();
+     74|     const section = await screen.findByRole("region", { name: "History…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/booking-history.test.tsx > T-108 booking history UI (AC-88) > specialist Bookings row opens the same history inline, worded for the clinic
+Error: getScheduleBookingHistory does not exist
+ ❯ tests/booking-history.test.tsx:86:24
+     84|       slot: { id: 11, ...second }, cancelledBy: "CUSTOMER", cancelReas…
+     85|     }] });
+     86|     const history = vi.spyOn(api, "getScheduleBookingHistory")
+       |                        ^
+     87|       .mockImplementationOnce(failing)
+     88|       .mockResolvedValue({ events: [allEvents[0], allEvents[2]] });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  23:59:43
+   Duration  1.12s (transform 97ms, setup 73ms, collect 207ms, tests 7ms, environment 393ms, prepare 105ms)
+

@@ -1,0 +1,13 @@
+
+> hairroot-client@0.1.0 build
+> tsc && vite build
+
+vite v6.4.5 building for production...
+transforming...
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:  0.27 kB
+dist/assets/index-BL5QWnkG.css  231.14 kB │ gzip: 30.69 kB
+dist/assets/index-F6uw_bv_.js   206.64 kB │ gzip: 64.58 kB
+✓ built in 1.85s

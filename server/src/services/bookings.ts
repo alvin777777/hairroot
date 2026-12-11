@@ -1,6 +1,8 @@
 import { Prisma } from "@prisma/client";
 import { getPrisma } from "../prisma.js";
 import { HttpError, notFound, validation } from "./httpError.js";
+import type { DateFilter } from "./filters.js";
+import { addBookingEvent } from "./history.js";
 
 const slotView = { include: { schedule: { include: { specialist: true } } } } as const;
 const overlapMessage = "You already have a booking at this time.";
@@ -54,11 +56,36 @@ function containsEmoji(topic: string) {
 }
 
 // BR-02 and BR-06: future slots with no active booking. Nothing about any booking is selected.
-export async function listAvailableSlots(now = new Date()) {
+export async function listAvailableSlots(filters: DateFilter & { specialistId?: number } = {}, now = new Date()) {
   return getPrisma().slot.findMany({
     ...slotView,
-    where: { removedAt: null, startAt: { gt: now }, bookings: { none: { status: "ACTIVE" } } },
+    where: {
+      removedAt: null,
+      startAt: { gt: now, ...(filters.from ? { gte: filters.from } : {}), ...(filters.toExclusive ? { lt: filters.toExclusive } : {}) },
+      ...(filters.specialistId ? { schedule: { specialistId: filters.specialistId } } : {}),
+      bookings: { none: { status: "ACTIVE" } },
+    },
     orderBy: { startAt: "asc" },
+  });
+}
+
+export async function listScheduleBookings(scheduleId: number, filters: DateFilter & { status?: import("./filters.js").BookingFilterStatus } = {}) {
+  return getPrisma().booking.findMany({
+    where: {
+      slot: {
+        scheduleId,
+        startAt: {
+          ...(filters.from ? { gte: filters.from } : {}),
+          ...(filters.toExclusive ? { lt: filters.toExclusive } : {}),
+        },
+      },
+      ...(filters.status ? { status: filters.status } : {}),
+    },
+    include: {
+      customer: { select: { id: true, name: true } },
+      slot: { include: { schedule: { include: { specialist: true } } } },
+    },
+    orderBy: { slot: { startAt: "asc" } },
   });
 }
 
@@ -104,7 +131,9 @@ export async function createBooking(customerId: number, slotId: number, topic: s
         throw new HttpError(422, "SLOT_NOT_BOOKABLE", "This time has already started and can no longer be booked.");
       }
       await ensureNoCustomerOverlap(tx, customerId, slot.startAt, slot.endAt);
-      return tx.booking.create({ data: { customerId, slotId, topic }, include: { slot: slotView } });
+      const booking = await tx.booking.create({ data: { customerId, slotId, topic }, include: { slot: slotView } });
+      await addBookingEvent(tx, booking.id, "CREATED", "CUSTOMER", { at: booking.createdAt, to: slot });
+      return booking;
     });
   } catch (err) {
     // The partial unique index still protects the slot from other customers' writes.
@@ -157,6 +186,7 @@ export async function rescheduleOwnedBooking(id: number, customerId: number, tar
       if (changed.count !== 1) {
         throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
       }
+      await addBookingEvent(tx, id, "RESCHEDULED", "CUSTOMER", { at: checkedAt, from: booking.slot, to: target });
       return tx.booking.findUniqueOrThrow({ where: { id }, include: { slot: slotView } });
     });
   } catch (err) {
@@ -168,7 +198,6 @@ export async function rescheduleOwnedBooking(id: number, customerId: number, tar
 }
 
 export async function cancelOwnedBooking(id: number, customerId: number, now = new Date()) {
-  const prisma = getPrisma();
   const booking = await getOwnedBooking(id, customerId);
   if (!booking) throw notFound("Booking");
   if (booking.status !== "ACTIVE") {
@@ -179,14 +208,17 @@ export async function cancelOwnedBooking(id: number, customerId: number, now = n
   }
 
   // Match the slot read for the cutoff too, so a concurrent move cannot be cancelled using stale slot data.
-  const changed = await prisma.booking.updateMany({
-    where: { id, customerId, status: "ACTIVE", slotId: booking.slotId },
-    data: { status: "CANCELLED", cancelledBy: "CUSTOMER", cancelledAt: now },
+  return getPrisma().$transaction(async (tx) => {
+    const changed = await tx.booking.updateMany({
+      where: { id, customerId, status: "ACTIVE", slotId: booking.slotId },
+      data: { status: "CANCELLED", cancelledBy: "CUSTOMER", cancelledAt: now },
+    });
+    if (changed.count !== 1) {
+      throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
+    }
+    await addBookingEvent(tx, id, "CANCELLED", "CUSTOMER", { at: now });
+    return tx.booking.findUniqueOrThrow({ where: { id }, include: { slot: slotView } });
   });
-  if (changed.count !== 1) {
-    throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
-  }
-  return prisma.booking.findUniqueOrThrow({ where: { id }, include: { slot: slotView } });
 }
 
 export async function cancelBySpecialist(scheduleId: number, bookingId: number, rawReason: unknown, now = new Date()) {
@@ -200,12 +232,15 @@ export async function cancelBySpecialist(scheduleId: number, bookingId: number, 
     throw new HttpError(422, "BOOKING_STARTED", "This booking has already started.");
   }
   const reason = parseCancellationReason(rawReason);
-  const changed = await prisma.booking.updateMany({
-    where: { id: bookingId, status: "ACTIVE", slotId: booking.slotId },
-    data: { status: "CANCELLED", cancelledBy: "STAFF", cancelledAt: now, cancelReason: reason },
+  return prisma.$transaction(async (tx) => {
+    const changed = await tx.booking.updateMany({
+      where: { id: bookingId, status: "ACTIVE", slotId: booking.slotId },
+      data: { status: "CANCELLED", cancelledBy: "STAFF", cancelledAt: now, cancelReason: reason },
+    });
+    if (changed.count !== 1) {
+      throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
+    }
+    await addBookingEvent(tx, bookingId, "CANCELLED", "STAFF", { at: now, reason });
+    return tx.booking.findUniqueOrThrow({ where: { id: bookingId } });
   });
-  if (changed.count !== 1) {
-    throw new HttpError(409, "BOOKING_NOT_ACTIVE", "This booking is no longer active.");
-  }
-  return prisma.booking.findUniqueOrThrow({ where: { id: bookingId } });
 }
