@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { ApiError, BookingFilters, BookingStatus, Schedule, ScheduleBooking, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, cancelStaffBooking, createSlot, createSlotSeries, dayKey, formatDay, formatRange, formatTime, getMySchedules, getScheduleBookingHistory, getScheduleBookings, getScheduleSlots, groupByDay, recordBookingOutcome, removeSlot, updateSlot } from "../api.js";
+import { ApiError, BookingFilters, BookingStatus, Schedule, ScheduleBooking, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, cancelStaffBooking, createSlot, createSlotSeries, dayKey, formatDay, formatRange, formatTime, getMySchedules, ScheduleSummary, getScheduleBookingHistory, getScheduleBookings, getScheduleSlots, getScheduleSummary, groupByDay, recordBookingOutcome, removeSlot, updateSlot } from "../api.js";
 
 import BookingHistory from "../components/BookingHistory.js";
 
@@ -39,6 +39,8 @@ export default function SchedulePage() {
   const [bookingFilters, setBookingFilters] = useState<BookingFilters>({});
   const [bookingFilterFields, setBookingFilterFields] = useState<Record<string, string>>({});
   const [historyBookingId, setHistoryBookingId] = useState<number | null>(null);
+  const [summary, setSummary] = useState<ScheduleSummary | null>(null);
+  const [summaryError, setSummaryError] = useState<string | null>(null);
 
   useEffect(() => {
     getMySchedules()
@@ -70,7 +72,24 @@ export default function SchedulePage() {
     if (scheduleId !== null) void loadBookings(scheduleId);
   }, [scheduleId, loadBookings]);
 
+  // F-15: the Summary uses the Bookings date range (inclusive Bangkok days, as in F-12).
+  const summaryRange = { ...(bookingFilters.from ? { from: bookingFilters.from } : {}), ...(bookingFilters.to ? { to: bookingFilters.to } : {}) };
+  const summaryRangeKey = JSON.stringify(summaryRange);
+  const loadSummary = useCallback((id: number) => {
+    setSummary(null);
+    setSummaryError(null);
+    return getScheduleSummary(id, JSON.parse(summaryRangeKey))
+      .then((response) => setSummary(response.summary))
+      .catch((err: Error) => setSummaryError(err instanceof ApiError && Object.keys(err.fields).length ? "Fix the highlighted filters to load the summary." : err.message));
+  }, [summaryRangeKey]);
+
+  useEffect(() => {
+    if (scheduleId !== null) void loadSummary(scheduleId);
+  }, [scheduleId, loadSummary]);
+
+  // Every action on the page that changes slots or bookings reloads the slots, so the summary refreshes with them.
   function loadSlots(id: number) {
+    if (slots !== null) void loadSummary(id);
     setSlots(null);
     setSlotsError(null);
     return getScheduleSlots(id)
@@ -359,6 +378,25 @@ export default function SchedulePage() {
           </div>
         </section>
       ))}
+
+      <section className="card mt-5" aria-label="Summary">
+        <div className="card-body">
+          <h2 className="h5">Summary</h2>
+          <p className="small text-body-secondary mb-2">
+            {summaryRange.from || summaryRange.to ? `Dates from the Bookings filter: ${summaryRange.from ?? "start"} to ${summaryRange.to ?? "end"}` : "All dates. Use the Bookings filter below to choose a date range."}
+          </p>
+          {summaryError && <div className="alert alert-danger mb-0" role="alert">{summaryError}</div>}
+          {!summary && !summaryError && <p className="text-body-secondary mb-0" role="status">Loading summary…</p>}
+          {summary && <dl className="row mb-0">
+            <dt className="col-6 col-sm-4">Slots</dt><dd className="col-6 col-sm-2">{summary.slots}</dd>
+            <dt className="col-6 col-sm-4">Booked</dt><dd className="col-6 col-sm-2">{summary.booked}</dd>
+            <dt className="col-6 col-sm-4">Cancelled</dt><dd className="col-6 col-sm-2">{summary.cancelled}</dd>
+            <dt className="col-6 col-sm-4">Completed</dt><dd className="col-6 col-sm-2">{summary.completed}</dd>
+            <dt className="col-6 col-sm-4">No-show</dt><dd className="col-6 col-sm-2">{summary.noShow}</dd>
+            <dt className="col-6 col-sm-4">Utilisation</dt><dd className="col-6 col-sm-2">{summary.utilisation === null ? "No slots in this period" : `${(summary.utilisation * 100).toFixed(1)}%`}</dd>
+          </dl>}
+        </div>
+      </section>
 
       <section className="mt-5" aria-labelledby="schedule-bookings-heading">
         <h2 className="h5" id="schedule-bookings-heading">Bookings</h2>

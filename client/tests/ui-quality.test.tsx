@@ -9,6 +9,8 @@ import SchedulePage from "../src/pages/SchedulePage.js";
 const pending = () => new Promise<never>(() => {});
 const failing = () => Promise.reject(new Error("Server unavailable"));
 beforeEach(() => { vi.spyOn(api, "getBookingHistory").mockResolvedValue({ events: [] }); });
+// F-15: My schedule also loads the Summary; these tests are about other behaviour.
+beforeEach(() => { vi.spyOn(api, "getScheduleSummary").mockResolvedValue({ summary: { scheduleId: 5, from: null, to: null, slots: 0, booked: 0, cancelled: 0, completed: 0, noShow: 0, utilisation: null } }); });
 afterEach(() => vi.restoreAllMocks());
 
 const active: api.Booking = {

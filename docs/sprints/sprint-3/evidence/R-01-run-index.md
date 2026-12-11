@@ -55,3 +55,7 @@ AC-95 also lists "booking detail with history" and "My schedule with … Summary
 ## Update with F-14 (branch `feat/f14-booking-history`)
 
 T-116 now checks the booking detail page with **History** shown, at 375 px. Screenshot: `R-01-screens/05-booking-detail-with-history.png`. The full E2E run passed 16/16; the log is `F-14-green-e2e.txt`. The step for "My schedule … Summary" is still waiting on F-15.
+
+## Update with F-15 (branch `feat/f15-appointment-summary`)
+
+T-116 now also checks My schedule with Bookings and **Summary** at 375 px. RED: `F-15-red-e2e-t116.txt`. GREEN: full E2E 16/16 in `F-15-green-e2e.txt`. Screenshot: `R-01-screens/07-my-schedule-bookings-summary.png`. **AC-95 is now fully covered.** It still has to be re-run on the release candidate.
