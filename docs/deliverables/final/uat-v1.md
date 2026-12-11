@@ -1,0 +1,64 @@
+# HairRoot v1.0.0: independent UAT re-test pack
+
+Version 1.0, 12 Dec 2026. Prepared by the HairRoot Product Team for an independent tester, who must not be a member of the team.
+
+## 1. Handoff
+
+| Item | Value |
+|---|---|
+| Release under test | Tag `v1.0.0`, commit `63ecd40`. The footer of every page shows *Version 63ecd40*. |
+| URL | https://hairroot-368003298307.asia-southeast1.run.app/. Sign in at `/login`. `<URL>` in the cases means this address. |
+| Browser | A current desktop Chrome, Edge, Firefox or Safari. |
+| Time zone | All times are in Asia/Bangkok. |
+| Accounts | S1 `specialist.somchai@hairroot.test`, S2 `specialist.nida@hairroot.test`, C1 `customer.anan@hairroot.test`, C2 `customer.mali@hairroot.test`. Passwords are given privately and never written here. |
+| Data | Everything is synthetic, and the live database keeps what you create. Each case creates its own times: pick a date 10–30 days ahead and a start minute unique to you, such as 16:07. Never enter real personal data. |
+
+### What changed since the Lab 6 test (scope of this re-test)
+
+Lab 6 accepted Sprint 1 only. Since then, these journeys have changed or are new:
+- cancellation (24-hour cutoff);
+- rescheduling;
+- overlap protection;
+- editing, removing and repeating times;
+- clinic cancellation with a reason;
+- appointment outcomes;
+- filtering;
+- booking history;
+- the schedule summary;
+- the public Home page.
+
+UAT-01 is re-run because the booking flow now includes filters and history.
+
+### How to record a result
+
+For each case, fill in the result table at the end: date and time, account label, actual result, PASS or FAIL, and your name and team. For a FAIL, add a screenshot and open a GitHub Issue labelled `uat`, or send it through the agreed channel.
+
+## 2. Cases
+
+| Case | Journey | Roles | Steps | Expected result |
+|---|---|---|---|---|
+| UAT-01 (re-run) | Add a time, book it, read it back | S1, C1 | As S1, open **My schedule** and add a 30-minute time on date D at T. Sign out. As C1, open **Book**, choose *Hair transplant consultation* with Dr. Somchai, D and T, enter the topic `UAT final booking`, and confirm. Open **My bookings**, then the booking. Reload the page. | The booking is confirmed. It appears in My bookings and on the detail page after the reload. History shows *Booked for D, T…* |
+| UAT-08 | Filter, then book (F-12) | C1 | On **Book**, choose Specialist *Dr. Somchai Prasert*, set From and To to D, and click **Apply**. Then set From to the day after To and click **Apply**. | The first apply shows only Dr. Somchai's times on D. The second shows *From date must be on or before To date.* under the field. The page does not stay on "Loading…" |
+| UAT-09 | Move a booking (F-07) | S1, C1 | As S1, add two times on D at T and T + 1 hour. As C1, book T. On the booking, click **Change time**, choose T + 1 hour and confirm. | The booking now shows T + 1 hour. In S1's schedule, T is *Available* again. History shows *Moved from … to …* |
+| UAT-10 | Cancel and the 24-hour rule (F-06) | S1, C1 | Cancel the UAT-09 booking as C1. Then, as S1, add a time starting in about 2 hours, book it as C1, and open it. | The first booking is cancelled and History shows *Cancelled by you*. For the booking 2 hours away, **Cancel booking** and **Change time** are not offered. |
+| UAT-11 | Clinic cancellation with a reason (F-11, F-14) | S1, C1 | As C1, book a new time on D. As S1, click **Cancel booking** on it, enter the reason `Doctor unavailable`, and confirm. As C1, open the booking. | C1 sees *Cancelled by the clinic* and the reason. History shows *Booked for …* and *Cancelled by the clinic: Doctor unavailable*. As S1, the **History** button in the Bookings section shows the same events. |
+| UAT-12 | Overlap protection (F-08) | S1, S2, C1 | As S1 and as S2, each add a time on D at the same start T2. As C1, book S1's T2, then try to book S2's T2. | The second booking is refused with *You already have a booking at this time…* |
+| UAT-13 | Outcome and summary (F-13, F-15) | S1, C1 | As S1, add a time starting in about 5 minutes; book it as C1. As S1, note the **Summary** figures. After the start time, click **Completed** on it and confirm. | Before the start, no outcome buttons are shown. After **Completed**, the slot shows *Completed* and the Summary's Completed count goes up by 1. C1 sees *Completed* with no change actions, and History shows *Marked completed*. |
+| UAT-14 | Access restriction (BR-05, BR-15) | S2 | Sign in as S2 and open **My schedule**. | Only Dr. Nida's own service is listed. No booking, summary or history from Dr. Somchai's schedules appears. |
+| UAT-15 | Phone width (NFR-09) | C1, S1 | In the browser's device toolbar, set the width to 375 px and open Book, My bookings, a booking detail, and My schedule. | No page scrolls sideways. Long text wraps. |
+
+## 3. Results (filled in by the independent tester)
+
+Tester name and team: ____________________ Independent of the HairRoot team: yes / no
+
+| Case | Date and time | Account | Actual result | PASS / FAIL | Issue or screenshot |
+|---|---|---|---|---|---|
+| UAT-01 | | | | | |
+| UAT-08 | | | | | |
+| UAT-09 | | | | | |
+| UAT-10 | | | | | |
+| UAT-11 | | | | | |
+| UAT-12 | | | | | |
+| UAT-13 | | | | | |
+| UAT-14 | | | | | |
+| UAT-15 | | | | | |
