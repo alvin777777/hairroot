@@ -1,0 +1,131 @@
+
+ RUN  v2.1.9 <repo>/server
+
+ × tests/booking-history.api.test.ts > F-14 booking history > T-102 every change writes exactly one event with type, actor, times and reason (AC-83)
+   → expected 404 to be 200 // Object.is equality
+ × tests/booking-history.api.test.ts > F-14 booking history > T-103 rejected changes add no event (AC-84)
+   → Cannot read properties of undefined (reading 'count')
+ × tests/booking-history.api.test.ts > F-14 booking history > T-104 a failed event insert rolls back the cancellation (AC-84)
+   → 
+Invalid `prisma.$executeRawUnsafe()` invocation:
+
+
+Raw query failed. Code: `42P01`. Message: `relation "BookingEvent" does not exist`
+ × tests/booking-history.api.test.ts > F-14 booking history > T-105 owner and assigned specialist read in order; others are refused; no names or IDs (AC-85)
+   → expected 404 to be 200 // Object.is equality
+ × tests/booking-history.api.test.ts > F-14 booking history > T-107 history keeps the original times after the slot is removed (AC-87)
+   → expected 404 to be 200 // Object.is equality
+ × tests/booking-history-migration.test.ts > T-106 F-14 migration backfill > adds one CREATED per booking and one CANCELLED per cancelled booking (AC-86)
+   → expected [ '20261107000000_auth', …(9) ] to include '20261211000000_booking_history'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/booking-history-migration.test.ts > T-106 F-14 migration backfill > adds one CREATED per booking and one CANCELLED per cancelled booking (AC-86)
+AssertionError: expected [ '20261107000000_auth', …(9) ] to include '20261211000000_booking_history'
+ ❯ tests/booking-history-migration.test.ts:37:17
+     35|   it("adds one CREATED per booking and one CANCELLED per cancelled boo…
+     36|     const all = readdirSync(join(prismaDir, "migrations")).filter((nam…
+     37|     expect(all).toContain(F14_MIGRATION);
+       |                 ^
+     38|     await db.$executeRawUnsafe(`DROP SCHEMA IF EXISTS "${SCHEMA}" CASC…
+     39|     deploy(all.filter((name) => name < F14_MIGRATION));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/booking-history.api.test.ts > F-14 booking history > T-102 every change writes exactly one event with type, actor, times and reason (AC-83)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/booking-history.api.test.ts:59:29
+     57| 
+     58|     const historyA = await customerHistory(a);
+     59|     expect(historyA.status).toBe(200);
+       |                             ^
+     60|     expect(historyA.body.events).toHaveLength(3);
+     61|     expect(historyA.body.events[0]).toMatchObject({ type: "CREATED", a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/booking-history.api.test.ts > F-14 booking history > T-103 rejected changes add no event (AC-84)
+TypeError: Cannot read properties of undefined (reading 'count')
+ ❯ eventCount tests/booking-history.api.test.ts:46:40
+     44|   const staffHistory = (id: number | string, cookie = s1, schedule = s…
+     45|     api().get(`/api/schedules/${schedule}/bookings/${id}/history`).set…
+     46|   const eventCount = () => getPrisma().bookingEvent.count();
+       |                                        ^
+     47|   const iso = (date: Date) => date.toISOString();
+     48| 
+ ❯ tests/booking-history.api.test.ts:100:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/booking-history.api.test.ts > F-14 booking history > T-104 a failed event insert rolls back the cancellation (AC-84)
+PrismaClientKnownRequestError: 
+Invalid `prisma.$executeRawUnsafe()` invocation:
+
+
+Raw query failed. Code: `42P01`. Message: `relation "BookingEvent" does not exist`
+ ❯ $n.handleRequestError node_modules/@prisma/client/runtime/library.js:121:7315
+ ❯ $n.handleAndLogRequestError node_modules/@prisma/client/runtime/library.js:121:6623
+ ❯ $n.request node_modules/@prisma/client/runtime/library.js:121:6307
+ ❯ l node_modules/@prisma/client/runtime/library.js:130:9633
+ ❯ tests/booking-history.api.test.ts:116:5
+    114|     const prisma = getPrisma();
+    115|     await prisma.$executeRawUnsafe(`CREATE OR REPLACE FUNCTION t104_fa…
+    116|     await prisma.$executeRawUnsafe(`CREATE TRIGGER t104_fail_event BEF…
+       |     ^
+    117|     try {
+    118|       const res = await api().post(`/api/bookings/${id}/cancel`).set("…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'P2010', clientVersion: '5.22.0', meta: { code: '42P01', message: 'relation "BookingEvent" does not exist' }, batchRequestIdx: undefined }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/booking-history.api.test.ts > F-14 booking history > T-105 owner and assigned specialist read in order; others are refused; no names or IDs (AC-85)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/booking-history.api.test.ts:136:26
+    134| 
+    135|     const owner = await customerHistory(id);
+    136|     expect(owner.status).toBe(200);
+       |                          ^
+    137|     expect(owner.body.events.map((e: Event) => e.type)).toEqual(["CREA…
+    138|     expect((await customerHistory(id, c2)).status).toBe(404);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/booking-history.api.test.ts > F-14 booking history > T-107 history keeps the original times after the slot is removed (AC-87)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/booking-history.api.test.ts:168:24
+    166| 
+    167|     const res = await customerHistory(id);
+    168|     expect(res.status).toBe(200);
+       |                        ^
+    169|     expect(res.body.events[0].to).toEqual({ startAt: iso(slot.startAt)…
+    170|     expect(res.body.events[1]).toMatchObject({ type: "CANCELLED", acto…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  2 failed (2)
+      Tests  6 failed (6)
+   Start at  23:59:40
+   Duration  2.31s (transform 96ms, setup 0ms, collect 279ms, tests 728ms, environment 0ms, prepare 87ms)
+
