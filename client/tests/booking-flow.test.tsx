@@ -11,6 +11,7 @@ const slot = (id: number, startAt: string, scheduleName: string, specialistName:
   endAt: new Date(new Date(startAt).getTime() + 30 * 60_000).toISOString(),
   scheduleName,
   specialistName,
+  specialistId: id,
 });
 
 // 09:00 and 10:00 on 1 Dec, 09:00 on 2 Dec, in Asia/Bangkok.
@@ -26,6 +27,7 @@ afterEach(() => vi.restoreAllMocks());
 describe("T-27 guided booking flow (AC-27)", () => {
   it("offers only matching days and times, then books the chosen slot", async () => {
     vi.spyOn(api, "getAvailableSlots").mockResolvedValue({ slots: SLOTS });
+    vi.spyOn(api, "getSpecialists").mockResolvedValue({ specialists: [] });
     const create = vi.spyOn(api, "createBooking").mockResolvedValue({
       booking: { id: 9, status: "ACTIVE", topic: "Hairline", createdAt: "", slot: SLOTS[1] },
     });
@@ -52,6 +54,7 @@ describe("T-27 guided booking flow (AC-27)", () => {
 
   it("HR-F01 shows the server's emoji rejection on the booking form", async () => {
     vi.spyOn(api, "getAvailableSlots").mockResolvedValue({ slots: SLOTS });
+    vi.spyOn(api, "getSpecialists").mockResolvedValue({ specialists: [] });
     const create = vi.spyOn(api, "createBooking").mockRejectedValue(
       new api.ApiError(400, { fields: { topic: "Topics cannot contain emoji." } })
     );

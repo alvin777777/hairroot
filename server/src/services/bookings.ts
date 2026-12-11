@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { getPrisma } from "../prisma.js";
 import { HttpError, notFound, validation } from "./httpError.js";
+import type { DateFilter } from "./filters.js";
 
 const slotView = { include: { schedule: { include: { specialist: true } } } } as const;
 const overlapMessage = "You already have a booking at this time.";
@@ -54,11 +55,36 @@ function containsEmoji(topic: string) {
 }
 
 // BR-02 and BR-06: future slots with no active booking. Nothing about any booking is selected.
-export async function listAvailableSlots(now = new Date()) {
+export async function listAvailableSlots(filters: DateFilter & { specialistId?: number } = {}, now = new Date()) {
   return getPrisma().slot.findMany({
     ...slotView,
-    where: { removedAt: null, startAt: { gt: now }, bookings: { none: { status: "ACTIVE" } } },
+    where: {
+      removedAt: null,
+      startAt: { gt: now, ...(filters.from ? { gte: filters.from } : {}), ...(filters.toExclusive ? { lt: filters.toExclusive } : {}) },
+      ...(filters.specialistId ? { schedule: { specialistId: filters.specialistId } } : {}),
+      bookings: { none: { status: "ACTIVE" } },
+    },
     orderBy: { startAt: "asc" },
+  });
+}
+
+export async function listScheduleBookings(scheduleId: number, filters: DateFilter & { status?: import("./filters.js").BookingFilterStatus } = {}) {
+  return getPrisma().booking.findMany({
+    where: {
+      slot: {
+        scheduleId,
+        startAt: {
+          ...(filters.from ? { gte: filters.from } : {}),
+          ...(filters.toExclusive ? { lt: filters.toExclusive } : {}),
+        },
+      },
+      ...(filters.status ? { status: filters.status } : {}),
+    },
+    include: {
+      customer: { select: { id: true, name: true } },
+      slot: { include: { schedule: { include: { specialist: true } } } },
+    },
+    orderBy: { slot: { startAt: "asc" } },
   });
 }
 

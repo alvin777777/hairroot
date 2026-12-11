@@ -76,6 +76,36 @@ export interface SlotView {
   endAt: string;
   scheduleName: string;
   specialistName: string;
+  specialistId: number;
+}
+
+export interface SlotFilters {
+  specialistId?: number;
+  from?: string;
+  to?: string;
+}
+
+export interface SpecialistOption {
+  id: number;
+  name: string;
+}
+
+export type BookingStatus = "ACTIVE" | "CANCELLED" | "COMPLETED" | "NO_SHOW";
+export interface ScheduleBooking {
+  id: number;
+  status: BookingStatus;
+  topic: string;
+  customer: { id: number; name: string };
+  slot: { id: number; startAt: string; endAt: string };
+  cancelledBy: "CUSTOMER" | "STAFF" | null;
+  cancelReason: string | null;
+  outcomeAt: string | null;
+}
+
+export interface BookingFilters {
+  status?: BookingStatus;
+  from?: string;
+  to?: string;
 }
 
 export interface Booking {
@@ -91,7 +121,18 @@ export interface Booking {
 
 export const BOOKING_OVERLAP_MESSAGE = "You already have a booking at this time. Choose a different time or cancel the other booking first.";
 
-export const getAvailableSlots = () => apiFetch<{ slots: SlotView[] }>("/api/slots/available");
+function queryString(params: object) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== "") query.set(key, String(value));
+  const encoded = query.toString();
+  return encoded ? `?${encoded}` : "";
+}
+
+export const getAvailableSlots = (filters: SlotFilters = {}) =>
+  apiFetch<{ slots: SlotView[] }>(`/api/slots/available${queryString(filters)}`);
+export const getSpecialists = () => apiFetch<{ specialists: SpecialistOption[] }>("/api/specialists");
+export const getScheduleBookings = (scheduleId: number, filters: BookingFilters = {}) =>
+  apiFetch<{ bookings: ScheduleBooking[] }>(`/api/schedules/${scheduleId}/bookings${queryString(filters)}`);
 export interface PopularityDay {
   date: string;
   bookings: number;

@@ -1,5 +1,5 @@
-import { FormEvent, useEffect, useState } from "react";
-import { ApiError, Schedule, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, cancelStaffBooking, createSlot, createSlotSeries, dayKey, formatDay, formatTime, getMySchedules, getScheduleSlots, groupByDay, recordBookingOutcome, removeSlot, updateSlot } from "../api.js";
+import { FormEvent, useCallback, useEffect, useState } from "react";
+import { ApiError, BookingFilters, BookingStatus, Schedule, ScheduleBooking, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, cancelStaffBooking, createSlot, createSlotSeries, dayKey, formatDay, formatRange, formatTime, getMySchedules, getScheduleBookings, getScheduleSlots, groupByDay, recordBookingOutcome, removeSlot, updateSlot } from "../api.js";
 
 const DURATIONS = [30, 45, 60, 90, 120];
 
@@ -28,6 +28,13 @@ export default function SchedulePage() {
   const [cancelBookingId, setCancelBookingId] = useState<number | null>(null);
   const [cancelReason, setCancelReason] = useState("");
   const [cancelReasonError, setCancelReasonError] = useState("");
+  const [bookings, setBookings] = useState<ScheduleBooking[] | null>(null);
+  const [bookingsError, setBookingsError] = useState<string | null>(null);
+  const [bookingStatus, setBookingStatus] = useState("");
+  const [bookingFrom, setBookingFrom] = useState("");
+  const [bookingTo, setBookingTo] = useState("");
+  const [bookingFilters, setBookingFilters] = useState<BookingFilters>({});
+  const [bookingFilterFields, setBookingFilterFields] = useState<Record<string, string>>({});
 
   useEffect(() => {
     getMySchedules()
@@ -42,12 +49,48 @@ export default function SchedulePage() {
     if (scheduleId !== null) loadSlots(scheduleId);
   }, [scheduleId]);
 
+  const loadBookings = useCallback((id: number, filters: BookingFilters = bookingFilters) => {
+    setBookings(null);
+    setBookingsError(null);
+    return getScheduleBookings(id, filters)
+      .then((response) => setBookings(response.bookings))
+      .catch((err: Error) => {
+        if (err instanceof ApiError && Object.keys(err.fields).length) {
+          setBookingFilterFields(err.fields);
+          setBookings([]);
+        } else setBookingsError(err.message);
+      });
+  }, [bookingFilters]);
+
+  useEffect(() => {
+    if (scheduleId !== null) void loadBookings(scheduleId);
+  }, [scheduleId, loadBookings]);
+
   function loadSlots(id: number) {
     setSlots(null);
     setSlotsError(null);
     return getScheduleSlots(id)
       .then((r) => setSlots(r.slots))
       .catch((err: Error) => setSlotsError(err.message));
+  }
+
+  function applyBookingFilters(event: FormEvent) {
+    event.preventDefault();
+    const next: BookingFilters = {
+      ...(bookingStatus ? { status: bookingStatus as BookingStatus } : {}),
+      ...(bookingFrom ? { from: bookingFrom } : {}),
+      ...(bookingTo ? { to: bookingTo } : {}),
+    };
+    setBookingFilterFields({});
+    setBookingFilters(next);
+  }
+
+  function clearBookingFilters() {
+    setBookingStatus("");
+    setBookingFrom("");
+    setBookingTo("");
+    setBookingFilterFields({});
+    setBookingFilters({});
   }
 
   async function onCreate(e: FormEvent) {
@@ -143,11 +186,13 @@ export default function SchedulePage() {
       await cancelStaffBooking(scheduleId, slot.booking.id, cancelReason);
       setCancelBookingId(null);
       setNotice("Booking cancelled. The customer can see your reason.");
-      await loadSlots(scheduleId);
+      await Promise.all([loadSlots(scheduleId), loadBookings(scheduleId)]);
     } catch (err) {
       if (err instanceof ApiError && err.fields.reason) setCancelReasonError(err.fields.reason);
       else setRowErrors((current) => ({ ...current, [slot.id]: err instanceof Error ? err.message : "Unable to cancel this booking." }));
-      if (err instanceof ApiError && err.code === "BOOKING_NOT_ACTIVE") await loadSlots(scheduleId);
+      if (err instanceof ApiError && err.code === "BOOKING_NOT_ACTIVE") {
+        await Promise.all([loadSlots(scheduleId), loadBookings(scheduleId)]);
+      }
     } finally {
       setBusySlotId(null);
     }
@@ -163,10 +208,12 @@ export default function SchedulePage() {
     try {
       await recordBookingOutcome(scheduleId, slot.booking.id, outcome);
       setNotice("Outcome recorded.");
-      await loadSlots(scheduleId);
+      await Promise.all([loadSlots(scheduleId), loadBookings(scheduleId)]);
     } catch (err) {
       setRowErrors((current) => ({ ...current, [slot.id]: err instanceof Error ? err.message : "Unable to record this outcome." }));
-      if (err instanceof ApiError && err.code === "BOOKING_NOT_ACTIVE") await loadSlots(scheduleId);
+      if (err instanceof ApiError && err.code === "BOOKING_NOT_ACTIVE") {
+        await Promise.all([loadSlots(scheduleId), loadBookings(scheduleId)]);
+      }
     } finally {
       setBusySlotId(null);
     }
@@ -189,7 +236,7 @@ export default function SchedulePage() {
       )}
       <div className="mb-3">
         <label htmlFor="schedule" className="form-label">Service</label>
-        <select id="schedule" className="form-select" value={scheduleId ?? ""} onChange={(e) => setScheduleId(Number(e.target.value))}>
+        <select id="schedule" className="form-select" value={scheduleId ?? ""} onChange={(e) => { setScheduleId(Number(e.target.value)); setBookingFilters({}); setBookingFilterFields({}); }}>
           {schedules.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
       </div>
@@ -305,6 +352,55 @@ export default function SchedulePage() {
           </div>
         </section>
       ))}
+
+      <section className="mt-5" aria-labelledby="schedule-bookings-heading">
+        <h2 className="h5" id="schedule-bookings-heading">Bookings</h2>
+        <form className="card card-body mb-3" onSubmit={applyBookingFilters} noValidate aria-label="Filter schedule bookings">
+          <div className="row g-2 align-items-end">
+            <div className="col-sm-4">
+              <label className="form-label" htmlFor="booking-status">Status</label>
+              <select id="booking-status" className={`form-select ${bookingFilterFields.status ? "is-invalid" : ""}`} value={bookingStatus} onChange={(event) => setBookingStatus(event.target.value)}>
+                <option value="">All</option>
+                <option value="ACTIVE">Active</option>
+                <option value="CANCELLED">Cancelled</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="NO_SHOW">No-show</option>
+              </select>
+              {bookingFilterFields.status && <div className="invalid-feedback">{bookingFilterFields.status}</div>}
+            </div>
+            <div className="col-sm-3">
+              <label className="form-label" htmlFor="booking-from">From</label>
+              <input id="booking-from" type="date" className={`form-control ${bookingFilterFields.from ? "is-invalid" : ""}`} value={bookingFrom} onChange={(event) => setBookingFrom(event.target.value)} />
+              {bookingFilterFields.from && <div className="invalid-feedback">{bookingFilterFields.from}</div>}
+            </div>
+            <div className="col-sm-3">
+              <label className="form-label" htmlFor="booking-to">To</label>
+              <input id="booking-to" type="date" className={`form-control ${bookingFilterFields.to ? "is-invalid" : ""}`} value={bookingTo} onChange={(event) => setBookingTo(event.target.value)} />
+              {bookingFilterFields.to && <div className="invalid-feedback">{bookingFilterFields.to}</div>}
+            </div>
+            <div className="col-sm-2 d-flex gap-2">
+              <button type="submit" className="btn btn-primary">Apply</button>
+              <button type="button" className="btn btn-outline-secondary" onClick={clearBookingFilters}>Clear</button>
+            </div>
+          </div>
+        </form>
+        {bookingsError && <div className="alert alert-danger" role="alert">{bookingsError}</div>}
+        {!bookings && !bookingsError && <p className="text-body-secondary" role="status">Loading bookings…</p>}
+        {Object.keys(bookingFilterFields).length > 0 && <p role="status">Fix the highlighted filters to load bookings.</p>}
+        {bookings?.length === 0 && Object.keys(bookingFilterFields).length === 0 && <p>No bookings match these filters.</p>}
+        {bookings && bookings.length > 0 && <div className="list-group">
+          {bookings.map((booking) => <article className="list-group-item" data-testid="schedule-booking" key={booking.id}>
+            <div className="d-flex flex-wrap justify-content-between gap-2">
+              <strong>{formatRange(booking.slot.startAt, booking.slot.endAt)}</strong>
+              <span className={`badge ${booking.status === "ACTIVE" ? "text-bg-primary" : booking.status === "CANCELLED" ? "text-bg-secondary" : "text-bg-success"}`}>
+                {booking.status === "NO_SHOW" ? "No-show" : booking.status === "ACTIVE" ? "Active" : booking.status === "CANCELLED" ? "Cancelled" : "Completed"}
+              </span>
+            </div>
+            <div>{booking.customer.name} · {booking.topic}</div>
+            {booking.cancelledBy === "STAFF" && booking.cancelReason && <div className="small text-body-secondary">Clinic cancellation reason: {booking.cancelReason}</div>}
+          </article>)}
+        </div>}
+      </section>
     </div>
   );
 }

@@ -5,6 +5,8 @@ import { forbidden, notFound } from "../services/httpError.js";
 import { cancelBySpecialist } from "../services/bookings.js";
 import { recordOutcome } from "../services/outcomes.js";
 import { createSlot, createWeeklySeries, editSlot, parseSeriesInput, parseSlotTimes, removeSlot } from "../services/slots.js";
+import { listScheduleBookings } from "../services/bookings.js";
+import { parseBookingFilterStatus, parseDateFilter } from "../services/filters.js";
 
 export const schedulesRouter = Router();
 
@@ -128,6 +130,26 @@ schedulesRouter.get("/:id/slots", ...asStaff, async (req, res, next) => {
         };
       }),
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+schedulesRouter.get("/:id/bookings", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const filters = { ...parseDateFilter(req.query), status: parseBookingFilterStatus(req.query.status) };
+    const bookings = await listScheduleBookings(schedule.id, filters);
+    res.json({ bookings: bookings.map((booking) => ({
+      id: booking.id,
+      status: booking.status,
+      topic: booking.topic,
+      customer: booking.customer,
+      slot: { id: booking.slot.id, startAt: booking.slot.startAt, endAt: booking.slot.endAt },
+      cancelledBy: booking.cancelledBy,
+      cancelReason: booking.cancelReason,
+      outcomeAt: booking.outcomeAt,
+    })) });
   } catch (err) {
     next(err);
   }

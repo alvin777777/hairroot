@@ -1,6 +1,6 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ApiError, BOOKING_OVERLAP_MESSAGE, SlotView, createBooking, dayKey, formatRange, formatTime, getAvailableSlots, groupByDay } from "../api.js";
+import { ApiError, BOOKING_OVERLAP_MESSAGE, SlotFilters, SlotView, SpecialistOption, createBooking, dayKey, formatRange, formatTime, getAvailableSlots, getSpecialists, groupByDay } from "../api.js";
 
 const serviceKey = (s: SlotView) => `${s.scheduleName}|${s.specialistName}`;
 
@@ -15,17 +15,58 @@ export default function SlotsPage() {
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [specialists, setSpecialists] = useState<SpecialistOption[]>([]);
+  const [specialistId, setSpecialistId] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [appliedFilters, setAppliedFilters] = useState<SlotFilters>({});
+  const [filterFields, setFilterFields] = useState<Record<string, string>>({});
 
-  const load = useCallback(() => {
+  const load = useCallback((filters: SlotFilters = appliedFilters) => {
+    setSlots(null);
     setLoadError(null);
-    return getAvailableSlots()
+    return getAvailableSlots(filters)
       .then((r) => setSlots(r.slots))
-      .catch((err: Error) => setLoadError(err.message));
-  }, []);
+      .catch((err: Error) => {
+        if (err instanceof ApiError && Object.keys(err.fields).length) {
+          setFilterFields(err.fields);
+          setSlots([]);
+        } else setLoadError(err.message);
+      });
+  }, [appliedFilters]);
 
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    getSpecialists().then((response) => setSpecialists(response.specialists)).catch((err: Error) => setLoadError(err.message));
+  }, []);
+
+  function applyFilters(event: FormEvent) {
+    event.preventDefault();
+    const next: SlotFilters = {
+      ...(specialistId ? { specialistId: Number(specialistId) } : {}),
+      ...(from ? { from } : {}),
+      ...(to ? { to } : {}),
+    };
+    setFilterFields({});
+    setService(null);
+    setDay(null);
+    setSlotId(null);
+    setAppliedFilters(next);
+  }
+
+  function clearFilters() {
+    setSpecialistId("");
+    setFrom("");
+    setTo("");
+    setFilterFields({});
+    setService(null);
+    setDay(null);
+    setSlotId(null);
+    setAppliedFilters({});
+  }
 
   const services = useMemo(() => {
     const found = new Map<string, { key: string; first: SlotView; count: number }>();
@@ -88,10 +129,38 @@ export default function SlotsPage() {
   return (
     <div style={{ maxWidth: 720 }}>
       <h1 className="h4 mb-3">Book an appointment</h1>
+      <form className="card card-body mb-4" onSubmit={applyFilters} noValidate aria-label="Filter available times">
+        <h2 className="h6">Filter times</h2>
+        <div className="row g-2 align-items-end">
+          <div className="col-sm-4">
+            <label className="form-label" htmlFor="filter-specialist">Specialist</label>
+            <select id="filter-specialist" className={`form-select ${filterFields.specialistId ? "is-invalid" : ""}`} value={specialistId} onChange={(event) => setSpecialistId(event.target.value)}>
+              <option value="">All specialists</option>
+              {specialists.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
+            </select>
+            {filterFields.specialistId && <div className="invalid-feedback">{filterFields.specialistId}</div>}
+          </div>
+          <div className="col-sm-3">
+            <label className="form-label" htmlFor="filter-from">From</label>
+            <input id="filter-from" type="date" className={`form-control ${filterFields.from ? "is-invalid" : ""}`} value={from} onChange={(event) => setFrom(event.target.value)} />
+            {filterFields.from && <div className="invalid-feedback">{filterFields.from}</div>}
+          </div>
+          <div className="col-sm-3">
+            <label className="form-label" htmlFor="filter-to">To</label>
+            <input id="filter-to" type="date" className={`form-control ${filterFields.to ? "is-invalid" : ""}`} value={to} onChange={(event) => setTo(event.target.value)} />
+            {filterFields.to && <div className="invalid-feedback">{filterFields.to}</div>}
+          </div>
+          <div className="col-sm-2 d-flex gap-2">
+            <button type="submit" className="btn btn-primary">Apply</button>
+            <button type="button" className="btn btn-outline-secondary" onClick={clearFilters}>Clear</button>
+          </div>
+        </div>
+      </form>
       {error && <div className="alert alert-warning" role="alert">{error}</div>}
       {loadError && <div className="alert alert-danger" role="alert">{loadError}</div>}
       {!slots && !loadError && <p className="text-body-secondary" role="status">Loading available times…</p>}
-      {slots?.length === 0 && <p>No times are available right now. Please check again later.</p>}
+      {Object.keys(filterFields).length > 0 && <p role="status">Fix the highlighted filters to load available times.</p>}
+      {slots?.length === 0 && Object.keys(filterFields).length === 0 && <p>{Object.keys(appliedFilters).length ? "No times match these filters." : "No times are available right now. Please check again later."}</p>}
 
       {services.length > 0 && (
         <section className="mb-4">
