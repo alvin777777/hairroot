@@ -98,8 +98,8 @@ describe("T-115 Sprint 2 data views show loading, empty and error states (AC-94)
     renderSchedule();
     vi.spyOn(api, "createSlotSeries").mockResolvedValue({
       created: [],
-      skipped: [{ startAt: "2030-12-10T03:00:00.000Z", code: "SLOT_OVERLAP" }],
-    } as api.SeriesResult);
+      skipped: [{ startAt: "2030-12-10T03:00:00.000Z", endAt: "2030-12-10T03:30:00.000Z", code: "SLOT_OVERLAP" }],
+    });
     const user = userEvent.setup();
     await screen.findAllByTestId("schedule-slot");
     await user.type(screen.getByLabelText("Date"), "2030-12-10");

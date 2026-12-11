@@ -1,0 +1,6 @@
+/* R-01 (NFR-09, AC-95): user text such as a long unbroken booking topic must wrap
+   instead of widening the page (defect S3-D01). `anywhere` also lowers the
+   min-content width, so flex rows can shrink to a 375 px viewport. */
+main {
+  overflow-wrap: anywhere;
+}
