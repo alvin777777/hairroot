@@ -149,6 +149,20 @@ export const cancelBooking = (id: number) =>
 export const rescheduleBooking = (id: number, slotId: number) =>
   apiFetch<{ booking: Booking }>(`/api/bookings/${id}/reschedule`, { method: "POST", body: JSON.stringify({ slotId }) });
 
+export type BookingEventType = "CREATED" | "RESCHEDULED" | "CANCELLED" | "COMPLETED" | "NO_SHOW";
+export interface BookingEvent {
+  type: BookingEventType;
+  actor: "CUSTOMER" | "STAFF" | null;
+  at: string;
+  from: { startAt: string; endAt: string } | null;
+  to: { startAt: string; endAt: string } | null;
+  reason: string | null;
+}
+export const getBookingHistory = (id: string) =>
+  apiFetch<{ events: BookingEvent[] }>(`/api/bookings/${encodeURIComponent(id)}/history`);
+export const getScheduleBookingHistory = (scheduleId: number, bookingId: number) =>
+  apiFetch<{ events: BookingEvent[] }>(`/api/schedules/${scheduleId}/bookings/${bookingId}/history`);
+
 export interface ScheduleSlot {
   id: number;
   startAt: string;

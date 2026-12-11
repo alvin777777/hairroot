@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as api from "../src/api.js";
 import BookingDetail from "../src/pages/BookingDetail.js";
 
@@ -28,6 +28,8 @@ function renderDetail() {
   );
 }
 
+// F-14: the booking detail also loads History; these tests are about other behaviour.
+beforeEach(() => { vi.spyOn(api, "getBookingHistory").mockResolvedValue({ events: [] }); });
 afterEach(() => vi.restoreAllMocks());
 
 describe("T-44 customer cancellation UI (AC-39)", () => {

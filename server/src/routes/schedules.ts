@@ -6,6 +6,7 @@ import { cancelBySpecialist } from "../services/bookings.js";
 import { recordOutcome } from "../services/outcomes.js";
 import { createSlot, createWeeklySeries, editSlot, parseSeriesInput, parseSlotTimes, removeSlot } from "../services/slots.js";
 import { listScheduleBookings } from "../services/bookings.js";
+import { listBookingEvents } from "../services/history.js";
 import { parseBookingFilterStatus, parseDateFilter } from "../services/filters.js";
 
 export const schedulesRouter = Router();
@@ -150,6 +151,19 @@ schedulesRouter.get("/:id/bookings", ...asStaff, async (req, res, next) => {
       cancelReason: booking.cancelReason,
       outcomeAt: booking.outcomeAt,
     })) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// F-14 (AC-85): the specialist assigned to the schedule that holds the booking's current slot.
+schedulesRouter.get("/:id/bookings/:bookingId/history", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const bookingId = parseBookingId(req.params.bookingId);
+    const booking = await getPrisma().booking.findUnique({ where: { id: bookingId }, select: { id: true, slot: { select: { scheduleId: true } } } });
+    if (!booking || booking.slot.scheduleId !== schedule.id) throw notFound("Booking");
+    res.json({ events: await listBookingEvents(booking.id) });
   } catch (err) {
     next(err);
   }

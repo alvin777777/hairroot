@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ApiError, BOOKING_OVERLAP_MESSAGE, Booking, SlotView, cancelBooking, formatRange, getAvailableSlots, getBooking, rescheduleBooking } from "../api.js";
+import { ApiError, BOOKING_OVERLAP_MESSAGE, Booking, SlotView, cancelBooking, formatRange, getAvailableSlots, getBooking, getBookingHistory, rescheduleBooking } from "../api.js";
+import BookingHistory from "../components/BookingHistory.js";
 
 const CANCELLATION_NOTICE_MS = 24 * 60 * 60 * 1000;
 
@@ -127,7 +128,9 @@ export default function BookingDetail() {
           </>}
           <button type="button" className="btn btn-outline-secondary mt-3" disabled={moving} onClick={() => setPickerOpen(false)}>Close</button>
         </section>}
-        <Link to="/bookings">Back to my bookings</Link>
+        <h2 className="h6 mt-3">History</h2>
+        <BookingHistory load={() => getBookingHistory(id)} viewer="customer" refreshKey={`${id}:${booking.status}:${booking.slot.id}`} />
+        <Link to="/bookings" className="d-inline-block mt-3">Back to my bookings</Link>
       </div>
     </section>
   );
