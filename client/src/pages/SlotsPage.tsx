@@ -31,8 +31,7 @@ export default function SlotsPage() {
         if (err instanceof ApiError && Object.keys(err.fields).length) {
           setFilterFields(err.fields);
           setSlots([]);
-        }
-        else setLoadError(err.message);
+        } else setLoadError(err.message);
       });
   }, [appliedFilters]);
 

@@ -2,7 +2,16 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { getPrisma } from "../src/prisma.js";
 import { api, createUser, loginAs, resetDb } from "./helpers.js";
 
-const at = (day: number, hour = 10, minute = 0) => new Date(`2026-12-${String(day).padStart(2, "0")}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00+07:00`);
+// Keep the fixtures safely in the future even when the course repo is tested
+// after its original December 2026 window. Day 10 is three days from today;
+// day 6 remains in the past for the future-slot filter assertion.
+const anchor = new Date(Date.now() + 3 * 24 * 60 * 60_000);
+const anchorDate = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit",
+}).format(anchor);
+const [anchorYear, anchorMonth, anchorDay] = anchorDate.split("-").map(Number);
+const dateFor = (day: number) => new Date(Date.UTC(anchorYear, anchorMonth - 1, anchorDay + day - 10)).toISOString().slice(0, 10);
+const at = (day: number, hour = 10, minute = 0) => new Date(`${dateFor(day)}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00+07:00`);
 
 describe("F-12 filtering", () => {
   let customer: string;
@@ -49,7 +58,7 @@ describe("F-12 filtering", () => {
     expect(all.status).toBe(200);
     expect(all.body.slots.map((slot: { id: number }) => slot.id)).toEqual([atFrom.id, other.id, booked.id, atTo.id, afterTo.id].filter((id) => id !== booked.id));
     expect(all.body.slots[0]).toHaveProperty("specialistId", specialistId);
-    const filtered = await api().get(`/api/slots/available?specialistId=${specialistId}&from=2026-12-10&to=2026-12-12`).set("Cookie", customer);
+    const filtered = await api().get(`/api/slots/available?specialistId=${specialistId}&from=${dateFor(10)}&to=${dateFor(12)}`).set("Cookie", customer);
     expect(filtered.status).toBe(200);
     expect(filtered.body.slots.map((slot: { id: number }) => slot.id)).toEqual([atFrom.id, atTo.id]);
     expect(JSON.stringify(filtered.body)).not.toContain("private topic");
@@ -61,7 +70,7 @@ describe("F-12 filtering", () => {
     const fromMidnight = await addSlot(scheduleId, 10, 0, 0);
     const toLastMinute = await addSlot(scheduleId, 12, 23, 59);
     const nextMidnight = await addSlot(otherScheduleId, 13, 0, 0);
-    const res = await api().get("/api/slots/available?from=2026-12-10&to=2026-12-12").set("Cookie", customer);
+    const res = await api().get(`/api/slots/available?from=${dateFor(10)}&to=${dateFor(12)}`).set("Cookie", customer);
     expect(res.status).toBe(200);
     expect(res.body.slots.map((slot: { id: number }) => slot.id)).toEqual([fromMidnight.id, toLastMinute.id]);
     expect(res.body.slots.map((slot: { id: number }) => slot.id)).not.toContain(nextMidnight.id);
@@ -91,7 +100,7 @@ describe("F-12 filtering", () => {
       expect(filtered.status).toBe(200);
       expect(filtered.body.bookings.every((booking: { status: string }) => booking.status === status)).toBe(true);
     }
-    const dateRange = await api().get(`/api/schedules/${scheduleId}/bookings?from=2026-12-10&to=2026-12-11`).set("Cookie", specialist);
+    const dateRange = await api().get(`/api/schedules/${scheduleId}/bookings?from=${dateFor(10)}&to=${dateFor(11)}`).set("Cookie", specialist);
     expect(dateRange.body.bookings.map((booking: { id: number }) => booking.id)).toEqual([active.id, cancelled.id]);
     const otherDenied = await api().get(`/api/schedules/${scheduleId}/bookings`).set("Cookie", otherSpecialist);
     expect(otherDenied.status).toBe(403);

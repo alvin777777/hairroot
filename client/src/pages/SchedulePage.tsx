@@ -58,8 +58,7 @@ export default function SchedulePage() {
         if (err instanceof ApiError && Object.keys(err.fields).length) {
           setBookingFilterFields(err.fields);
           setBookings([]);
-        }
-        else setBookingsError(err.message);
+        } else setBookingsError(err.message);
       });
   }, [bookingFilters]);
 
