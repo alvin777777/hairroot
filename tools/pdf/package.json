@@ -7,7 +7,9 @@
     "lab6:draft": "node build-report.mjs ../../docs/labs/lab-06/report.md ../../docs/labs/lab-06/uat-cases.md ../../docs/labs/lab-06/lab6_sec131_TH-060_P1.pdf",
     "lab6:final": "node build-report.mjs ../../docs/labs/lab-06/report.md ../../docs/labs/lab-06/uat-cases.md ../../docs/labs/lab-06/lab6_sec131_TH-060_P1.pdf --final",
     "d2:draft": "node d2-assemble.mjs ../../docs/deliverables/d2/build/d2.md && node build-report.mjs ../../docs/deliverables/d2/build/d2.md ../../docs/deliverables/d2/build/d2_sec131_TH-060_P1.pdf --toc3",
-    "d2:final": "node d2-assemble.mjs ../../docs/deliverables/d2/build/d2.md && node build-report.mjs ../../docs/deliverables/d2/build/d2.md ../../docs/deliverables/d2/build/d2_sec131_TH-060_P1.pdf --toc3 --final"
+    "d2:final": "node d2-assemble.mjs ../../docs/deliverables/d2/build/d2.md && node build-report.mjs ../../docs/deliverables/d2/build/d2.md ../../docs/deliverables/d2/build/d2_sec131_TH-060_P1.pdf --toc3 --final",
+    "final:draft": "node d2-assemble.mjs ../../docs/deliverables/final/build/final.md --report docs/deliverables/final/report.md --mode final && node build-report.mjs ../../docs/deliverables/final/build/final.md ../../docs/deliverables/final/build/final_sec131_TH-060_P1.pdf --toc3",
+    "final:final": "node d2-assemble.mjs ../../docs/deliverables/final/build/final.md --report docs/deliverables/final/report.md --mode final && node build-report.mjs ../../docs/deliverables/final/build/final.md ../../docs/deliverables/final/build/final_sec131_TH-060_P1.pdf --toc3 --final"
   },
   "dependencies": {
     "marked": "^12.0.2",

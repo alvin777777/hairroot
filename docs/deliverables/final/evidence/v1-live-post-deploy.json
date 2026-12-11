@@ -1,0 +1,13 @@
+{
+  "checkedAtBangkok": "12/12/2026, 00:56:16",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/",
+  "footer": "Version 63ecd40",
+  "version": {
+    "commit": "63ecd40738e3019831194ca2a2ec801c5daec815"
+  },
+  "ready": {
+    "status": "ready",
+    "db": "connected"
+  },
+  "note": "/healthz is reserved by Google Cloud Run's front end and is not used for the deployed service; the app's health route is /api/health (see v1-live-api-health.txt)."
+}
