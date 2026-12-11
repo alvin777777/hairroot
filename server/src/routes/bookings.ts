@@ -4,6 +4,7 @@ import { cancelOwnedBooking, createBooking, getOwnedBooking, listAvailableSlots,
 import { notFound } from "../services/httpError.js";
 import { parseDateFilter, parseSpecialistId } from "../services/filters.js";
 import { getPrisma } from "../prisma.js";
+import { listBookingEvents } from "../services/history.js";
 
 export const slotsRouter = Router();
 export const bookingsRouter = Router();
@@ -96,6 +97,18 @@ bookingsRouter.post("/:id/reschedule", ...asCustomer, async (req, res, next) => 
     const slotId = parseRescheduleInput(req.body);
     const booking = await rescheduleOwnedBooking(id, currentUser(req).id, slotId);
     res.json({ booking: serializeBooking(booking) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// F-14 (AC-85): only the owner; another customer's booking is a 404 (BR-06).
+bookingsRouter.get("/:id/history", ...asCustomer, async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const booking = Number.isSafeInteger(id) && id > 0 && id <= 2_147_483_647 ? await getOwnedBooking(id, currentUser(req).id) : null;
+    if (!booking) throw notFound("Booking");
+    res.json({ events: await listBookingEvents(booking.id) });
   } catch (err) {
     next(err);
   }

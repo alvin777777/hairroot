@@ -74,7 +74,9 @@ test("T-116 core journeys have no horizontal page scroll at 375 px", async ({ pa
   await page.getByRole("button", { name: "Confirm booking" }).click();
   await expect(page.getByTestId("booking-detail")).toContainText(longTopic);
   await page.getByRole("button", { name: "Change time" }).click();
-  await expectNoHorizontalScroll(page, "05-booking-detail");
+  // F-14: the detail page includes History (AC-95 "booking detail with history").
+  await expect(page.getByRole("list", { name: "History" }).getByRole("listitem")).toContainText([/Booked for/]);
+  await expectNoHorizontalScroll(page, "05-booking-detail-with-history");
 
   await page.goto("/bookings");
   await expect(page.getByText(longTopic)).toBeVisible();

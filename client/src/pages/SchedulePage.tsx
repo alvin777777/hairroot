@@ -1,5 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { ApiError, BookingFilters, BookingStatus, Schedule, ScheduleBooking, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, cancelStaffBooking, createSlot, createSlotSeries, dayKey, formatDay, formatRange, formatTime, getMySchedules, getScheduleBookings, getScheduleSlots, groupByDay, recordBookingOutcome, removeSlot, updateSlot } from "../api.js";
+import { ApiError, BookingFilters, BookingStatus, Schedule, ScheduleBooking, ScheduleSlot, SeriesResult, addMinutes, bangkokToIso, cancelStaffBooking, createSlot, createSlotSeries, dayKey, formatDay, formatRange, formatTime, getMySchedules, getScheduleBookingHistory, getScheduleBookings, getScheduleSlots, groupByDay, recordBookingOutcome, removeSlot, updateSlot } from "../api.js";
+
+import BookingHistory from "../components/BookingHistory.js";
 
 const DURATIONS = [30, 45, 60, 90, 120];
 
@@ -36,6 +38,7 @@ export default function SchedulePage() {
   const [bookingTo, setBookingTo] = useState("");
   const [bookingFilters, setBookingFilters] = useState<BookingFilters>({});
   const [bookingFilterFields, setBookingFilterFields] = useState<Record<string, string>>({});
+  const [historyBookingId, setHistoryBookingId] = useState<number | null>(null);
 
   useEffect(() => {
     getMySchedules()
@@ -402,6 +405,13 @@ export default function SchedulePage() {
             </div>
             <div>{booking.customer.name} · {booking.topic}</div>
             {booking.cancelledBy === "STAFF" && booking.cancelReason && <div className="small text-body-secondary">Clinic cancellation reason: {booking.cancelReason}</div>}
+            <button type="button" className="btn btn-link btn-sm px-0" aria-expanded={historyBookingId === booking.id}
+              onClick={() => setHistoryBookingId(historyBookingId === booking.id ? null : booking.id)}>
+              {historyBookingId === booking.id ? "Hide history" : "History"}
+            </button>
+            {historyBookingId === booking.id && scheduleId !== null && (
+              <BookingHistory load={() => getScheduleBookingHistory(scheduleId, booking.id)} viewer="staff" refreshKey={`${scheduleId}:${booking.id}:${booking.status}`} />
+            )}
           </article>)}
         </div>}
       </section>

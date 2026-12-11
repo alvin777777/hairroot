@@ -51,3 +51,7 @@ The T-116 screenshots at 375 × 812 are in `R-01-screens/01-login.png` … `07-m
 ## Not yet covered (depends on F-14 and F-15)
 
 AC-95 also lists "booking detail with history" and "My schedule with … Summary". Those screens come from F-14 and F-15, which are not merged yet. When they merge, T-116 gets two more steps: open History on the booking detail, and open the Summary. It is then re-run on the release candidate. Until that happens, AC-95 counts as partly verified.
+
+## Update with F-14 (branch `feat/f14-booking-history`)
+
+T-116 now checks the booking detail page with **History** shown, at 375 px. Screenshot: `R-01-screens/05-booking-detail-with-history.png`. The full E2E run passed 16/16; the log is `F-14-green-e2e.txt`. The step for "My schedule … Summary" is still waiting on F-15.

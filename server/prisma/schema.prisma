@@ -19,6 +19,14 @@ enum CancelActor {
   STAFF
 }
 
+enum BookingEventType {
+  CREATED
+  RESCHEDULED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
 enum UserRole {
   CUSTOMER
   STAFF
@@ -74,19 +82,37 @@ model Slot {
 // A partial unique index in the migration allows one ACTIVE booking per slot (BR-01).
 // Prisma cannot express it here, so migrations are applied with `prisma migrate deploy`.
 model Booking {
-  id           Int           @id @default(autoincrement())
+  id           Int            @id @default(autoincrement())
   slotId       Int
-  slot         Slot          @relation(fields: [slotId], references: [id], onDelete: Restrict)
+  slot         Slot           @relation(fields: [slotId], references: [id], onDelete: Restrict)
   customerId   Int
-  customer     User          @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  customer     User           @relation(fields: [customerId], references: [id], onDelete: Restrict)
   topic        String
-  status       BookingStatus @default(ACTIVE)
-  createdAt    DateTime      @default(now())
+  status       BookingStatus  @default(ACTIVE)
+  createdAt    DateTime       @default(now())
   cancelledBy  CancelActor?
   cancelledAt  DateTime?
   cancelReason String?
   outcomeAt    DateTime?
+  events       BookingEvent[]
 
   @@index([customerId])
   @@index([slotId])
+}
+
+// F-14: read-only history. Slot times are copied so history survives slot changes (F-09).
+model BookingEvent {
+  id          Int              @id @default(autoincrement())
+  bookingId   Int
+  booking     Booking          @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  type        BookingEventType
+  actor       CancelActor?
+  at          DateTime         @default(now())
+  fromStartAt DateTime?
+  fromEndAt   DateTime?
+  toStartAt   DateTime?
+  toEndAt     DateTime?
+  reason      String?
+
+  @@index([bookingId])
 }
