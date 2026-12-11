@@ -1,0 +1,100 @@
+
+ RUN  v2.1.9 <repo>/server
+
+ × tests/appointment-summary.api.test.ts > F-15 appointment summary > T-110 every figure matches its definition, with and without a range (AC-89, AC-90, AC-92)
+   → expected 404 to be 200 // Object.is equality
+ × tests/appointment-summary.api.test.ts > F-15 appointment summary > T-111 a moved booking counts once, on its current slot only (AC-90)
+   → expected undefined to match object { slots: 1, booked: +0, …(2) }
+ × tests/appointment-summary.api.test.ts > F-15 appointment summary > T-112 a range with no slots gives zero counts and null utilisation (AC-91)
+   → expected 404 to be 200 // Object.is equality
+ × tests/appointment-summary.api.test.ts > F-15 appointment summary > T-113 only the assigned specialist can read it; bad input is rejected (AC-92)
+   → expected 404 to be 403 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/appointment-summary.api.test.ts > F-15 appointment summary > T-110 every figure matches its definition, with and without a range (AC-89, AC-90, AC-92)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/appointment-summary.api.test.ts:61:24
+     59|     await knownSchedule();
+     60|     const all = await summary();
+     61|     expect(all.status).toBe(200);
+       |                        ^
+     62|     expect(all.body.summary).toEqual({
+     63|       scheduleId, from: null, to: null,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/appointment-summary.api.test.ts > F-15 appointment summary > T-111 a moved booking counts once, on its current slot only (AC-90)
+AssertionError: expected undefined to match object { slots: 1, booked: +0, …(2) }
+
+- Expected: 
+Object {
+  "booked": 0,
+  "cancelled": 0,
+  "slots": 1,
+  "utilisation": 0,
+}
+
++ Received: 
+undefined
+
+ ❯ tests/appointment-summary.api.test.ts:86:38
+     84| 
+     85|     const insideRange = await summary(`?from=${day(inside.startAt)}&to…
+     86|     expect(insideRange.body.summary).toMatchObject({ slots: 1, booked:…
+       |                                      ^
+     87|     const outsideRange = await summary(`?from=${day(outside.startAt)}&…
+     88|     expect(outsideRange.body.summary).toMatchObject({ slots: 1, booked…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/appointment-summary.api.test.ts > F-15 appointment summary > T-112 a range with no slots gives zero counts and null utilisation (AC-91)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/appointment-summary.api.test.ts:95:24
+     93|     await knownSchedule();
+     94|     const res = await summary("?from=2031-11-01&to=2031-11-30");
+     95|     expect(res.status).toBe(200);
+       |                        ^
+     96|     expect(res.body.summary).toEqual({
+     97|       scheduleId, from: "2031-11-01", to: "2031-11-30",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/appointment-summary.api.test.ts > F-15 appointment summary > T-113 only the assigned specialist can read it; bad input is rejected (AC-92)
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/appointment-summary.api.test.ts:104:44
+    102|   it("T-113 only the assigned specialist can read it; bad input is rej…
+    103|     await knownSchedule();
+    104|     expect((await summary("", s2)).status).toBe(403);
+       |                                            ^
+    105|     expect((await summary("", c1)).status).toBe(403);
+    106|     expect((await api().get(`/api/schedules/${scheduleId}/summary`)).s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  00:06:15
+   Duration  1.86s (transform 90ms, setup 0ms, collect 250ms, tests 524ms, environment 0ms, prepare 46ms)
+
