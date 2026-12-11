@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ApiError, BOOKING_OVERLAP_MESSAGE, Booking, SlotView, cancelBooking, formatRange, getAvailableSlots, getBooking, rescheduleBooking } from "../api.js";
+import { ApiError, BOOKING_OVERLAP_MESSAGE, Booking, SlotView, cancelBooking, formatRange, getAvailableSlots, getBooking, getBookingHistory, rescheduleBooking } from "../api.js";
+import BookingHistory from "../components/BookingHistory.js";
 
 const CANCELLATION_NOTICE_MS = 24 * 60 * 60 * 1000;
 
@@ -112,7 +113,10 @@ export default function BookingDetail() {
         {pickerOpen && canChange && <section className="border rounded p-3 mb-3" aria-label="Change booking time">
           <h2 className="h6">Choose a new time</h2>
           {slots === null && !pickerError && <p role="status">Loading available times…</p>}
-          {pickerError && <div className="alert alert-danger" role="alert">{pickerError}</div>}
+          {pickerError && <div className="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2" role="alert">
+            <span>{pickerError}</span>
+            <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => void loadAlternativeSlots()}>Try again</button>
+          </div>}
           {slots?.length === 0 && <p>No other times are available.</p>}
           {slots && slots.length > 0 && <>
             <label htmlFor="reschedule-slot" className="form-label">Available time</label>
@@ -124,7 +128,9 @@ export default function BookingDetail() {
           </>}
           <button type="button" className="btn btn-outline-secondary mt-3" disabled={moving} onClick={() => setPickerOpen(false)}>Close</button>
         </section>}
-        <Link to="/bookings">Back to my bookings</Link>
+        <h2 className="h6 mt-3">History</h2>
+        <BookingHistory load={() => getBookingHistory(id)} viewer="customer" refreshKey={`${id}:${booking.status}:${booking.slot.id}`} />
+        <Link to="/bookings" className="d-inline-block mt-3">Back to my bookings</Link>
       </div>
     </section>
   );

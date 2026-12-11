@@ -1,0 +1,71 @@
+
+ RUN  v2.1.9 <repo>/client
+
+ × tests/appointment-summary.test.tsx > T-114 appointment summary panel (AC-91, AC-93) > shows the five figures and utilisation as a percentage
+   → getScheduleSummary does not exist
+ × tests/appointment-summary.test.tsx > T-114 appointment summary panel (AC-91, AC-93) > shows No slots in this period when utilisation is null
+   → getScheduleSummary does not exist
+ × tests/appointment-summary.test.tsx > T-114 appointment summary panel (AC-91, AC-93) > shows loading, then the error state
+   → getScheduleSummary does not exist
+ × tests/appointment-summary.test.tsx > T-114 appointment summary panel (AC-91, AC-93) > uses the Bookings date range and reloads after an outcome is recorded
+   → getScheduleSummary does not exist
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/appointment-summary.test.tsx > T-114 appointment summary panel (AC-91, AC-93) > shows the five figures and utilisation as a percentage
+Error: getScheduleSummary does not exist
+ ❯ renderPage tests/appointment-summary.test.tsx:21:18
+     19|   vi.spyOn(api, "getScheduleSlots").mockResolvedValue({ slots: [starte…
+     20|   vi.spyOn(api, "getScheduleBookings").mockResolvedValue({ bookings: […
+     21|   const spy = vi.spyOn(api, "getScheduleSummary").mockImplementation(s…
+       |                  ^
+     22|   render(<SchedulePage />);
+     23|   return spy;
+ ❯ tests/appointment-summary.test.tsx:30:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/appointment-summary.test.tsx > T-114 appointment summary panel (AC-91, AC-93) > shows No slots in this period when utilisation is null
+Error: getScheduleSummary does not exist
+ ❯ renderPage tests/appointment-summary.test.tsx:21:18
+     19|   vi.spyOn(api, "getScheduleSlots").mockResolvedValue({ slots: [starte…
+     20|   vi.spyOn(api, "getScheduleBookings").mockResolvedValue({ bookings: […
+     21|   const spy = vi.spyOn(api, "getScheduleSummary").mockImplementation(s…
+       |                  ^
+     22|   render(<SchedulePage />);
+     23|   return spy;
+ ❯ tests/appointment-summary.test.tsx:39:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/appointment-summary.test.tsx > T-114 appointment summary panel (AC-91, AC-93) > shows loading, then the error state
+Error: getScheduleSummary does not exist
+ ❯ renderPage tests/appointment-summary.test.tsx:21:18
+     19|   vi.spyOn(api, "getScheduleSlots").mockResolvedValue({ slots: [starte…
+     20|   vi.spyOn(api, "getScheduleBookings").mockResolvedValue({ bookings: […
+     21|   const spy = vi.spyOn(api, "getScheduleSummary").mockImplementation(s…
+       |                  ^
+     22|   render(<SchedulePage />);
+     23|   return spy;
+ ❯ tests/appointment-summary.test.tsx:47:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/appointment-summary.test.tsx > T-114 appointment summary panel (AC-91, AC-93) > uses the Bookings date range and reloads after an outcome is recorded
+Error: getScheduleSummary does not exist
+ ❯ renderPage tests/appointment-summary.test.tsx:21:18
+     19|   vi.spyOn(api, "getScheduleSlots").mockResolvedValue({ slots: [starte…
+     20|   vi.spyOn(api, "getScheduleBookings").mockResolvedValue({ bookings: […
+     21|   const spy = vi.spyOn(api, "getScheduleSummary").mockImplementation(s…
+       |                  ^
+     22|   render(<SchedulePage />);
+     23|   return spy;
+ ❯ tests/appointment-summary.test.tsx:56:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  00:06:17
+   Duration  1.00s (transform 87ms, setup 75ms, collect 187ms, tests 6ms, environment 390ms, prepare 87ms)
+

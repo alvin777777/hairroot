@@ -1,0 +1,1656 @@
+
+ RUN  v2.1.9 <repo>/client
+
+stderr | tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > change-time picker: loading
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > change-time picker: loading
+ ✓ tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > change-time picker: empty (only the current time is open)
+ × tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > change-time picker: error, with a retry that loads the times
+   → Unable to find an accessible element with the role "button" and name "Try again"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Choose a new time":
+  [36m<h2[39m
+    [33mclass[39m=[32m"h6"[39m
+  [36m/>[39m
+
+  --------------------------------------------------alert:
+
+  Name "":
+  [36m<div[39m
+    [33mclass[39m=[32m"alert alert-danger"[39m
+    [33mrole[39m=[32m"alert"[39m
+  [36m/>[39m
+
+  --------------------------------------------------button:
+
+  Name "Close":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-outline-secondary mt-3"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"Change booking time"[39m
+  [33mclass[39m=[32m"border rounded p-3 mb-3"[39m
+[36m>[39m
+  [36m<h2[39m
+    [33mclass[39m=[32m"h6"[39m
+  [36m>[39m
+    [0mChoose a new time[0m
+  [36m</h2>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"alert alert-danger"[39m
+    [33mrole[39m=[32m"alert"[39m
+  [36m>[39m
+    [0mServer unavailable[0m
+  [36m</div>[39m
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-outline-secondary mt-3"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m>[39m
+    [0mClose[0m
+  [36m</button>[39m
+[36m</section>[39m
+ × tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > My schedule edit form: saving state, then the error under the row
+   → Unable to find an accessible element with the role "button" and name "Saving…"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Edit":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-sm btn-outline-primary"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Remove":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------combobox:
+
+  Name "Edit duration":
+  [36m<select[39m
+    [33mclass[39m=[32m"form-select"[39m
+    [33mid[39m=[32m"edit-duration-21"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "30 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"30"[39m
+  [36m/>[39m
+
+  Name "45 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"45"[39m
+  [36m/>[39m
+
+  Name "60 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"60"[39m
+  [36m/>[39m
+
+  Name "90 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"90"[39m
+  [36m/>[39m
+
+  Name "120 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"120"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Save changes":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-primary btn-sm"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Cancel edit":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"list-group-item"[39m
+  [33mdata-testid[39m=[32m"schedule-slot"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"fw-semibold"[39m
+    [36m>[39m
+      [0m09:00[0m
+      [0m to [0m
+      [0m09:30[0m
+    [36m</span>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"badge text-bg-light border"[39m
+    [36m>[39m
+      [0mAvailable[0m
+    [36m</span>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"d-flex gap-2"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-sm btn-outline-primary"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mEdit[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mRemove[0m
+      [36m</button>[39m
+    [36m</span>[39m
+  [36m</div>[39m
+  [36m<form[39m
+    [33mclass[39m=[32m"row g-2 mt-2"[39m
+    [33mnovalidate[39m=[32m""[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"col-sm-4"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"form-label"[39m
+        [33mfor[39m=[32m"edit-date-21"[39m
+      [36m>[39m
+        [0mEdit date[0m
+      [36m</label>[39m
+      [36m<input[39m
+        [33mclass[39m=[32m"form-control"[39m
+        [33mid[39m=[32m"edit-date-21"[39m
+        [33mtype[39m=[32m"date"[39m
+        [33mvalue[39m=[32m"2030-12-01"[39m
+      [36m/>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"col-sm-4"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"form-label"[39m
+        [33mfor[39m=[32m"edit-time-21"[39m
+      [36m>[39m
+        [0mEdit start time[0m
+      [36m</label>[39m
+      [36m<input[39m
+        [33mclass[39m=[32m"form-control"[39m
+        [33mid[39m=[32m"edit-time-21"[39m
+        [33mtype[39m=[32m"time"[39m
+        [33mvalue[39m=[32m"09:00"[39m
+      [36m/>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"col-sm-4"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"form-label"[39m
+        [33mfor[39m=[32m"edit-duration-21"[39m
+      [36m>[39m
+        [0mEdit duration[0m
+      [36m</label>[39m
+      [36m<select[39m
+        [33mclass[39m=[32m"form-select"[39m
+        [33mid[39m=[32m"edit-duration-21"[39m
+      [36m>[39m
+        [36m<option[39m
+          [33mvalue[39m=[32m"30"[39m
+        [36m>[39m
+          [0m30[0m
+          [0m minutes[0m
+        [36m</option>[39m
+        [36m<option[39m
+          [33mvalue[39m=[32m"45"[39m
+        [36m>[39m
+          [0m45[0m
+          [0m minutes[0m
+        [36m</option>[39m
+        [36m<option[39m
+          [33mvalue[39m=[32m"60"[39m
+        [36m>[39m
+          [0m60[0m
+          [0m minutes[0m
+        [36m</option>[39m
+        [36m<option[39m
+          [33mvalue[39m=[32m"90"[39m
+        [36m>[39m
+          [0m90[0m
+          [0m minutes[0m
+        [36m</option>[39m
+        [36m<option[39m
+          [33mvalue[39m=[32m"120"[39m
+        [36m>[39m
+          [0m120[0m
+          [0m minutes[0m
+        [36m</option>[39m
+      [36m</select>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"col-12 d-flex gap-2"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-primary btn-sm"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m>[39m
+        [0mSave changes[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mCancel edit[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</form>[39m
+[36m</div>[39m
+ ✓ tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > My schedule series form: saving state, then the error
+ × tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > My schedule series form: empty result explains that nothing was added
+   → Unable to find an element with the text: No times were added. See the skipped dates below.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mstyle[39m=[32m"max-width: 720px;"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"h4 mb-3"[39m
+      [36m>[39m
+        [0mMy schedule[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"alert alert-success"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0mAdded 0 of 2 times.[0m
+      [36m</div>[39m
+      [36m<ul[39m
+        [33maria-label[39m=[32m"Skipped weekly times"[39m
+        [33mclass[39m=[32m"list-group mb-3"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"list-group-item"[39m
+        [36m>[39m
+          [0mTue 10 Dec[0m
+          [0m, [0m
+          [0m10:00[0m
+          [0m: [0m
+          [0mOverlaps another slot[0m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mb-3"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"form-label"[39m
+          [33mfor[39m=[32m"schedule"[39m
+        [36m>[39m
+          [0mService[0m
+        [36m</label>[39m
+        [36m<select[39m
+          [33mclass[39m=[32m"form-select"[39m
+          [33mid[39m=[32m"schedule"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"5"[39m
+          [36m>[39m
+            [0mConsultation[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"card mb-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"card-body"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mAdd an available time[0m
+          [36m</h2>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"row g-2"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"date"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m"2030-12-10"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"time"[39m
+              [36m>[39m
+                [0mStart time (Bangkok)[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"time"[39m
+                [33mtype[39m=[32m"time"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"duration"[39m
+              [36m>[39m
+                [0mDuration[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33mclass[39m=[32m"form-select "[39m
+                [33mid[39m=[32m"duration"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"30"[39m
+                [36m>[39m
+                  [0m30[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"45"[39m
+                [36m>[39m
+                  [0m45[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"60"[39m
+                [36m>[39m
+                  [0m60[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"90"[39m
+                [36m>[39m
+                  [0m90[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"120"[39m
+                [36m>[39m
+                  [0m120[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-12"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-check"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mclass[39m=[32m"form-check-input"[39m
+                  [33mid[39m=[32m"repeat-weekly"[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"form-check-label"[39m
+                  [33mfor[39m=[32m"repeat-weekly"[39m
+                [36m>[39m
+                  [0mRepeat weekly[0m
+                [36m</label>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"weeks"[39m
+              [36m>[39m
+                [0mNumber of weeks[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"weeks"[39m
+                [33mmax[39m=[32m"12"[39m
+                [33mmin[39m=[32m"2"[39m
+                [33mstep[39m=[32m"1"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"2"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-12"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-primary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mAdd 2 weekly times[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<h2[39m
+        [33mclass[39m=[32m"h5"[39m
+      [36m>[39m
+        [0mTimes and bookings[0m
+      [36m</h2>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"mb-3"[39m
+      [36m>[39m
+        [36m<h3[39m
+          [33mclass[39m=[32m"h6 text-body-secondary"[39m
+        [36m>[39m
+          [0mSun 1 Dec[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"list-group"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"list-group-item"[39m
+            [33mdata-testid[39m=[32m"schedule-slot"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"fw-semibold"[39m
+              [36m>[39m
+                [0m09:00[0m
+                [0m to [0m
+                [0m09:30[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"badge text-bg-light border"[39m
+              [36m>[39m
+                [0mAvailable[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"d-flex gap-2"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"btn btn-sm btn-outline-primary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mRemove[0m
+                [36m</button>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"mb-3"[39m
+      [36m>[39m
+        [36m<h3[39m
+          [33mclass[39m=[32m"h6 text-body-secondary"[39m
+        [36m>[39m
+          [0mMon 2 Dec[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"list-group"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"list-group-item"[39m
+            [33mdata-testid[39m=[32m"schedule-slot"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"fw-semibold"[39m
+              [36m>[39m
+                [0m09:00[0m
+                [0m to [0m
+                [0m09:30[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"badge text-bg-primary me-2"[39m
+                [36m>[39m
+                  [0mBooked[0m
+                [36m</span>[39m
+                [0mC1[0m
+                [0m: [0m
+                [0mScalp check[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCancel booking[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"schedule-bookings-heading"[39m
+        [33mclass[39m=[32m"mt-5"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"h5"[39m
+          [33mid[39m=[32m"schedule-bookings-heading"[39m
+        [36m>[39m
+          [0mBookings[0m
+        [36m</h2>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Filter schedule bookings"[39m
+          [33mclass[39m=[32m"card card-body mb-3"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"row g-2 align-items-end"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"booking-status"[39m
+              [36m>[39m
+                [0mStatus[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33mclass[39m=[32m"form-select "[39m
+                [33mid[39m=[32m"booking-status"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mAll[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"ACTIVE"[39m
+                [36m>[39m
+                  [0mActive[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"CANCELLED"[39m
+                [36m>[39m
+                  [0mCancelled[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"COMPLETED"[39m
+                [36m>[39m
+                  [0mCompleted[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"NO_SHOW"[39m
+                [36m>[39m
+                  [0mNo-show[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-3"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"booking-from"[39m
+              [36m>[39m
+                [0mFrom[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"booking-from"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-3"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"booking-to"[39m
+              [36m>[39m
+                [0mTo[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"booking-to"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-2 d-flex gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-primary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mApply[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-outline-secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mClear[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<p>[39m
+          [0mNo bookings match these filters.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ × tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > My schedule cancel form: saving state, then the error
+   → Unable to find an accessible element with the role "button" and name "Cancelling…"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Cancel booking":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------textbox:
+
+  Name "Reason":
+  [36m<input[39m
+    [33mclass[39m=[32m"form-control "[39m
+    [33mid[39m=[32m"cancel-reason-22"[39m
+    [33mvalue[39m=[32m"Doctor unavailable"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Confirm cancellation":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-danger btn-sm"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Keep booking":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"list-group-item"[39m
+  [33mdata-testid[39m=[32m"schedule-slot"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"fw-semibold"[39m
+    [36m>[39m
+      [0m09:00[0m
+      [0m to [0m
+      [0m09:30[0m
+    [36m</span>[39m
+    [36m<span>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"badge text-bg-primary me-2"[39m
+      [36m>[39m
+        [0mBooked[0m
+      [36m</span>[39m
+      [0mC1[0m
+      [0m: [0m
+      [0mScalp check[0m
+    [36m</span>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+      [33mdisabled[39m=[32m""[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mCancel booking[0m
+    [36m</button>[39m
+  [36m</div>[39m
+  [36m<form[39m
+    [33mclass[39m=[32m"mt-2"[39m
+    [33mnovalidate[39m=[32m""[39m
+  [36m>[39m
+    [36m<label[39m
+      [33mclass[39m=[32m"form-label"[39m
+      [33mfor[39m=[32m"cancel-reason-22"[39m
+    [36m>[39m
+      [0mReason[0m
+    [36m</label>[39m
+    [36m<input[39m
+      [33mclass[39m=[32m"form-control "[39m
+      [33mid[39m=[32m"cancel-reason-22"[39m
+      [33mvalue[39m=[32m"Doctor unavailable"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"d-flex gap-2 mt-2"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-danger btn-sm"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m>[39m
+        [0mConfirm cancellation[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mKeep booking[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</form>[39m
+[36m</div>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > change-time picker: error, with a retry that loads the times
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Try again"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Choose a new time":
+  [36m<h2[39m
+    [33mclass[39m=[32m"h6"[39m
+  [36m/>[39m
+
+  --------------------------------------------------alert:
+
+  Name "":
+  [36m<div[39m
+    [33mclass[39m=[32m"alert alert-danger"[39m
+    [33mrole[39m=[32m"alert"[39m
+  [36m/>[39m
+
+  --------------------------------------------------button:
+
+  Name "Close":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-outline-secondary mt-3"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"Change booking time"[39m
+  [33mclass[39m=[32m"border rounded p-3 mb-3"[39m
+[36m>[39m
+  [36m<h2[39m
+    [33mclass[39m=[32m"h6"[39m
+  [36m>[39m
+    [0mChoose a new time[0m
+  [36m</h2>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"alert alert-danger"[39m
+    [33mrole[39m=[32m"alert"[39m
+  [36m>[39m
+    [0mServer unavailable[0m
+  [36m</div>[39m
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-outline-secondary mt-3"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m>[39m
+    [0mClose[0m
+  [36m</button>[39m
+[36m</section>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/ui-quality.test.tsx:63:50
+     61|     expect(await within(picker).findByRole("alert")).toHaveTextContent…
+     62|     expect(within(picker).queryByRole("status")).not.toBeInTheDocument…
+     63|     await userEvent.setup().click(within(picker).getByRole("button", {…
+       |                                                  ^
+     64|     expect(await within(picker).findByLabelText("Available time")).toB…
+     65|     expect(within(picker).queryByRole("alert")).not.toBeInTheDocument(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > My schedule edit form: saving state, then the error under the row
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Saving…"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Edit":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-sm btn-outline-primary"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Remove":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------combobox:
+
+  Name "Edit duration":
+  [36m<select[39m
+    [33mclass[39m=[32m"form-select"[39m
+    [33mid[39m=[32m"edit-duration-21"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "30 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"30"[39m
+  [36m/>[39m
+
+  Name "45 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"45"[39m
+  [36m/>[39m
+
+  Name "60 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"60"[39m
+  [36m/>[39m
+
+  Name "90 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"90"[39m
+  [36m/>[39m
+
+  Name "120 minutes":
+  [36m<option[39m
+    [33mvalue[39m=[32m"120"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Save changes":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-primary btn-sm"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Cancel edit":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"list-group-item"[39m
+  [33mdata-testid[39m=[32m"schedule-slot"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"fw-semibold"[39m
+    [36m>[39m
+      [0m09:00[0m
+      [0m to [0m
+      [0m09:30[0m
+    [36m</span>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"badge text-bg-light border"[39m
+    [36m>[39m
+      [0mAvailable[0m
+    [36m</span>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"d-flex gap-2"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-sm btn-outline-primary"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mEdit[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mRemove[0m
+      [36m</button>[39m
+    [36m</span>[39m
+  [36m</div>[39m
+  [36m<form[39m
+    [33mclass[39m=[32m"row g-2 mt-2"[39m
+    [33mnovalidate[39m=[32m""[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"col-sm-4"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"form-label"[39m
+        [33mfor[39m=[32m"edit-date-21"[39m
+      [36m>[39m
+        [0mEdit date[0m
+      [36m</label>[39m
+      [36m<input[39m
+        [33mclass[39m=[32m"form-control"[39m
+        [33mid[39m=[32m"edit-date-21"[39m
+        [33mtype[39m=[32m"date"[39m
+        [33mvalue[39m=[32m"2030-12-01"[39m
+      [36m/>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"col-sm-4"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"form-label"[39m
+        [33mfor[39m=[32m"edit-time-21"[39m
+      [36m>[39m
+        [0mEdit start time[0m
+      [36m</label>[39m
+      [36m<input[39m
+        [33mclass[39m=[32m"form-control"[39m
+        [33mid[39m=[32m"edit-time-21"[39m
+        [33mtype[39m=[32m"time"[39m
+        [33mvalue[39m=[32m"09:00"[39m
+      [36m/>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"col-sm-4"[39m
+    [36m>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"form-label"[39m
+        [33mfor[39m=[32m"edit-duration-21"[39m
+      [36m>[39m
+        [0mEdit duration[0m
+      [36m</label>[39m
+      [36m<select[39m
+        [33mclass[39m=[32m"form-select"[39m
+        [33mid[39m=[32m"edit-duration-21"[39m
+      [36m>[39m
+        [36m<option[39m
+          [33mvalue[39m=[32m"30"[39m
+        [36m>[39m
+          [0m30[0m
+          [0m minutes[0m
+        [36m</option>[39m
+        [36m<option[39m
+          [33mvalue[39m=[32m"45"[39m
+        [36m>[39m
+          [0m45[0m
+          [0m minutes[0m
+        [36m</option>[39m
+        [36m<option[39m
+          [33mvalue[39m=[32m"60"[39m
+        [36m>[39m
+          [0m60[0m
+          [0m minutes[0m
+        [36m</option>[39m
+        [36m<option[39m
+          [33mvalue[39m=[32m"90"[39m
+        [36m>[39m
+          [0m90[0m
+          [0m minutes[0m
+        [36m</option>[39m
+        [36m<option[39m
+          [33mvalue[39m=[32m"120"[39m
+        [36m>[39m
+          [0m120[0m
+          [0m minutes[0m
+        [36m</option>[39m
+      [36m</select>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"col-12 d-flex gap-2"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-primary btn-sm"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m>[39m
+        [0mSave changes[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mCancel edit[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</form>[39m
+[36m</div>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/ui-quality.test.tsx:76:24
+     74|     await user.click(within(row).getByRole("button", { name: "Edit" })…
+     75|     await user.click(within(row).getByRole("button", { name: "Save cha…
+     76|     expect(within(row).getByRole("button", { name: "Saving…" })).toBeD…
+       |                        ^
+     77|     reject(new Error("Server unavailable"));
+     78|     expect(await within(row).findByRole("alert")).toHaveTextContent("S…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > My schedule series form: empty result explains that nothing was added
+TestingLibraryElementError: Unable to find an element with the text: No times were added. See the skipped dates below.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mstyle[39m=[32m"max-width: 720px;"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"h4 mb-3"[39m
+      [36m>[39m
+        [0mMy schedule[0m
+      [36m</h1>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"alert alert-success"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0mAdded 0 of 2 times.[0m
+      [36m</div>[39m
+      [36m<ul[39m
+        [33maria-label[39m=[32m"Skipped weekly times"[39m
+        [33mclass[39m=[32m"list-group mb-3"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"list-group-item"[39m
+        [36m>[39m
+          [0mTue 10 Dec[0m
+          [0m, [0m
+          [0m10:00[0m
+          [0m: [0m
+          [0mOverlaps another slot[0m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mb-3"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"form-label"[39m
+          [33mfor[39m=[32m"schedule"[39m
+        [36m>[39m
+          [0mService[0m
+        [36m</label>[39m
+        [36m<select[39m
+          [33mclass[39m=[32m"form-select"[39m
+          [33mid[39m=[32m"schedule"[39m
+        [36m>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"5"[39m
+          [36m>[39m
+            [0mConsultation[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"card mb-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"card-body"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"h6"[39m
+          [36m>[39m
+            [0mAdd an available time[0m
+          [36m</h2>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"row g-2"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"date"[39m
+              [36m>[39m
+                [0mDate[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"date"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m"2030-12-10"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"time"[39m
+              [36m>[39m
+                [0mStart time (Bangkok)[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"time"[39m
+                [33mtype[39m=[32m"time"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"duration"[39m
+              [36m>[39m
+                [0mDuration[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33mclass[39m=[32m"form-select "[39m
+                [33mid[39m=[32m"duration"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"30"[39m
+                [36m>[39m
+                  [0m30[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"45"[39m
+                [36m>[39m
+                  [0m45[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"60"[39m
+                [36m>[39m
+                  [0m60[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"90"[39m
+                [36m>[39m
+                  [0m90[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"120"[39m
+                [36m>[39m
+                  [0m120[0m
+                  [0m minutes[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-12"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"form-check"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mclass[39m=[32m"form-check-input"[39m
+                  [33mid[39m=[32m"repeat-weekly"[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"form-check-label"[39m
+                  [33mfor[39m=[32m"repeat-weekly"[39m
+                [36m>[39m
+                  [0mRepeat weekly[0m
+                [36m</label>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"weeks"[39m
+              [36m>[39m
+                [0mNumber of weeks[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"weeks"[39m
+                [33mmax[39m=[32m"12"[39m
+                [33mmin[39m=[32m"2"[39m
+                [33mstep[39m=[32m"1"[39m
+                [33mtype[39m=[32m"number"[39m
+                [33mvalue[39m=[32m"2"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-12"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-primary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mAdd 2 weekly times[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<h2[39m
+        [33mclass[39m=[32m"h5"[39m
+      [36m>[39m
+        [0mTimes and bookings[0m
+      [36m</h2>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"mb-3"[39m
+      [36m>[39m
+        [36m<h3[39m
+          [33mclass[39m=[32m"h6 text-body-secondary"[39m
+        [36m>[39m
+          [0mSun 1 Dec[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"list-group"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"list-group-item"[39m
+            [33mdata-testid[39m=[32m"schedule-slot"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"fw-semibold"[39m
+              [36m>[39m
+                [0m09:00[0m
+                [0m to [0m
+                [0m09:30[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"badge text-bg-light border"[39m
+              [36m>[39m
+                [0mAvailable[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"d-flex gap-2"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"btn btn-sm btn-outline-primary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mEdit[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mRemove[0m
+                [36m</button>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"mb-3"[39m
+      [36m>[39m
+        [36m<h3[39m
+          [33mclass[39m=[32m"h6 text-body-secondary"[39m
+        [36m>[39m
+          [0mMon 2 Dec[0m
+        [36m</h3>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"list-group"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"list-group-item"[39m
+            [33mdata-testid[39m=[32m"schedule-slot"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"fw-semibold"[39m
+              [36m>[39m
+                [0m09:00[0m
+                [0m to [0m
+                [0m09:30[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"badge text-bg-primary me-2"[39m
+                [36m>[39m
+                  [0mBooked[0m
+                [36m</span>[39m
+                [0mC1[0m
+                [0m: [0m
+                [0mScalp check[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCancel booking[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"schedule-bookings-heading"[39m
+        [33mclass[39m=[32m"mt-5"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"h5"[39m
+          [33mid[39m=[32m"schedule-bookings-heading"[39m
+        [36m>[39m
+          [0mBookings[0m
+        [36m</h2>[39m
+        [36m<form[39m
+          [33maria-label[39m=[32m"Filter schedule bookings"[39m
+          [33mclass[39m=[32m"card card-body mb-3"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"row g-2 align-items-end"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-4"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"booking-status"[39m
+              [36m>[39m
+                [0mStatus[0m
+              [36m</label>[39m
+              [36m<select[39m
+                [33mclass[39m=[32m"form-select "[39m
+                [33mid[39m=[32m"booking-status"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m>[39m
+                  [0mAll[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"ACTIVE"[39m
+                [36m>[39m
+                  [0mActive[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"CANCELLED"[39m
+                [36m>[39m
+                  [0mCancelled[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"COMPLETED"[39m
+                [36m>[39m
+                  [0mCompleted[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"NO_SHOW"[39m
+                [36m>[39m
+                  [0mNo-show[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-3"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"booking-from"[39m
+              [36m>[39m
+                [0mFrom[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"booking-from"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-3"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"form-label"[39m
+                [33mfor[39m=[32m"booking-to"[39m
+              [36m>[39m
+                [0mTo[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"form-control "[39m
+                [33mid[39m=[32m"booking-to"[39m
+                [33mtype[39m=[32m"date"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"col-sm-2 d-flex gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-primary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mApply[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"btn btn-outline-secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mClear[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+        [36m<p>[39m
+          [0mNo bookings match these filters.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/ui-quality.test.tsx:112:19
+    110|     await user.click(screen.getByRole("button", { name: "Add 2 weekly …
+    111|     expect(await screen.findByText("Added 0 of 2 times.")).toBeVisible…
+    112|     expect(screen.getByText("No times were added. See the skipped date…
+       |                   ^
+    113|     expect(within(screen.getByRole("list", { name: "Skipped weekly tim…
+    114|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/ui-quality.test.tsx > T-115 Sprint 2 data views show loading, empty and error states (AC-94) > My schedule cancel form: saving state, then the error
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Cancelling…"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "Cancel booking":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------textbox:
+
+  Name "Reason":
+  [36m<input[39m
+    [33mclass[39m=[32m"form-control "[39m
+    [33mid[39m=[32m"cancel-reason-22"[39m
+    [33mvalue[39m=[32m"Doctor unavailable"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Confirm cancellation":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-danger btn-sm"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Keep booking":
+  [36m<button[39m
+    [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33mclass[39m=[32m"list-group-item"[39m
+  [33mdata-testid[39m=[32m"schedule-slot"[39m
+[36m>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"d-flex flex-wrap justify-content-between align-items-center gap-2"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"fw-semibold"[39m
+    [36m>[39m
+      [0m09:00[0m
+      [0m to [0m
+      [0m09:30[0m
+    [36m</span>[39m
+    [36m<span>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"badge text-bg-primary me-2"[39m
+      [36m>[39m
+        [0mBooked[0m
+      [36m</span>[39m
+      [0mC1[0m
+      [0m: [0m
+      [0mScalp check[0m
+    [36m</span>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"btn btn-sm btn-outline-danger"[39m
+      [33mdisabled[39m=[32m""[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0mCancel booking[0m
+    [36m</button>[39m
+  [36m</div>[39m
+  [36m<form[39m
+    [33mclass[39m=[32m"mt-2"[39m
+    [33mnovalidate[39m=[32m""[39m
+  [36m>[39m
+    [36m<label[39m
+      [33mclass[39m=[32m"form-label"[39m
+      [33mfor[39m=[32m"cancel-reason-22"[39m
+    [36m>[39m
+      [0mReason[0m
+    [36m</label>[39m
+    [36m<input[39m
+      [33mclass[39m=[32m"form-control "[39m
+      [33mid[39m=[32m"cancel-reason-22"[39m
+      [33mvalue[39m=[32m"Doctor unavailable"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"d-flex gap-2 mt-2"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-danger btn-sm"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m>[39m
+        [0mConfirm cancellation[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"btn btn-outline-secondary btn-sm"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0mKeep booking[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</form>[39m
+[36m</div>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/ui-quality.test.tsx:125:24
+    123|     await user.type(within(row).getByLabelText("Reason"), "Doctor unav…
+    124|     await user.click(within(row).getByRole("button", { name: "Confirm …
+    125|     expect(within(row).getByRole("button", { name: "Cancelling…" })).t…
+       |                        ^
+    126|     reject(new Error("Server unavailable"));
+    127|     expect(await within(row).findByRole("alert")).toHaveTextContent("S…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  21:09:37
+   Duration  1.63s (transform 95ms, setup 72ms, collect 205ms, tests 514ms, environment 387ms, prepare 82ms)
+

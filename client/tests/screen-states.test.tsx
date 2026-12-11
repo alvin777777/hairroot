@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as api from "../src/api.js";
 import MyBookings from "../src/pages/MyBookings.js";
 import SchedulePage from "../src/pages/SchedulePage.js";
@@ -9,11 +9,14 @@ import SlotsPage from "../src/pages/SlotsPage.js";
 const pending = () => new Promise<never>(() => {});
 const failing = () => Promise.reject(new Error("Server unavailable"));
 const show = (ui: JSX.Element) => render(<MemoryRouter>{ui}</MemoryRouter>);
+// F-15: My schedule also loads the Summary; these tests are about other behaviour.
+beforeEach(() => { vi.spyOn(api, "getScheduleSummary").mockResolvedValue({ summary: { scheduleId: 5, from: null, to: null, slots: 0, booked: 0, cancelled: 0, completed: 0, noShow: 0, utilisation: null } }); });
 afterEach(() => vi.restoreAllMocks());
 
 describe("T-26 data screen states (AC-26)", () => {
   it("slot list shows loading, empty, and error states", async () => {
     const spy = vi.spyOn(api, "getAvailableSlots").mockImplementation(pending);
+    vi.spyOn(api, "getSpecialists").mockResolvedValue({ specialists: [] });
     const first = show(<SlotsPage />);
     expect(screen.getByRole("status")).toHaveTextContent("Loading available times");
     first.unmount();
@@ -47,6 +50,7 @@ describe("T-26 data screen states (AC-26)", () => {
   it("schedule screen shows loading, empty, and error states", async () => {
     const schedules = vi.spyOn(api, "getMySchedules").mockImplementation(pending);
     const slots = vi.spyOn(api, "getScheduleSlots");
+    vi.spyOn(api, "getScheduleBookings").mockResolvedValue({ bookings: [] });
     const first = show(<SchedulePage />);
     expect(screen.getByRole("status")).toHaveTextContent("Loading schedules");
     first.unmount();

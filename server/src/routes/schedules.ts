@@ -5,6 +5,10 @@ import { forbidden, notFound } from "../services/httpError.js";
 import { cancelBySpecialist } from "../services/bookings.js";
 import { recordOutcome } from "../services/outcomes.js";
 import { createSlot, createWeeklySeries, editSlot, parseSeriesInput, parseSlotTimes, removeSlot } from "../services/slots.js";
+import { listScheduleBookings } from "../services/bookings.js";
+import { listBookingEvents } from "../services/history.js";
+import { scheduleSummary } from "../services/summary.js";
+import { parseBookingFilterStatus, parseDateFilter } from "../services/filters.js";
 
 export const schedulesRouter = Router();
 
@@ -128,6 +132,54 @@ schedulesRouter.get("/:id/slots", ...asStaff, async (req, res, next) => {
         };
       }),
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+schedulesRouter.get("/:id/bookings", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const filters = { ...parseDateFilter(req.query), status: parseBookingFilterStatus(req.query.status) };
+    const bookings = await listScheduleBookings(schedule.id, filters);
+    res.json({ bookings: bookings.map((booking) => ({
+      id: booking.id,
+      status: booking.status,
+      topic: booking.topic,
+      customer: booking.customer,
+      slot: { id: booking.slot.id, startAt: booking.slot.startAt, endAt: booking.slot.endAt },
+      cancelledBy: booking.cancelledBy,
+      cancelReason: booking.cancelReason,
+      outcomeAt: booking.outcomeAt,
+    })) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// F-14 (AC-85): the specialist assigned to the schedule that holds the booking's current slot.
+schedulesRouter.get("/:id/bookings/:bookingId/history", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const bookingId = parseBookingId(req.params.bookingId);
+    const booking = await getPrisma().booking.findUnique({ where: { id: bookingId }, select: { id: true, slot: { select: { scheduleId: true } } } });
+    if (!booking || booking.slot.scheduleId !== schedule.id) throw notFound("Booking");
+    res.json({ events: await listBookingEvents(booking.id) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// F-15 (BR-15): only the specialist assigned to this schedule; no cross-schedule totals.
+schedulesRouter.get("/:id/summary", ...asStaff, async (req, res, next) => {
+  try {
+    const schedule = await assignedSchedule(req.params.id, currentUser(req).id);
+    const filters = parseDateFilter(req.query);
+    const echo = (value: unknown) => (typeof value === "string" && value !== "" ? value : null);
+    res.json({ summary: {
+      scheduleId: schedule.id, from: filters.from ? echo(req.query.from) : null, to: filters.toExclusive ? echo(req.query.to) : null,
+      ...(await scheduleSummary(schedule.id, filters)),
+    } });
   } catch (err) {
     next(err);
   }
