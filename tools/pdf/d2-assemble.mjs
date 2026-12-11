@@ -65,8 +65,57 @@ function expand(cell) {
 }
 
 const CANDIDATE = "`v0.3.0-rc1` (`8e8ae59`)";
-// Final mode: requirement -> "PASS/FAIL/SKIPPED/INCOMPLETE; version", filled from the final run.
+// Final mode: the last column is computed from the verbose logs of the run on the final release
+// (docs/deliverables/final/evidence/v1-*.txt). A requirement is PASS only if every planned test ID
+// appears in a passing line and none in a failing line. Manual checks map to their own evidence.
+const FINAL_VERSION = "`v1.0.0` (`63ecd40`)";
+const FINAL_EVIDENCE = "docs/deliverables/final/evidence";
+const FINAL_MANUAL = {
+  "M-01": process.env.FINAL_M01 ?? null, // set once the live read-back on v1.0.0 is captured
+  "M-02": "M-02 on the `v1.0.0` tag: passed (`v1-m02-secrets.txt`)",
+};
 const FINAL_RESULTS = {};
+function finalOutcomes() {
+  const passed = new Set();
+  const failed = new Set();
+  for (const name of ["v1-server.txt", "v1-client.txt", "v1-e2e.txt"]) {
+    let text = "";
+    try { text = read(`${FINAL_EVIDENCE}/${name}`); } catch { continue; }
+    for (const line of text.split("\n")) {
+      const ids = line.match(/\bT-\d+[a-c]?\b/g);
+      if (!ids) continue;
+      if (line.includes("✓")) ids.forEach((id) => passed.add(id));
+      if (line.includes("×") || line.includes("✘")) ids.forEach((id) => failed.add(id));
+    }
+  }
+  let t101 = null;
+  try {
+    const p95 = [...read(`${FINAL_EVIDENCE}/v1-t101.txt`).matchAll(/"p95Ms": ([\d.]+)/g)].map((m) => +m[1]);
+    const ok = (read(`${FINAL_EVIDENCE}/v1-t101.txt`).match(/"passed": true/g) ?? []).length;
+    if (p95.length && ok === p95.length) t101 = `T-101: ${p95.length} runs, p95 ${Math.min(...p95)}–${Math.max(...p95)} ms ≤ 500 ms`;
+  } catch {}
+  return { passed, failed, t101 };
+}
+function finalResult(req, ids, outcomes) {
+  if (req === "NFR-11" || req === "NFR-12") {
+    return `PASS; ${FINAL_VERSION}: deploy run 48839075026 from \`main\`, migration job hairroot-migrate-g9hpt, revision hairroot-sha-63ecd40738e3-48839075026-1, \`/api/version\` and footer show \`63ecd40\` (D.5)`;
+  }
+  const tests = ids.filter((id) => id.startsWith("T-"));
+  const manual = ids.filter((id) => id.startsWith("M-"));
+  const notes = [];
+  let ok = true;
+  for (const id of tests) {
+    if (id === "T-101") { if (outcomes.t101) notes.push(outcomes.t101); else ok = false; continue; }
+    if (outcomes.failed.has(id) || !outcomes.passed.has(id)) ok = false;
+  }
+  for (const id of manual) {
+    if (FINAL_MANUAL[id]) notes.push(FINAL_MANUAL[id]);
+    else return `[PENDING: ${id} on the live final release]`;
+  }
+  if (!ok) return `FAIL or not run on ${FINAL_VERSION}: check D.1`;
+  const suite = tests.filter((id) => id !== "T-101");
+  return [`PASS; ${FINAL_VERSION}`, ...(suite.length ? [`${suite.length === 1 ? suite[0] : `${suite.length} tests`} passed in the final suites (D.1)`] : []), ...notes].join("; ");
+}
 // Manual checks repeated on the candidate, with their evidence.
 const MANUAL_ON_CANDIDATE = {
   "M-01": "M-01 repeated on the live candidate 4 Dec 2026: booking created before the deploy read back (E.4)",
@@ -80,6 +129,7 @@ function matrix() {
   const head = mode === "final"
     ? "| Req. | Feature | Sprint | AC or target | Planned tests | Actual test files or method | Earlier result (history) | Final result and version |\n|---|---|---|---|---|---|---|---|"
     : "| Req. | Feature | Sprint | AC or NFR verification | Planned tests | Actual test files | Implemented | Result and version |\n|---|---|---|---|---|---|---|---|";
+  const outcomes = mode === "final" ? finalOutcomes() : null;
   const body = rows.map(([req, feature, sprint, ac, tests]) => {
     const ids = expand(tests);
     // Folder is implied by the name: *.api/*.unit = server/tests, *.test.tsx = client/tests, *.spec.ts = e2e/tests.
@@ -110,7 +160,7 @@ function matrix() {
     if (!s3 && missing.length) result += `; Sprint 3 tests ${missing.join(", ")} planned, not yet written`;
     const fileCell = files.join("<br>") || (manual.length ? "Manual check" : "—");
     if (mode === "final") {
-      const final = FINAL_RESULTS[req] ?? `[PENDING: result on the final release]`;
+      const final = FINAL_RESULTS[req] ?? finalResult(req, ids, outcomes);
       return `| ${req} | ${feature} | ${sprint} | ${ac} | ${tests} | ${fileCell} | ${implemented === "Yes" || implemented === "Yes (F-13)" ? result : "Not implemented at the candidate"} | ${final} |`;
     }
     return `| ${req} | ${feature} | ${sprint} | ${ac} | ${tests} | ${fileCell} | ${implemented} | ${result} |`;

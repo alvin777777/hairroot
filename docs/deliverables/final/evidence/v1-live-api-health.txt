@@ -1,0 +1,25 @@
+Live checks on v1.0.0, 12 Dec 2026 00:56 +07, by ไอโว (alvin777777). Each request: curl -s -w "HTTP <status>" <url>
+
+GET /api/health
+{"status":"ok"}
+HTTP 200
+
+GET /api/ready
+{"status":"ready","db":"connected"}
+HTTP 200
+
+GET /api/version
+{"commit":"63ecd40738e3019831194ca2a2ec801c5daec815"}
+HTTP 200
+
+GET /api/bookings/mine (no session)
+{"error":"Authentication required.","code":"UNAUTHENTICATED"}
+HTTP 401
+
+GET /api/schedules/1/summary (no session)
+{"error":"Authentication required.","code":"UNAUTHENTICATED"}
+HTTP 401
+
+GET /api/bookings/1/history (no session)
+{"error":"Authentication required.","code":"UNAUTHENTICATED"}
+HTTP 401

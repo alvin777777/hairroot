@@ -1,0 +1,63 @@
+
+> hairroot-server@0.1.0 measure:available
+> tsx scripts/measure-available.ts
+
+{
+  "test": "F-12 T-101",
+  "measuredAt": "2026-12-11T17:55:17.147Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "release": "23.5.0",
+    "cpus": 8
+  },
+  "slots": 1000,
+  "warmupRequests": 10,
+  "measuredRequests": 100,
+  "p50Ms": 32.32,
+  "p95Ms": 34.05,
+  "targetP95Ms": 500,
+  "passed": true
+}
+
+> hairroot-server@0.1.0 measure:available
+> tsx scripts/measure-available.ts
+
+{
+  "test": "F-12 T-101",
+  "measuredAt": "2026-12-11T17:55:21.378Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "release": "23.5.0",
+    "cpus": 8
+  },
+  "slots": 1000,
+  "warmupRequests": 10,
+  "measuredRequests": 100,
+  "p50Ms": 30.52,
+  "p95Ms": 31.86,
+  "targetP95Ms": 500,
+  "passed": true
+}
+
+> hairroot-server@0.1.0 measure:available
+> tsx scripts/measure-available.ts
+
+{
+  "test": "F-12 T-101",
+  "measuredAt": "2026-12-11T17:55:25.638Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "release": "23.5.0",
+    "cpus": 8
+  },
+  "slots": 1000,
+  "warmupRequests": 10,
+  "measuredRequests": 100,
+  "p50Ms": 31.27,
+  "p95Ms": 32.56,
+  "targetP95Ms": 500,
+  "passed": true
+}
