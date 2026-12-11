@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as api from "../src/api.js";
 import SchedulePage from "../src/pages/SchedulePage.js";
 import SlotsPage from "../src/pages/SlotsPage.js";
@@ -11,6 +11,8 @@ const available: api.SlotView[] = [{
   scheduleName: "Consultation", specialistName: "Dr. One",
 }];
 
+// F-15: My schedule also loads the Summary; these tests are about other behaviour.
+beforeEach(() => { vi.spyOn(api, "getScheduleSummary").mockResolvedValue({ summary: { scheduleId: 5, from: null, to: null, slots: 0, booked: 0, cancelled: 0, completed: 0, noShow: 0, utilisation: null } }); });
 afterEach(() => vi.restoreAllMocks());
 
 describe("F-12 filtering UI", () => {

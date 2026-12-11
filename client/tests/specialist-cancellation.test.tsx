@@ -26,6 +26,8 @@ function schedule(nextSlots?: api.ScheduleSlot[]) {
 
 // F-14: the booking detail also loads History; these tests are about other behaviour.
 beforeEach(() => { vi.spyOn(api, "getBookingHistory").mockResolvedValue({ events: [] }); });
+// F-15: My schedule also loads the Summary; these tests are about other behaviour.
+beforeEach(() => { vi.spyOn(api, "getScheduleSummary").mockResolvedValue({ summary: { scheduleId: 5, from: null, to: null, slots: 0, booked: 0, cancelled: 0, completed: 0, noShow: 0, utilisation: null } }); });
 afterEach(() => vi.restoreAllMocks());
 
 describe("T-84 specialist cancellation UI", () => {

@@ -149,6 +149,20 @@ export const cancelBooking = (id: number) =>
 export const rescheduleBooking = (id: number, slotId: number) =>
   apiFetch<{ booking: Booking }>(`/api/bookings/${id}/reschedule`, { method: "POST", body: JSON.stringify({ slotId }) });
 
+export interface ScheduleSummary {
+  scheduleId: number;
+  from: string | null;
+  to: string | null;
+  slots: number;
+  booked: number;
+  cancelled: number;
+  completed: number;
+  noShow: number;
+  utilisation: number | null;
+}
+export const getScheduleSummary = (scheduleId: number, range: { from?: string; to?: string } = {}) =>
+  apiFetch<{ summary: ScheduleSummary }>(`/api/schedules/${scheduleId}/summary${queryString(range)}`);
+
 export type BookingEventType = "CREATED" | "RESCHEDULED" | "CANCELLED" | "COMPLETED" | "NO_SHOW";
 export interface BookingEvent {
   type: BookingEventType;
