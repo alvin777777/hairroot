@@ -59,6 +59,7 @@ function expand(cell) {
 const CANDIDATE = "`v0.3.0-rc1` (`8e8ae59`)";
 // Manual checks repeated on the candidate, with their evidence.
 const MANUAL_ON_CANDIDATE = {
+  "M-01": "M-01 repeated on the live candidate 4 Dec 2026: booking created before the deploy read back (E.4)",
   "M-02": "M-02 repeated on the candidate 3 Dec 2026: passed (`rc1-m02-secrets.txt`)",
 };
 function matrix() {
