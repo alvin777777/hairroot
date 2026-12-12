@@ -1,0 +1,441 @@
+{
+  "outcome": {
+    "kind": "UAT-13",
+    "date": "2026-12-12",
+    "time": "12:44",
+    "startEpoch": 1797054240000,
+    "status": 201,
+    "body": {
+      "slot": {
+        "id": 207,
+        "scheduleId": 1,
+        "startAt": "2026-12-12T05:44:00.000Z",
+        "endAt": "2026-12-12T06:14:00.000Z"
+      }
+    },
+    "bookingResponse": {
+      "status": 201,
+      "body": {
+        "booking": {
+          "id": 19,
+          "status": "ACTIVE",
+          "topic": "UAT final outcome",
+          "createdAt": "2026-12-12T05:38:37.379Z",
+          "cancelledBy": null,
+          "cancelReason": null,
+          "outcomeAt": null,
+          "slot": {
+            "id": 207,
+            "startAt": "2026-12-12T05:44:00.000Z",
+            "endAt": "2026-12-12T06:14:00.000Z",
+            "scheduleName": "Hair transplant consultation",
+            "specialistName": "Dr. Somchai Prasert",
+            "specialistId": 1
+          }
+        }
+      }
+    },
+    "bookingUrl": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/19",
+    "before": {
+      "at": "2026-12-12T05:38:37.701Z",
+      "text": "12:44 to 13:14\nBookedAnan Suksan: UAT final outcome\nCancel booking",
+      "completedButtons": 0,
+      "summary": "Summary\n\nAll dates. Use the Bookings filter below to choose a date range.\n\nSlots\n101\nBooked\n13\nCancelled\n2\nCompleted\n2\nNo-show\n0\nUtilisation\n14.9%"
+    }
+  },
+  "futureDate": "2026-12-27",
+  "future": [
+    {
+      "name": "UAT-01",
+      "date": "2026-12-27",
+      "time": "14:23",
+      "status": 201,
+      "body": {
+        "slot": {
+          "id": 208,
+          "scheduleId": 1,
+          "startAt": "2026-12-27T07:23:00.000Z",
+          "endAt": "2026-12-27T07:53:00.000Z"
+        }
+      }
+    },
+    {
+      "name": "UAT-09-from",
+      "date": "2026-12-27",
+      "time": "15:23",
+      "status": 201,
+      "body": {
+        "slot": {
+          "id": 209,
+          "scheduleId": 1,
+          "startAt": "2026-12-27T08:23:00.000Z",
+          "endAt": "2026-12-27T08:53:00.000Z"
+        }
+      }
+    },
+    {
+      "name": "UAT-09-to",
+      "date": "2026-12-27",
+      "time": "16:23",
+      "status": 201,
+      "body": {
+        "slot": {
+          "id": 210,
+          "scheduleId": 1,
+          "startAt": "2026-12-27T09:23:00.000Z",
+          "endAt": "2026-12-27T09:53:00.000Z"
+        }
+      }
+    },
+    {
+      "name": "UAT-11",
+      "date": "2026-12-27",
+      "time": "17:23",
+      "status": 201,
+      "body": {
+        "slot": {
+          "id": 211,
+          "scheduleId": 1,
+          "startAt": "2026-12-27T10:23:00.000Z",
+          "endAt": "2026-12-27T10:53:00.000Z"
+        }
+      }
+    },
+    {
+      "name": "UAT-12-S1",
+      "date": "2026-12-27",
+      "time": "18:23",
+      "status": 201,
+      "body": {
+        "slot": {
+          "id": 212,
+          "scheduleId": 1,
+          "startAt": "2026-12-27T11:23:00.000Z",
+          "endAt": "2026-12-27T11:53:00.000Z"
+        }
+      }
+    }
+  ],
+  "case01": {
+    "status": 201,
+    "body": {
+      "booking": {
+        "id": 20,
+        "status": "ACTIVE",
+        "topic": "UAT final booking",
+        "createdAt": "2026-12-12T05:39:19.192Z",
+        "cancelledBy": null,
+        "cancelReason": null,
+        "outcomeAt": null,
+        "slot": {
+          "id": 208,
+          "startAt": "2026-12-27T07:23:00.000Z",
+          "endAt": "2026-12-27T07:53:00.000Z",
+          "scheduleName": "Hair transplant consultation",
+          "specialistName": "Dr. Somchai Prasert",
+          "specialistId": 1
+        }
+      }
+    },
+    "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/20",
+    "result": "PASS"
+  },
+  "case08": {
+    "result": "PASS",
+    "at": "2026-12-12T05:40:21.939Z",
+    "filtered": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nBook an appointment\nFilter times\nSpecialist\nAll specialists\nDr. Nida Wongsa\nDr. Somchai Prasert\nFrom\nTo\nApply\nClear\n1. Choose a service\nHair transplant consultation\nDr. Somchai Prasert\n4 times available\n2. Choose a day\nSun 27 Dec\n3. Choose a time\n15:23\n16:23\n17:23\n18:23\nVersion 63ecd40"
+  },
+  "case09": {
+    "status": 201,
+    "body": {
+      "booking": {
+        "id": 21,
+        "status": "ACTIVE",
+        "topic": "UAT final move",
+        "createdAt": "2026-12-12T05:40:39.538Z",
+        "cancelledBy": null,
+        "cancelReason": null,
+        "outcomeAt": null,
+        "slot": {
+          "id": 209,
+          "startAt": "2026-12-27T08:23:00.000Z",
+          "endAt": "2026-12-27T08:53:00.000Z",
+          "scheduleName": "Hair transplant consultation",
+          "specialistName": "Dr. Somchai Prasert",
+          "specialistId": 1
+        }
+      }
+    },
+    "move": {
+      "status": 200,
+      "body": {
+        "booking": {
+          "id": 21,
+          "status": "ACTIVE",
+          "topic": "UAT final move",
+          "createdAt": "2026-12-12T05:40:39.538Z",
+          "cancelledBy": null,
+          "cancelReason": null,
+          "outcomeAt": null,
+          "slot": {
+            "id": 210,
+            "startAt": "2026-12-27T09:23:00.000Z",
+            "endAt": "2026-12-27T09:53:00.000Z",
+            "scheduleName": "Hair transplant consultation",
+            "specialistName": "Dr. Somchai Prasert",
+            "specialistId": 1
+          }
+        }
+      }
+    },
+    "result": "PASS",
+    "original": "15:23 to 15:53\nAvailable\nEdit\nRemove"
+  },
+  "near": {
+    "date": "2026-12-12",
+    "time": "14:43",
+    "slot": {
+      "status": 201,
+      "body": {
+        "slot": {
+          "id": 213,
+          "scheduleId": 1,
+          "startAt": "2026-12-12T07:43:00.000Z",
+          "endAt": "2026-12-12T08:13:00.000Z"
+        }
+      }
+    },
+    "booking": {
+      "status": 201,
+      "body": {
+        "booking": {
+          "id": 22,
+          "status": "ACTIVE",
+          "topic": "UAT final cutoff",
+          "createdAt": "2026-12-12T05:42:59.202Z",
+          "cancelledBy": null,
+          "cancelReason": null,
+          "outcomeAt": null,
+          "slot": {
+            "id": 213,
+            "startAt": "2026-12-12T07:43:00.000Z",
+            "endAt": "2026-12-12T08:13:00.000Z",
+            "scheduleName": "Hair transplant consultation",
+            "specialistName": "Dr. Somchai Prasert",
+            "specialistId": 1
+          }
+        }
+      }
+    }
+  },
+  "case10": {
+    "result": "PASS",
+    "at": "2026-12-12T05:42:58.892Z",
+    "counts": {
+      "cancel": 0,
+      "change": 0
+    }
+  },
+  "case11": {
+    "status": 201,
+    "body": {
+      "booking": {
+        "id": 23,
+        "status": "ACTIVE",
+        "topic": "UAT final clinic cancellation",
+        "createdAt": "2026-12-12T05:43:00.536Z",
+        "cancelledBy": null,
+        "cancelReason": null,
+        "outcomeAt": null,
+        "slot": {
+          "id": 211,
+          "startAt": "2026-12-27T10:23:00.000Z",
+          "endAt": "2026-12-27T10:53:00.000Z",
+          "scheduleName": "Hair transplant consultation",
+          "specialistName": "Dr. Somchai Prasert",
+          "specialistId": 1
+        }
+      }
+    },
+    "cancel": {
+      "status": 200,
+      "body": {
+        "booking": {
+          "id": 23,
+          "status": "CANCELLED",
+          "slotId": 211,
+          "cancelledBy": "STAFF",
+          "cancelledAt": "2026-12-12T05:44:15.747Z",
+          "cancelReason": "Doctor unavailable"
+        }
+      }
+    },
+    "result": "PASS"
+  },
+  "case14": {
+    "result": "PASS",
+    "at": "2026-12-12T05:44:18.410Z",
+    "options": [
+      "Hair transplant consultation"
+    ]
+  },
+  "case12": {
+    "nidaSlot": {
+      "status": 201,
+      "body": {
+        "slot": {
+          "id": 214,
+          "scheduleId": 3,
+          "startAt": "2026-12-27T11:23:00.000Z",
+          "endAt": "2026-12-27T11:53:00.000Z"
+        }
+      }
+    },
+    "first": {
+      "status": 201,
+      "body": {
+        "booking": {
+          "id": 24,
+          "status": "ACTIVE",
+          "topic": "UAT final overlap Somchai",
+          "createdAt": "2026-12-12T05:44:20.101Z",
+          "cancelledBy": null,
+          "cancelReason": null,
+          "outcomeAt": null,
+          "slot": {
+            "id": 212,
+            "startAt": "2026-12-27T11:23:00.000Z",
+            "endAt": "2026-12-27T11:53:00.000Z",
+            "scheduleName": "Hair transplant consultation",
+            "specialistName": "Dr. Somchai Prasert",
+            "specialistId": 1
+          }
+        }
+      }
+    },
+    "second": {
+      "status": 409,
+      "body": {
+        "error": "You already have a booking at this time.",
+        "code": "BOOKING_OVERLAP"
+      }
+    },
+    "result": "PASS"
+  },
+  "case13": {
+    "status": 200,
+    "body": {
+      "booking": {
+        "id": 19,
+        "status": "COMPLETED",
+        "slotId": 207,
+        "outcomeAt": "2026-12-12T05:45:12.291Z"
+      }
+    },
+    "before": "Summary\n\nAll dates. Use the Bookings filter below to choose a date range.\n\nSlots\n107\nBooked\n16\nCancelled\n4\nCompleted\n2\nNo-show\n0\nUtilisation\n16.8%",
+    "at": "2026-12-12T05:45:11.727Z",
+    "after": "Summary\n\nAll dates. Use the Bookings filter below to choose a date range.\n\nSlots\n107\nBooked\n15\nCancelled\n4\nCompleted\n3\nNo-show\n0\nUtilisation\n16.8%",
+    "beforeCount": 2,
+    "afterCount": 3,
+    "actions": {
+      "cancel": 0,
+      "change": 0
+    },
+    "result": "PASS"
+  },
+  "case15": {
+    "result": "PASS",
+    "checks": [
+      {
+        "actor": "C1",
+        "route": "/slots",
+        "id": "HR-UAT15-BOOK-READY",
+        "at": "2026-12-12T05:46:27.106Z",
+        "width": 375,
+        "documentWidth": 375,
+        "bodyWidth": 375,
+        "overflow": [],
+        "pass": true
+      },
+      {
+        "actor": "C1",
+        "route": "/bookings",
+        "id": "HR-UAT15-MY-BOOKINGS-READY",
+        "at": "2026-12-12T05:46:27.655Z",
+        "width": 375,
+        "documentWidth": 375,
+        "bodyWidth": 375,
+        "overflow": [],
+        "pass": true
+      },
+      {
+        "actor": "C1",
+        "route": "/bookings/20",
+        "id": "HR-UAT15-DETAIL-READY",
+        "at": "2026-12-12T05:46:28.175Z",
+        "width": 375,
+        "documentWidth": 375,
+        "bodyWidth": 375,
+        "overflow": [],
+        "pass": true
+      },
+      {
+        "actor": "C1",
+        "route": "/bookings/5",
+        "id": "HR-UAT15-LONG-TOPIC-READY",
+        "at": "2026-12-12T05:46:28.645Z",
+        "width": 375,
+        "documentWidth": 375,
+        "bodyWidth": 375,
+        "overflow": [],
+        "pass": true
+      },
+      {
+        "actor": "S1",
+        "route": "/schedule",
+        "id": "HR-UAT15-SCHEDULE-READY",
+        "at": "2026-12-12T05:46:29.182Z",
+        "width": 375,
+        "documentWidth": 375,
+        "bodyWidth": 375,
+        "overflow": [],
+        "pass": true
+      }
+    ]
+  },
+  "finalReadback": {
+    "at": "2026-12-12T05:45:53.611Z",
+    "bookings": [
+      {
+        "id": 19,
+        "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/19",
+        "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour appointment\nWhen\nSat 12 Dec, 12:44 to 13:14\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final outcome\nStatus\nCompleted\nHistory\nSat 12 Dec, 12:38 — Booked for Sat 12 Dec, 12:44 to 13:14\nSat 12 Dec, 12:45 — Marked completed\nBack to my bookings\nVersion 63ecd40"
+      },
+      {
+        "id": 20,
+        "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/20",
+        "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour appointment\nWhen\nSun 27 Dec, 14:23 to 14:53\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final booking\nStatus\nConfirmed\nChange time\nCancel booking\nHistory\nSat 12 Dec, 12:39 — Booked for Sun 27 Dec, 14:23 to 14:53\nBack to my bookings\nVersion 63ecd40"
+      },
+      {
+        "id": 21,
+        "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/21",
+        "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour appointment\nWhen\nSun 27 Dec, 16:23 to 16:53\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final move\nStatus\nCancelled\nHistory\nSat 12 Dec, 12:40 — Booked for Sun 27 Dec, 15:23 to 15:53\nSat 12 Dec, 12:42 — Moved from Sun 27 Dec, 15:23 to 15:53 to Sun 27 Dec, 16:23 to 16:53\nSat 12 Dec, 12:42 — Cancelled by you\nBack to my bookings\nVersion 63ecd40"
+      },
+      {
+        "id": 22,
+        "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/22",
+        "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour appointment\nWhen\nSat 12 Dec, 14:43 to 15:13\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final cutoff\nStatus\nConfirmed\nHistory\nSat 12 Dec, 12:42 — Booked for Sat 12 Dec, 14:43 to 15:13\nBack to my bookings\nVersion 63ecd40"
+      },
+      {
+        "id": 23,
+        "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/23",
+        "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour appointment\nWhen\nSun 27 Dec, 17:23 to 17:53\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final clinic cancellation\nStatus\nCancelled by the clinic\nReason:\nDoctor unavailable\nHistory\nSat 12 Dec, 12:43 — Booked for Sun 27 Dec, 17:23 to 17:53\nSat 12 Dec, 12:44 — Cancelled by the clinic: Doctor unavailable\nBack to my bookings\nVersion 63ecd40"
+      },
+      {
+        "id": 24,
+        "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/24",
+        "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour appointment\nWhen\nSun 27 Dec, 18:23 to 18:53\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final overlap Somchai\nStatus\nConfirmed\nChange time\nCancel booking\nHistory\nSat 12 Dec, 12:44 — Booked for Sun 27 Dec, 18:23 to 18:53\nBack to my bookings\nVersion 63ecd40"
+      }
+    ]
+  }
+}

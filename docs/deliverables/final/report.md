@@ -19,7 +19,7 @@ Complete integrated and verified product release. Semester 1/2026. Group TH-060_
 | A Final working product | 35 | {{page:Part A: Final working product}} | F-01–F-16, R-01, R-02 | All 16 features, R-01 and R-02 complete on `v1.0.0`; live demonstrations in A.2 |
 | B Engineering process and team evidence | 15 | {{page:Part B: Engineering process and team evidence}} | Releases `v0.1.0-sprint1` to `v1.0.0`; chains F-11 (Sprint 2), F-13 (Sprint 3) | Complete, `v0.1.0-sprint1` to `v1.0.0` |
 | C Final requirements and verification traceability | 20 | {{page:Part C: Final requirements and verification traceability}} | FR-01–FR-19, BR-01–BR-16, NFR-01–NFR-13 Every FR, BR and NFR has a final result on `v1.0.0` (C.1) |
-| D Final QA and Product Definition of Done | 20 | {{page:Part D: Final QA and Product Definition of Done}} | Final suites, UAT-01–UAT-07, defect register, DoD | Final suites and post-deploy checks on `v1.0.0` complete; independent UAT re-test in D.3 |
+| D Final QA and Product Definition of Done | 20 | {{page:Part D: Final QA and Product Definition of Done}} | Final suites, UAT-01–UAT-07 and the UAT-01, UAT-08–UAT-15 re-test, defect register, DoD | Final suites and post-deploy checks on `v1.0.0` complete; independent UAT re-test 9/9 PASS on `v1.0.0` (D.3); acceptance decision pending |
 | E Demonstration video | 10 | {{page:Part E: Demonstration video}} | Video ≤ 4 minutes | [PENDING: recording] |
 | Appendices | — | {{page:Appendices}} | SRS, feature inventory, SDS, plan, all contracts | Included from the repository at the submitted release |
 
@@ -281,13 +281,33 @@ Both tests passed on `v1.0.0` (`v1-server.txt`). `specialist-cancellation.api.te
 
 ### D.3 Independent UAT and re-test records
 
-Lab 6 cases UAT-01 to UAT-07 (Sprint 1 scope) were executed by the independent team DineQ; HR-F01 (UAT-07) was re-tested as R02 and passed on `cbaf1ba` on 27 Nov. The final release changes the journeys these cases cover (cancellation, rescheduling, outcomes, filters), so the affected cases must be re-run by an independent tester on the final release.
+Lab 6 cases UAT-01 to UAT-07 (Sprint 1 scope) were executed by the independent team DineQ; HR-F01 (UAT-07) was re-tested as R02 and passed on `cbaf1ba` on 27 Nov. The final release changed the journeys these cases cover, so UAT-01 was re-run and eight new cases (UAT-08 to UAT-15) were written for the journeys added in Sprints 2 and 3 (`uat-v1.md`).
+
+**Re-test on the final release.** Tester: Siwarak Chatvichai (BBINGOAL), team DineQ, TH-007_P9, not a member of HairRoot. Date: 12 Dec 2026, 12:36–12:47 (Bangkok), on the live service. The tester read `/api/version` at the start, middle and end of the session; every read returned commit `63ecd40738e3019831194ca2a2ec801c5daec815` (`v1.0.0`). Browser: Chromium 158 at 1280×900, plus 375×812 for UAT-15. At the tester's request the steps were run as Codex-assisted Playwright browser actions, not by hand; the record says so and does not claim a physical phone was used. The tester ran the handoff pack unchanged (SHA-256 of `uat-v1.md` matches the pack's `sourceHandoffSHA256`). Package, with 37 screenshots and JSON page observations: `uat-v1-dineq/` (file hashes in `manifest.json`).
 
 | Case | Journey | Tester | Version | Expected | Actual | Result |
 |---|---|---|---|---|---|---|
 | UAT-01 | Add a time, book it, retrieve it | DineQ (Lab 6) | Sprint 1 | — | — | See Lab 6 record |
 | UAT-07-R02 | Emoji prohibition | DineQ | `cbaf1ba` | Rejected | Rejected | PASS, 27 Nov |
-| [PENDING] | Re-test of affected journeys on `v1.0.0` | [PENDING: independent tester] | `v1.0.0` | | | |
+| UAT-01 (re-run) | Add a time, book it, read it back (F-03, F-04, F-05, F-14) | DineQ | `v1.0.0` | Booking confirmed; in My bookings and detail after reload; History *Booked for …* | Booking 20 (27 Dec 14:23) confirmed; listed, and detail and History kept after reload | PASS, 12 Dec 12:40 |
+| UAT-08 | Filter, then book (F-12) | DineQ | `v1.0.0` | Only Dr. Somchai's times on D; From > To shows the field error; no stuck "Loading…" | As expected; error *From date must be on or before To date.* | PASS, 12 Dec 12:40 |
+| UAT-09 | Move a booking (F-07) | DineQ | `v1.0.0` | Booking at T + 1 h; T *Available* again; History *Moved from … to …* | Booking 21 moved 15:23 → 16:23 (200); 15:23 Available; History records the move | PASS, 12 Dec 12:42 |
+| UAT-10 | Cancel and the 24-hour rule (F-06, BR-09) | DineQ | `v1.0.0` | Cancel succeeds with *Cancelled by you*; for a booking 2 h away, Cancel and Change time not offered | Booking 21 cancelled; booking 22 (about 2 h away) shows neither action | PASS, 12 Dec 12:42 |
+| UAT-11 | Clinic cancellation with a reason (F-11, F-14) | DineQ | `v1.0.0` | Customer sees *Cancelled by the clinic* and the reason; both Histories show the events | Booking 23 cancelled with *Doctor unavailable* (200); shown to C1; both Histories match | PASS, 12 Dec 12:44 |
+| UAT-12 | Overlap protection (F-08, BR-11) | DineQ | `v1.0.0` | Second booking at the same time refused | Booking 24 with S1 confirmed; S2 attempt refused, 409 `BOOKING_OVERLAP` with the user message | PASS, 12 Dec 12:44 |
+| UAT-13 | Outcome and summary (F-13, F-15, BR-14) | DineQ | `v1.0.0` | No outcome before start; after **Completed**, Summary Completed +1; customer sees *Completed*, History *Marked completed* | No button at 12:38 for a 12:44 start; Completed after the start (200); Summary Completed 2 → 3; customer view and History as expected | PASS, 12 Dec 12:45 |
+| UAT-14 | Access restriction (BR-05, BR-15) | DineQ | `v1.0.0` | S2 sees only her own service; no S1 booking, summary or history | Only Dr. Nida's service and summary; nothing from S1 | PASS, 12 Dec 12:44 |
+| UAT-15 | Phone width (NFR-09, R-01) | DineQ | `v1.0.0` | No sideways scroll at 375 px; long text wraps | Book, My bookings, detail and My schedule all 375 px wide with no overflow; a 200-character topic wraps | PASS, 12 Dec 12:46 |
+
+![UAT-12, tester's capture: C1's second booking at 27 Dec 18:23 refused (409 BOOKING_OVERLAP); footer Version 63ecd40](../uat-v1-dineq/evidence/HR-UAT12-OVERLAP-REFUSED.png)
+*UAT-12, tester's capture: C1's second booking at 27 Dec 18:23 refused (409 BOOKING_OVERLAP); footer Version 63ecd40*
+
+![UAT-13, tester's capture: S1's Summary after Completed; Completed count 3 (was 2)](../uat-v1-dineq/evidence/HR-UAT13-SUMMARY-AFTER.png)
+*UAT-13, tester's capture: S1's Summary after Completed; Completed count 3 (was 2)*
+
+Result: 9 PASS, 0 FAIL, 0 not executed. The tester found no product defect in these cases, and states that this is bounded to the supplied steps and data. Two problems in the tester's own automation (a text wait, and a native confirmation dialog that Playwright dismissed by default) were fixed during the run and are recorded in the package; none was a product failure, and no booking was duplicated. The tester did not use an acceptance decision to summarise the PASS rows: the pack records the final decision (Accepted / Accepted with limitations / Not accepted) as **not yet given** (D.7).
+
+Not covered by an independent case: editing, removing and repeating times (F-09, F-10) and the public Home page (F-16). The handoff listed them as changed but gave no steps for them, and the tester did not mark them tested. They are covered by the automated suites (D.1) and shown live in A.2.
 
 ### D.4 Defect, change and debt register
 
@@ -345,7 +365,7 @@ Checked against `README.md` at `v1.0.0`: the database port and test database, th
 | Contract before implementation; RED then GREEN | B.2, B.3 | Yes for every feature, with one recorded exception: the F-12 RED was run retrospectively (B.3) |
 | Automated suites pass on the final commit; none disabled | D.1 | Yes: 104 + 57 + 16, 0 failed, 0 skipped |
 | Teammate review on every implementation PR; staging integration | B.1, B.2 | Yes: #96 reviewed by ไอโว; #98, #99, #100 reviewed by ทิฐินันท์; all merged to `sprint-3-staging`, then released by #101 (reviewed by ไอโว) |
-| Independent acceptance of affected journeys | D.3 | [PENDING] |
+| Independent acceptance of affected journeys | D.3 | Re-tested: DineQ ran UAT-01 and UAT-08 to UAT-15 on `v1.0.0`, 9 PASS, 0 FAIL. Acceptance decision: [PENDING: the tester's Accepted / Accepted with limitations / Not accepted, with name and date] |
 | Deployed from `main`; post-deploy checks; durable data | D.5 | Yes: deploy run 48839075026, the post-deploy checks, and booking 1 (22 Nov) read back on `v1.0.0` |
 | Documents and setup current at the release | Appendices, D.6 | Yes: appendices built from the tag; D.6 checked against the README |
 

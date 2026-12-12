@@ -1,0 +1,16 @@
+{
+  "id": "HR-UAT11-CUSTOMER-REASON-HISTORY",
+  "actor": "C1",
+  "at": "2026-12-12T05:44:15.710Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/23",
+  "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour appointment\nWhen\nSun 27 Dec, 17:23 to 17:53\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final clinic cancellation\nStatus\nCancelled by the clinic\nReason:\nDoctor unavailable\nHistory\nSat 12 Dec, 12:43 — Booked for Sun 27 Dec, 17:23 to 17:53\nSat 12 Dec, 12:44 — Cancelled by the clinic: Doctor unavailable\nBack to my bookings\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "HR-UAT13-CUSTOMER-COMPLETED",
+  "actions": {
+    "cancel": 0,
+    "change": 0
+  },
+  "actor": "C1",
+  "at": "2026-12-12T05:45:13.482Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/19",
+  "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour appointment\nWhen\nSat 12 Dec, 12:44 to 13:14\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final outcome\nStatus\nCompleted\nHistory\nSat 12 Dec, 12:38 — Booked for Sat 12 Dec, 12:44 to 13:14\nSat 12 Dec, 12:45 — Marked completed\nBack to my bookings\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    }
+  ]
+}

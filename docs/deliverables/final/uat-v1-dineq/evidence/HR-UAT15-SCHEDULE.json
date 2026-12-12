@@ -1,0 +1,150 @@
+{
+  "id": "HR-UAT15-SCHEDULE",
+  "measurement": {
+    "actor": "S1",
+    "route": "/schedule",
+    "id": "HR-UAT15-SCHEDULE",
+    "at": "2026-12-12T05:45:20.666Z",
+    "width": 375,
+    "documentWidth": 375,
+    "bodyWidth": 375,
+    "overflow": [],
+    "pass": true
+  },
+  "actor": "S1",
+  "at": "2026-12-12T05:45:20.668Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+  "text": "HairRoot\nMy schedule\nDr. Somchai Prasert (Specialist)\nLog out\nMy schedule\nService\nHair transplant consultation\nPost-procedure follow-up\nAdd an available time\nDate\nStart time (Bangkok)\nDuration\n30 minutes\n45 minutes\n60 minutes\n90 minutes\n120 minutes\nRepeat weekly\nAdd time\nTimes and bookings\n\nLoading slots…\n\nSummary\n\nAll dates. Use the Bookings filter below to choose a date range.\n\nLoading summary…\n\nBookings\nStatus\nAll\nActive\nCancelled\nCompleted\nNo-show\nFrom\nTo\nApply\nClear\n\nLoading bookings…\n\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "schedule",
+      "options": [
+        {
+          "text": "Hair transplant consultation",
+          "value": "1"
+        },
+        {
+          "text": "Post-procedure follow-up",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "date"
+    },
+    {
+      "tag": "INPUT",
+      "type": "time",
+      "name": "",
+      "id": "time"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "duration",
+      "options": [
+        {
+          "text": "30 minutes",
+          "value": "30"
+        },
+        {
+          "text": "45 minutes",
+          "value": "45"
+        },
+        {
+          "text": "60 minutes",
+          "value": "60"
+        },
+        {
+          "text": "90 minutes",
+          "value": "90"
+        },
+        {
+          "text": "120 minutes",
+          "value": "120"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "name": "",
+      "id": "repeat-weekly"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Add time"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "booking-status",
+      "options": [
+        {
+          "text": "All",
+          "value": ""
+        },
+        {
+          "text": "Active",
+          "value": "ACTIVE"
+        },
+        {
+          "text": "Cancelled",
+          "value": "CANCELLED"
+        },
+        {
+          "text": "Completed",
+          "value": "COMPLETED"
+        },
+        {
+          "text": "No-show",
+          "value": "NO_SHOW"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "booking-from"
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "booking-to"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Apply"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Clear"
+    }
+  ]
+}

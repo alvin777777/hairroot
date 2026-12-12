@@ -1,0 +1,16 @@
+{
+  "id": "HR-UAT10-CANCELLED-HISTORY",
+  "actor": "C1",
+  "at": "2026-12-12T05:42:56.069Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/21",
+  "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour appointment\nBooking cancelled. This time is available again.\nBooking moved to Sun 27 Dec, 16:23 to 16:53.\nWhen\nSun 27 Dec, 16:23 to 16:53\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final move\nStatus\nCancelled\nHistory\nSat 12 Dec, 12:40 — Booked for Sun 27 Dec, 15:23 to 15:53\nSat 12 Dec, 12:42 — Moved from Sun 27 Dec, 15:23 to 15:53 to Sun 27 Dec, 16:23 to 16:53\nSat 12 Dec, 12:42 — Cancelled by you\nBack to my bookings\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    }
+  ]
+}

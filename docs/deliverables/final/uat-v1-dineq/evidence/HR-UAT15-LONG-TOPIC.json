@@ -1,0 +1,27 @@
+{
+  "id": "HR-UAT15-LONG-TOPIC",
+  "measurement": {
+    "actor": "C1",
+    "route": "/bookings/5",
+    "id": "HR-UAT15-LONG-TOPIC",
+    "at": "2026-12-12T05:45:20.162Z",
+    "width": 375,
+    "documentWidth": 375,
+    "bodyWidth": 375,
+    "overflow": [],
+    "pass": true
+  },
+  "actor": "C1",
+  "at": "2026-12-12T05:45:20.165Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/5",
+  "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour appointment\nWhen\nSat 12 Dec, 18:00 to 18:30\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\n01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\nStatus\nConfirmed\nHistory\n\nLoading history…\n\nBack to my bookings\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    }
+  ]
+}

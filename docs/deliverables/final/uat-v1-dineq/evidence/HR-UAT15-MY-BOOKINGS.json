@@ -1,0 +1,27 @@
+{
+  "id": "HR-UAT15-MY-BOOKINGS",
+  "measurement": {
+    "actor": "C1",
+    "route": "/bookings",
+    "id": "HR-UAT15-MY-BOOKINGS",
+    "at": "2026-12-12T05:45:18.438Z",
+    "width": 375,
+    "documentWidth": 375,
+    "bodyWidth": 375,
+    "overflow": [],
+    "pass": true
+  },
+  "actor": "C1",
+  "at": "2026-12-12T05:45:18.440Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings",
+  "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nMy bookings\nTue 24 Nov, 11:00 to 11:30\nConfirmed\nDr. Somchai Prasert · ผมร่วงตลอดเลย\nFri 4 Dec, 00:42 to 01:12\nCompleted\nDr. Somchai Prasert · D2 live F-13 1733\nThu 10 Dec, 16:07 to 16:37\nConfirmed\nDr. Somchai Prasert · UAT hairline review\nSat 12 Dec, 01:22 to 01:52\nCompleted\nDr. Somchai Prasert · Final live F-13 1812\nSat 12 Dec, 12:44 to 13:14\nCompleted\nDr. Somchai Prasert · UAT final outcome\nSat 12 Dec, 14:43 to 15:13\nConfirmed\nDr. Somchai Prasert · UAT final cutoff\nSat 12 Dec, 17:00 to 18:00\nConfirmed\nDr. Somchai Prasert · UAT hairline review\nSat 12 Dec, 18:00 to 18:30\nConfirmed\nDr. Somchai Prasert · 01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\nSat 12 Dec, 19:00 to 19:15\nConfirmed\nDr. Somchai Prasert · abc\nSun 27 Dec, 14:23 to 14:53\nConfirmed\nDr. Somchai Prasert · UAT final booking\nSun 27 Dec, 16:23 to 16:53\nCancelled\nDr. Somchai Prasert · UAT final move\nSun 27 Dec, 17:23 to 17:53\nCancelled by the clinic\nDr. Somchai Prasert · UAT final clinic cancellation\nSun 27 Dec, 18:23 to 18:53\nConfirmed\nDr. Somchai Prasert · UAT final overlap Somchai\nSun 3 Jan, 10:13 to 10:43\nCancelled by the clinic\nDr. Somchai Prasert · D2 live F-07 1733\nMon 18 Jan, 15:33 to 16:03\nCancelled by the clinic\nDr. Somchai Prasert · Final live journey 1812\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    }
+  ]
+}

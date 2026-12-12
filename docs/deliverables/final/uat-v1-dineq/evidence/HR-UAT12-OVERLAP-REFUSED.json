@@ -1,0 +1,83 @@
+{
+  "id": "HR-UAT12-OVERLAP-REFUSED",
+  "actor": "C1",
+  "at": "2026-12-12T05:44:20.850Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/slots",
+  "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nBook an appointment\nFilter times\nSpecialist\nAll specialists\nDr. Nida Wongsa\nDr. Somchai Prasert\nFrom\nTo\nApply\nClear\nYou already have a booking at this time. Choose a different time or cancel the other booking first.\n1. Choose a service\nHair transplant consultation\nDr. Nida Wongsa\n1 time available\n2. Choose a day\nSun 27 Dec\n3. Choose a time\n18:23\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "filter-specialist",
+      "options": [
+        {
+          "text": "All specialists",
+          "value": ""
+        },
+        {
+          "text": "Dr. Nida Wongsa",
+          "value": "2"
+        },
+        {
+          "text": "Dr. Somchai Prasert",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "filter-from"
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "filter-to"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Apply"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Clear"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Hair transplant consultation\nDr. Nida Wongsa\n1 time available"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Sun 27 Dec"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "18:23"
+    }
+  ]
+}

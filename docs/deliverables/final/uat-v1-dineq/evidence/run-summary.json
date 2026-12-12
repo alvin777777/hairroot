@@ -1,0 +1,53 @@
+{
+  "finishedAt": "2026-12-12T05:47:55.372Z",
+  "version": {
+    "at": "2026-12-12T05:47:55.362Z",
+    "status": 200,
+    "body": {
+      "commit": "63ecd40738e3019831194ca2a2ec801c5daec815"
+    }
+  },
+  "results": [
+    {
+      "case": "UAT-01",
+      "result": "PASS"
+    },
+    {
+      "case": "UAT-08",
+      "result": "PASS"
+    },
+    {
+      "case": "UAT-09",
+      "result": "PASS"
+    },
+    {
+      "case": "UAT-10",
+      "result": "PASS"
+    },
+    {
+      "case": "UAT-11",
+      "result": "PASS"
+    },
+    {
+      "case": "UAT-12",
+      "result": "PASS"
+    },
+    {
+      "case": "UAT-13",
+      "result": "PASS"
+    },
+    {
+      "case": "UAT-14",
+      "result": "PASS"
+    },
+    {
+      "case": "UAT-15",
+      "result": "PASS"
+    }
+  ],
+  "passed": 9,
+  "failed": 0,
+  "notExecuted": 0,
+  "finalAcceptance": "Not selected in this run; case PASS results are not a separate acceptance decision",
+  "operator": "Codex via Playwright, requested by Siwarak Chatvichai / BBINGOAL, DineQ TH-007_P9"
+}

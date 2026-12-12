@@ -1,0 +1,432 @@
+{
+  "id": "HR-UAT14-OWN-SCHEDULE",
+  "options": [
+    "Hair transplant consultation"
+  ],
+  "actor": "S2",
+  "at": "2026-12-12T05:44:18.053Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/schedule",
+  "text": "HairRoot\nMy schedule\nDr. Nida Wongsa (Specialist)\nLog out\nMy schedule\nService\nHair transplant consultation\nAdd an available time\nDate\nStart time (Bangkok)\nDuration\n30 minutes\n45 minutes\n60 minutes\n90 minutes\n120 minutes\nRepeat weekly\nAdd time\nTimes and bookings\nSun 22 Nov\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nMon 23 Nov\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nTue 24 Nov\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nWed 25 Nov\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nThu 26 Nov\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nFri 27 Nov\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nSat 28 Nov\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nSun 29 Nov\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nMon 30 Nov\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nTue 1 Dec\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nWed 2 Dec\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nThu 3 Dec\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nFri 4 Dec\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nSat 5 Dec\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nSun 6 Dec\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nMon 7 Dec\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nTue 8 Dec\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nWed 9 Dec\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nThu 10 Dec\n13:00 to 13:30\nAvailable\n14:00 to 14:30\nAvailable\n15:00 to 15:30\nAvailable\nSat 12 Dec\n13:00 to 13:30\nAvailable\nEdit\nRemove\n14:00 to 14:30\nAvailable\nEdit\nRemove\n15:00 to 15:30\nAvailable\nEdit\nRemove\nSun 13 Dec\n13:00 to 13:30\nAvailable\nEdit\nRemove\n14:00 to 14:30\nAvailable\nEdit\nRemove\n15:00 to 15:30\nAvailable\nEdit\nRemove\nMon 14 Dec\n13:00 to 13:30\nAvailable\nEdit\nRemove\n14:00 to 14:30\nAvailable\nEdit\nRemove\n15:00 to 15:30\nAvailable\nEdit\nRemove\nTue 15 Dec\n13:00 to 13:30\nAvailable\nEdit\nRemove\n14:00 to 14:30\nAvailable\nEdit\nRemove\n15:00 to 15:30\nAvailable\nEdit\nRemove\nWed 16 Dec\n13:00 to 13:30\nAvailable\nEdit\nRemove\n14:00 to 14:30\nAvailable\nEdit\nRemove\n15:00 to 15:30\nAvailable\nEdit\nRemove\nThu 17 Dec\n13:00 to 13:30\nAvailable\nEdit\nRemove\n14:00 to 14:30\nAvailable\nEdit\nRemove\n15:00 to 15:30\nAvailable\nEdit\nRemove\nFri 18 Dec\n13:00 to 13:30\nAvailable\nEdit\nRemove\n14:00 to 14:30\nAvailable\nEdit\nRemove\n15:00 to 15:30\nAvailable\nEdit\nRemove\nSummary\n\nAll dates. Use the Bookings filter below to choose a date range.\n\nSlots\n78\nBooked\n0\nCancelled\n0\nCompleted\n0\nNo-show\n0\nUtilisation\n0.0%\nBookings\nStatus\nAll\nActive\nCancelled\nCompleted\nNo-show\nFrom\nTo\nApply\nClear\n\nNo bookings match these filters.\n\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "schedule",
+      "options": [
+        {
+          "text": "Hair transplant consultation",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "date"
+    },
+    {
+      "tag": "INPUT",
+      "type": "time",
+      "name": "",
+      "id": "time"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "duration",
+      "options": [
+        {
+          "text": "30 minutes",
+          "value": "30"
+        },
+        {
+          "text": "45 minutes",
+          "value": "45"
+        },
+        {
+          "text": "60 minutes",
+          "value": "60"
+        },
+        {
+          "text": "90 minutes",
+          "value": "90"
+        },
+        {
+          "text": "120 minutes",
+          "value": "120"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "name": "",
+      "id": "repeat-weekly"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Add time"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Edit"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Remove"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "booking-status",
+      "options": [
+        {
+          "text": "All",
+          "value": ""
+        },
+        {
+          "text": "Active",
+          "value": "ACTIVE"
+        },
+        {
+          "text": "Cancelled",
+          "value": "CANCELLED"
+        },
+        {
+          "text": "Completed",
+          "value": "COMPLETED"
+        },
+        {
+          "text": "No-show",
+          "value": "NO_SHOW"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "booking-from"
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "booking-to"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Apply"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Clear"
+    }
+  ]
+}

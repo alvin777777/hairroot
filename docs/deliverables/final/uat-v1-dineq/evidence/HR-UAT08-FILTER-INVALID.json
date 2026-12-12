@@ -1,0 +1,62 @@
+{
+  "id": "HR-UAT08-FILTER-INVALID",
+  "actor": "C1",
+  "at": "2026-12-12T05:40:21.862Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/slots",
+  "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nBook an appointment\nFilter times\nSpecialist\nAll specialists\nDr. Nida Wongsa\nDr. Somchai Prasert\nFrom\nFrom date must be on or before To date.\nTo\nApply\nClear\n\nFix the highlighted filters to load available times.\n\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "filter-specialist",
+      "options": [
+        {
+          "text": "All specialists",
+          "value": ""
+        },
+        {
+          "text": "Dr. Nida Wongsa",
+          "value": "2"
+        },
+        {
+          "text": "Dr. Somchai Prasert",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "filter-from"
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "filter-to"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Apply"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Clear"
+    }
+  ]
+}

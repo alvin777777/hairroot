@@ -1,0 +1,94 @@
+{
+  "id": "HR-UAT15-BOOK",
+  "measurement": {
+    "actor": "C1",
+    "route": "/slots",
+    "id": "HR-UAT15-BOOK",
+    "at": "2026-12-12T05:45:17.995Z",
+    "width": 375,
+    "documentWidth": 375,
+    "bodyWidth": 375,
+    "overflow": [],
+    "pass": true
+  },
+  "actor": "C1",
+  "at": "2026-12-12T05:45:17.997Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/slots",
+  "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nBook an appointment\nFilter times\nSpecialist\nAll specialists\nDr. Nida Wongsa\nDr. Somchai Prasert\nFrom\nTo\nApply\nClear\n1. Choose a service\nHair transplant consultation\nDr. Nida Wongsa\n22 times available\nPost-procedure follow-up\nDr. Somchai Prasert\n7 times available\nHair transplant consultation\nDr. Somchai Prasert\n32 times available\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "name": "",
+      "id": "filter-specialist",
+      "options": [
+        {
+          "text": "All specialists",
+          "value": ""
+        },
+        {
+          "text": "Dr. Nida Wongsa",
+          "value": "2"
+        },
+        {
+          "text": "Dr. Somchai Prasert",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "filter-from"
+    },
+    {
+      "tag": "INPUT",
+      "type": "date",
+      "name": "",
+      "id": "filter-to"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Apply"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Clear"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Hair transplant consultation\nDr. Nida Wongsa\n22 times available"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Post-procedure follow-up\nDr. Somchai Prasert\n7 times available"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Hair transplant consultation\nDr. Somchai Prasert\n32 times available"
+    }
+  ]
+}

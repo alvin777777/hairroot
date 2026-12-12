@@ -1,0 +1,30 @@
+{
+  "id": "HR-UAT12-FIRST-CONFIRMED",
+  "actor": "C1",
+  "at": "2026-12-12T05:44:19.715Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/24",
+  "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour booking is confirmed.\nYour appointment\nWhen\nSun 27 Dec, 18:23 to 18:53\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final overlap Somchai\nStatus\nConfirmed\nChange time\nCancel booking\nHistory\nSat 12 Dec, 12:44 — Booked for Sun 27 Dec, 18:23 to 18:53\nBack to my bookings\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Change time"
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "name": "",
+      "id": "",
+      "text": "Cancel booking"
+    }
+  ]
+}

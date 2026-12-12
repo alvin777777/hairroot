@@ -1,0 +1,57 @@
+{
+  "id": "HR-UAT10-WITHIN-24H",
+  "counts": {
+    "cancel": 0,
+    "change": 0
+  },
+  "fixture": {
+    "date": "2026-12-12",
+    "time": "14:43",
+    "slot": {
+      "status": 201,
+      "body": {
+        "slot": {
+          "id": 213,
+          "scheduleId": 1,
+          "startAt": "2026-12-12T07:43:00.000Z",
+          "endAt": "2026-12-12T08:13:00.000Z"
+        }
+      }
+    },
+    "booking": {
+      "status": 201,
+      "body": {
+        "booking": {
+          "id": 22,
+          "status": "ACTIVE",
+          "topic": "UAT final cutoff",
+          "createdAt": "2026-12-12T05:42:59.202Z",
+          "cancelledBy": null,
+          "cancelReason": null,
+          "outcomeAt": null,
+          "slot": {
+            "id": 213,
+            "startAt": "2026-12-12T07:43:00.000Z",
+            "endAt": "2026-12-12T08:13:00.000Z",
+            "scheduleName": "Hair transplant consultation",
+            "specialistName": "Dr. Somchai Prasert",
+            "specialistId": 1
+          }
+        }
+      }
+    }
+  },
+  "actor": "C1",
+  "at": "2026-12-12T05:42:58.811Z",
+  "url": "https://hairroot-368003298307.asia-southeast1.run.app/bookings/22",
+  "text": "HairRoot\nBook\nMy bookings\nAnan Suksan (Customer)\nLog out\nYour booking is confirmed.\nYour appointment\nWhen\nSat 12 Dec, 14:43 to 15:13\nSpecialist\nDr. Somchai Prasert\nService\nHair transplant consultation\nTopic\nUAT final cutoff\nStatus\nConfirmed\nHistory\nSat 12 Dec, 12:42 — Booked for Sat 12 Dec, 14:43 to 15:13\nBack to my bookings\nVersion 63ecd40",
+  "inputs": [
+    {
+      "tag": "BUTTON",
+      "type": "submit",
+      "name": "",
+      "id": "",
+      "text": "Log out"
+    }
+  ]
+}
