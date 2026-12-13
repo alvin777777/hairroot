@@ -20,7 +20,7 @@ Complete integrated and verified product release. Semester 1/2026. Group TH-060_
 | B Engineering process and team evidence | 15 | {{page:Part B: Engineering process and team evidence}} | Releases `v0.1.0-sprint1` to `v1.0.0`; chains F-11 (Sprint 2), F-13 (Sprint 3) | Complete, `v0.1.0-sprint1` to `v1.0.0` |
 | C Final requirements and verification traceability | 20 | {{page:Part C: Final requirements and verification traceability}} | FR-01–FR-19, BR-01–BR-16, NFR-01–NFR-13 Every FR, BR and NFR has a final result on `v1.0.0` (C.1) |
 | D Final QA and Product Definition of Done | 20 | {{page:Part D: Final QA and Product Definition of Done}} | Final suites, UAT-01–UAT-07 and the UAT-01, UAT-08–UAT-15 re-test, defect register, DoD | Final suites and post-deploy checks on `v1.0.0` complete; independent UAT re-test 9/9 PASS on `v1.0.0` (D.3); acceptance decision pending |
-| E Demonstration video | 10 | {{page:Part E: Demonstration video}} | Video ≤ 4 minutes | [PENDING: recording] |
+| E Demonstration video | 10 | {{page:Part E: Demonstration video}} | Video ≤ 4 minutes | Recorded: 3:50 on `v1.0.0`; YouTube link pending |
 | Appendices | — | {{page:Appendices}} | SRS, feature inventory, SDS, plan, all contracts | Included from the repository at the submitted release |
 
 <!-- TOC -->
@@ -383,17 +383,25 @@ Checked against `README.md` at `v1.0.0`: the database port and test database, th
 
 | | |
 |---|---|
-| **Title** | [PENDING] |
+| **Title** | HairRoot v1.0.0 – Final Demonstration (CPE 334, TH-060_P1, Section 131) |
 | **Link** | [PENDING: YouTube, viewable by anyone with the link] |
-| **Assessed release** | [PENDING: `v1.0.0`, footer version shown in the video] |
-| **Length** | [PENDING] (limit 4 minutes) |
+| **Assessed release** | `v1.0.0` (`63ecd40`), live on Cloud Run; the footer *Version 63ecd40* is visible on the running application (first at 2:45) |
+| **Length** | 3:50 (limit 4 minutes) |
+
+Both students appear together on camera for the whole video. The introduction uses three slides; from 1:47 the video shows the running deployed application.
 
 | Time | Segment | Presenter |
 |---|---|---|
-| [PENDING] | Introduction: team, theme, final version | Both |
-| [PENDING] | Major journeys and a persisted result | [PENDING] |
-| [PENDING] | Business rule rejection and a forbidden request | [PENDING] |
-| [PENDING] | Closing: completion and known limitations | Both |
+| 0:00 | Introduction: team, theme, final version `v1.0.0` / `63ecd40` and the live URL | ไอโว |
+| 0:28 | User roles: customer and specialist | ไอโว |
+| 1:07 | System architecture: Cloud Run, Express, Prisma, PostgreSQL | ทิฐินันท์ |
+| 1:47 | Specialist journey: add a time (F-03), edit it (F-09), Summary (F-15), Bookings filter and History (F-12, F-14) | ทิฐินันท์ |
+| 2:40 | Customer journey: Home page (F-16), then choose a service, day and time, and book (F-04) | ทิฐินันท์ |
+| 2:59 | Business rule BR-09: a booking for the same day is confirmed without **Change time** or **Cancel booking**, because it starts within 24 hours | ทิฐินันท์ |
+| 3:20 | Rejected input (BR-08): the topic `da` is refused with *Enter a topic of 3 to 200 characters*; the booking for Tue 15 Dec, more than 24 hours ahead, then offers both actions | ทิฐินันท์ |
+| 3:29 | My bookings: cancel a booking (F-06); the status and History update, with earlier bookings still listed from the database | ทิฐินันท์ |
+
+The video shows one rejected input (3:20) but no server error code. The server's rejections (422 `CANCELLATION_CLOSED`, 422 `BOOKING_NOT_STARTED`, 409 `BOOKING_OVERLAP`, 403 `FORBIDDEN`) are shown live on `v1.0.0` in A.2, and the independent re-test observed 409 `BOOKING_OVERLAP` (D.3, UAT-12). Known limitations are listed in D.8.
 
 ## Appendices
 
