@@ -10,7 +10,7 @@ Complete integrated and verified product release. Semester 1/2026. Group TH-060_
 | **Submitted release** | Tag `v1.0.0` = `63ecd40738e3019831194ca2a2ec801c5daec815`; release PR #101 (`sprint-3-staging` → `main`), merged 12 Dec 2026 00:41 (Bangkok) |
 | **Deployed application** | https://hairroot-368003298307.asia-southeast1.run.app — Cloud Run revision `hairroot-sha-63ecd40738e3-48839075026-1`; `/api/version` reports `63ecd40738e3019831194ca2a2ec801c5daec815` and the footer shows *Version 63ecd40* |
 | **Demonstration video** | https://youtu.be/oGIh2xBCtUU (YouTube, unlisted: viewable by anyone with the link), 3:50 |
-| **Submission date** | [PENDING: date submitted to LEB2]. Due 13 Dec 2026 23:59. |
+| **Submission date** | 13 Dec 2026 (due 13 Dec 2026 23:59) |
 
 **Navigation**
 
@@ -19,7 +19,7 @@ Complete integrated and verified product release. Semester 1/2026. Group TH-060_
 | A Final working product | 35 | {{page:Part A: Final working product}} | F-01–F-16, R-01, R-02 | All 16 features, R-01 and R-02 complete on `v1.0.0`; live demonstrations in A.2 |
 | B Engineering process and team evidence | 15 | {{page:Part B: Engineering process and team evidence}} | Releases `v0.1.0-sprint1` to `v1.0.0`; chains F-11 (Sprint 2), F-13 (Sprint 3) | Complete, `v0.1.0-sprint1` to `v1.0.0` |
 | C Final requirements and verification traceability | 20 | {{page:Part C: Final requirements and verification traceability}} | FR-01–FR-19, BR-01–BR-16, NFR-01–NFR-13 Every FR, BR and NFR has a final result on `v1.0.0` (C.1) |
-| D Final QA and Product Definition of Done | 20 | {{page:Part D: Final QA and Product Definition of Done}} | Final suites, UAT-01–UAT-07 and the UAT-01, UAT-08–UAT-15 re-test, defect register, DoD | Final suites and post-deploy checks on `v1.0.0` complete; independent UAT re-test 9/9 PASS on `v1.0.0` (D.3); acceptance decision pending |
+| D Final QA and Product Definition of Done | 20 | {{page:Part D: Final QA and Product Definition of Done}} | Final suites, UAT-01–UAT-07 and the UAT-01, UAT-08–UAT-15 re-test, defect register, DoD | Final suites and post-deploy checks on `v1.0.0` complete; independent UAT re-test 9/9 PASS on `v1.0.0` and accepted by the tester (D.3, D.7) |
 | E Demonstration video | 10 | {{page:Part E: Demonstration video}} | Video ≤ 4 minutes | 3:50 on `v1.0.0`; link on the cover and in Part E |
 | Appendices | — | {{page:Appendices}} | SRS, feature inventory, SDS, plan, all contracts | Included from the repository at the submitted release |
 
@@ -305,7 +305,7 @@ Lab 6 cases UAT-01 to UAT-07 (Sprint 1 scope) were executed by the independent t
 ![UAT-13, tester's capture: S1's Summary after Completed; Completed count 3 (was 2)](../uat-v1-dineq/evidence/HR-UAT13-SUMMARY-AFTER.png)
 *UAT-13, tester's capture: S1's Summary after Completed; Completed count 3 (was 2)*
 
-Result: 9 PASS, 0 FAIL, 0 not executed. The tester found no product defect in these cases, and states that this is bounded to the supplied steps and data. Two problems in the tester's own automation (a text wait, and a native confirmation dialog that Playwright dismissed by default) were fixed during the run and are recorded in the package; none was a product failure, and no booking was duplicated. The tester did not use an acceptance decision to summarise the PASS rows: the pack records the final decision (Accepted / Accepted with limitations / Not accepted) as **not yet given** (D.7).
+Result: 9 PASS, 0 FAIL, 0 not executed. The tester found no product defect in these cases, and states that this is bounded to the supplied steps and data. Two problems in the tester's own automation (a text wait, and a native confirmation dialog that Playwright dismissed by default) were fixed during the run and are recorded in the package; none was a product failure, and no booking was duplicated. The results pack itself left the acceptance decision open and did not treat the PASS rows as one. The tester then gave a separate decision on 13 Dec 2026: **Accepted** for `v1.0.0` (`63ecd40`), given to the team after the re-test (D.7).
 
 Not covered by an independent case: editing, removing and repeating times (F-09, F-10) and the public Home page (F-16). The handoff listed them as changed but gave no steps for them, and the tester did not mark them tested. They are covered by the automated suites (D.1) and shown live in A.2.
 
@@ -365,7 +365,7 @@ Checked against `README.md` at `v1.0.0`: the database port and test database, th
 | Contract before implementation; RED then GREEN | B.2, B.3 | Yes for every feature, with one recorded exception: the F-12 RED was run retrospectively (B.3) |
 | Automated suites pass on the final commit; none disabled | D.1 | Yes: 104 + 57 + 16, 0 failed, 0 skipped |
 | Teammate review on every implementation PR; staging integration | B.1, B.2 | Yes: #96 reviewed by ไอโว; #98, #99, #100 reviewed by ทิฐินันท์; all merged to `sprint-3-staging`, then released by #101 (reviewed by ไอโว) |
-| Independent acceptance of affected journeys | D.3 | Re-tested: DineQ ran UAT-01 and UAT-08 to UAT-15 on `v1.0.0`, 9 PASS, 0 FAIL. Acceptance decision: [PENDING: the tester's Accepted / Accepted with limitations / Not accepted, with name and date] |
+| Independent acceptance of affected journeys | D.3 | Yes. Re-tested: DineQ ran UAT-01 and UAT-08 to UAT-15 on `v1.0.0`, 9 PASS, 0 FAIL. Accepted by the tester, Siwarak Chatvichai (DineQ), 13 Dec 2026, for `v1.0.0` (D.3) |
 | Deployed from `main`; post-deploy checks; durable data | D.5 | Yes: deploy run 48839075026, the post-deploy checks, and booking 1 (22 Nov) read back on `v1.0.0` |
 | Documents and setup current at the release | Appendices, D.6 | Yes: appendices built from the tag; D.6 checked against the README |
 
