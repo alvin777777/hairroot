@@ -9,7 +9,7 @@ Complete integrated and verified product release. Semester 1/2026. Group TH-060_
 | **Repository** | https://github.com/alvin777777/hairroot (public) |
 | **Submitted release** | Tag `v1.0.0` = `63ecd40738e3019831194ca2a2ec801c5daec815`; release PR #101 (`sprint-3-staging` → `main`), merged 12 Dec 2026 00:41 (Bangkok) |
 | **Deployed application** | https://hairroot-368003298307.asia-southeast1.run.app — Cloud Run revision `hairroot-sha-63ecd40738e3-48839075026-1`; `/api/version` reports `63ecd40738e3019831194ca2a2ec801c5daec815` and the footer shows *Version 63ecd40* |
-| **Demonstration video** | [PENDING: YouTube link (viewable by anyone with the link)] |
+| **Demonstration video** | https://youtu.be/oGIh2xBCtUU (YouTube, unlisted: viewable by anyone with the link), 3:50 |
 | **Submission date** | [PENDING: date submitted to LEB2]. Due 13 Dec 2026 23:59. |
 
 **Navigation**
@@ -20,7 +20,7 @@ Complete integrated and verified product release. Semester 1/2026. Group TH-060_
 | B Engineering process and team evidence | 15 | {{page:Part B: Engineering process and team evidence}} | Releases `v0.1.0-sprint1` to `v1.0.0`; chains F-11 (Sprint 2), F-13 (Sprint 3) | Complete, `v0.1.0-sprint1` to `v1.0.0` |
 | C Final requirements and verification traceability | 20 | {{page:Part C: Final requirements and verification traceability}} | FR-01–FR-19, BR-01–BR-16, NFR-01–NFR-13 Every FR, BR and NFR has a final result on `v1.0.0` (C.1) |
 | D Final QA and Product Definition of Done | 20 | {{page:Part D: Final QA and Product Definition of Done}} | Final suites, UAT-01–UAT-07 and the UAT-01, UAT-08–UAT-15 re-test, defect register, DoD | Final suites and post-deploy checks on `v1.0.0` complete; independent UAT re-test 9/9 PASS on `v1.0.0` (D.3); acceptance decision pending |
-| E Demonstration video | 10 | {{page:Part E: Demonstration video}} | Video ≤ 4 minutes | Recorded: 3:50 on `v1.0.0`; YouTube link pending |
+| E Demonstration video | 10 | {{page:Part E: Demonstration video}} | Video ≤ 4 minutes | 3:50 on `v1.0.0`; link on the cover and in Part E |
 | Appendices | — | {{page:Appendices}} | SRS, feature inventory, SDS, plan, all contracts | Included from the repository at the submitted release |
 
 <!-- TOC -->
@@ -384,7 +384,7 @@ Checked against `README.md` at `v1.0.0`: the database port and test database, th
 | | |
 |---|---|
 | **Title** | HairRoot v1.0.0 – Final Demonstration (CPE 334, TH-060_P1, Section 131) |
-| **Link** | [PENDING: YouTube, viewable by anyone with the link] |
+| **Link** | https://youtu.be/oGIh2xBCtUU (unlisted: viewable by anyone with the link) |
 | **Assessed release** | `v1.0.0` (`63ecd40`), live on Cloud Run; the footer *Version 63ecd40* is visible on the running application (first at 2:45) |
 | **Length** | 3:50 (limit 4 minutes) |
 
